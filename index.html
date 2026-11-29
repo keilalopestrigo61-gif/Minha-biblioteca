@@ -186,6 +186,43 @@ footer{color:var(--soft)}
 :root[data-theme="light"][data-accent="blue"]{--accent:#617f96;--accent2:#c6d7e2;--accentText:#1b2a36;--pink:#7d9caf;--lilac:#617f96}
 :root[data-theme="light"][data-accent="gold"]{--accent:#9b7b3f;--accent2:#e6d7b5;--accentText:#302512;--pink:#a88b53;--lilac:#9b7b3f}
 :root[data-theme="light"] .accent-swatch.selected{border-color:#302f29}
+
+/* Ajuste visual: fundos realmente brancos e cores restritas aos detalhes. */
+:root[data-theme="light"]{
+ --bg:#ffffff;
+ --surface:#ffffff;
+ --surface2:#f7f8f7;
+ --surface3:#eef1ee;
+ --line:#e3e7e3;
+ --text:#292d29;
+ --muted:#68716b;
+ --soft:#929a94;
+ --shadow:0 16px 42px #20282012;
+}
+:root[data-theme="light"] body{background:#fff;color:var(--text)}
+:root[data-theme="light"] .topbar{background:#ffffffed;border-bottom-color:#e3e7e3}
+:root[data-theme="light"] .hero{background:linear-gradient(135deg,#ffffff,#f7f8f7);border-color:var(--line)}
+:root[data-theme="light"] .goal{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .stat{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .nav button{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .control{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .book{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .group{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .empty{background:#fff}
+:root[data-theme="light"] .backup{background:#fff}
+:root[data-theme="light"] .dialog{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .fields input,:root[data-theme="light"] .fields select,:root[data-theme="light"] .fields textarea{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .install-btn{background:#fff}
+:root[data-theme="light"] .secondary{background:#f7f8f7}
+:root[data-theme="light"] .bottom-nav{background:#fffffffa;border-top-color:var(--line)}
+:root[data-theme="light"] .bottom-nav button.active{background:var(--accent2);color:var(--accentText)}
+:root[data-theme="light"] .theme-panel{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .theme-mode button{background:#f7f8f7}
+:root[data-theme="light"] .cover.placeholder{background:#f1f3f0;color:var(--accent)}
+/* A cor escolhida aparece em controles e pequenos indicadores, sem pintar grandes áreas. */
+.primary,.nav button.active,.bottom-nav button.active,.goal-number,.stat strong,
+.status,.group em,.eyebrow,.hero small,.accent-heading{transition:color .2s,background .2s,border-color .2s}
+
 </style>
 </head>
 <body>
