@@ -348,6 +348,15 @@ footer{color:var(--soft)}
 :root[data-theme="light"] .install-btn,
 :root[data-theme="light"] .nav button,
 :root[data-theme="light"] .theme-mode button,
+
+/* Controles de visualização da estante em telas pequenas */
+@media(max-width:760px){
+ .sectionhead{align-items:stretch;flex-direction:column;gap:12px}
+ #shelfTools{display:flex!important;visibility:visible!important;width:100%;flex-direction:column;align-items:stretch;gap:8px}
+ #shelfTools .shelf-view-toggle{display:flex!important;width:100%;box-sizing:border-box}
+ #shelfTools .shelf-view-toggle button{flex:1;min-height:40px;font-size:13px}
+ #shelfTools #quickReading{width:100%;min-height:40px}
+}
 :root[data-theme="light"] .bottom-nav{background:#fff!important;color:#171717}
 :root[data-theme="light"] .hero p,
 :root[data-theme="light"] .fields label{color:#626262}
