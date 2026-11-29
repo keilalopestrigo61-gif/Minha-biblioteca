@@ -113,20 +113,47 @@ function doneThisYear(){const y=new Date().getFullYear();return books.filter(b=>
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 function updateDashboard(){const y=new Date().getFullYear(),read=books.filter(b=>b.status==='Lido').length,reading=books.filter(b=>b.status==='Lendo').length,pages=books.reduce((n,b)=>n+(b.status==='Lido'?(b.pages||b.pagesRead):Math.min(b.pages||b.pagesRead,b.pagesRead)),0),done=doneThisYear(),pct=Math.min(100,Math.round(done/goal*100));$('#today').textContent=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());$('#total').textContent=books.length;$('#read').textContent=read;$('#reading').textContent=reading;$('#pages').textContent=pages.toLocaleString('pt-BR');$('#goalNumber').textContent=done+'/'+goal;$('#goalCaption').textContent=done>=goal?'Meta alcançada! Que venham novas histórias.':(goal-done)+' livro(s) para alcançar sua meta de '+y+'.';$('#goalBar').style.width=pct+'%';$('#heroTitle').textContent=books.length?'Sua próxima história já está esperando.':'Toda grande história começa com a primeira página.';$('#heroText').textContent=books.length?reading+' leitura(s) em andamento. Continue de onde sua imaginação parou.':'Monte sua estante, registre suas descobertas e acompanhe cada página lida.';$('#heroAction').textContent=books.length?'Adicionar outro livro':'Adicionar meu primeiro livro'}
 function bookCard(b){const p=progress(b),cover=b.cover?'<img class="cover" src="'+esc(b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="cover placeholder" aria-hidden="true">✧</div>';return '<article class="book">'+cover+'<div class="bookinfo"><span class="status">'+esc(b.status)+'</span><h3>'+esc(b.title)+'</h3><p class="author">'+esc(b.author||'Autoria não informada')+'</p><div class="metadata">'+(b.rating?'<span class="rating">★ '+b.rating.toFixed(1).replace('.',',')+'</span> · ':'')+(b.format?esc(b.format)+' · ':'')+(b.pages?b.pages+' pág.':'Páginas não informadas')+'</div>'+(b.status==='Lendo'||b.pagesRead?'<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p+'%"></span></div><div class="metadata">'+p+'% concluído · '+b.pagesRead+' páginas</div>':'')+'<div class="bookactions"><button class="secondary" onclick="editBook(\''+esc(b.id)+'\')">Detalhes / editar</button></div></div><button class="fav" aria-label="Alternar favorito" title="Favorito" onclick="toggleFavorite(\''+esc(b.id)+'\')">'+(b.favorite?'♥':'♡')+'</button></article>'}
-async function loadMissingCovers(){
- const missing=books.filter(b=>!b.cover&&b.title);
- for(const book of missing){
+function imageExists(url){
+ return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=url});
+}
+async function resolveBookCover(book){
+ const isbn=String(book.isbn||'').replace(/\D/g,'');
+ if(isbn&&/^97[89]\d{10}$/.test(isbn)){
+  try{
+   const response=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn)+'&maxResults=20');
+   if(response.ok){
+    const data=await response.json();
+    const exact=(data.items||[]).find(item=>(item.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/\D/g,'')===isbn));
+    const links=exact?.volumeInfo?.imageLinks;
+    const url=links?.extraLarge||links?.large||links?.medium||links?.thumbnail||links?.smallThumbnail;
+    if(url){const secure=String(url).replace(/^http:/,'https:').replace('&edge=curl','');if(await imageExists(secure))return secure}
+   }
+  }catch(e){}
+  for(const size of ['L','M','S']){
+   const url='https://covers.openlibrary.org/b/isbn/'+isbn+'-'+size+'.jpg?default=false';
+   if(await imageExists(url))return url;
+  }
+ }
+ if(book.title){
   try{
    const q='intitle:'+encodeURIComponent(book.title)+(book.author?'%20inauthor:'+encodeURIComponent(book.author):'');
    const response=await fetch('https://www.googleapis.com/books/v1/volumes?q='+q+'&maxResults=8');
-   if(!response.ok)continue;
-   const data=await response.json();
-   const wanted=book.title.toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').trim();
-   const candidates=(data.items||[]).map(item=>item.volumeInfo||{}).filter(v=>v.imageLinks);
-   const match=candidates.find(v=>String(v.title||'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').includes(wanted)||wanted.includes(String(v.title||'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').trim()))||candidates[0];
-   const url=match?.imageLinks?.extraLarge||match?.imageLinks?.large||match?.imageLinks?.medium||match?.imageLinks?.thumbnail;
-   if(url){book.cover=String(url).replace(/^http:/,'https:').replace('&edge=curl','');save();if(document.querySelector('#books'))render()}
+   if(response.ok){
+    const data=await response.json(),wanted=book.title.toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').trim();
+    const candidates=(data.items||[]).map(item=>item.volumeInfo||{}).filter(v=>v.imageLinks);
+    const match=candidates.find(v=>String(v.title||'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').includes(wanted)||wanted.includes(String(v.title||'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,'').trim()));
+    const links=match?.imageLinks,url=links?.extraLarge||links?.large||links?.medium||links?.thumbnail||links?.smallThumbnail;
+    if(url){const secure=String(url).replace(/^http:/,'https:').replace('&edge=curl','');if(await imageExists(secure))return secure}
+   }
   }catch(e){}
+ }
+ return '';
+}
+async function loadMissingCovers(){
+ const missing=books.filter(b=>!b.cover&&(b.isbn||b.title));
+ for(const book of missing){
+  const url=await resolveBookCover(book);
+  if(url&&!book.cover){book.cover=url;save();render()}
  }
 }
 function render(){updateDashboard();document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const names={inicio:'Continue sua jornada',estante:'Minha estante',autores:'Autores',series:'Séries de livros',generos:'Gêneros literários',anos:'Anos de leitura',favoritos:'Seus favoritos'};$('#pageTitle').textContent=names[page];$('#toolbar').classList.toggle('hidden',!['estante','favoritos'].includes(page));$('#shelfTools').classList.toggle('hidden',page!=='estante');$('#books').className='bookgrid';if(['autores','series','generos','anos'].includes(page)){renderGroups();return}let list=[...books],q=$('#search').value.trim().toLocaleLowerCase('pt-BR'),f=$('#filter').value,sort=$('#sort').value;if(page==='favoritos')list=list.filter(b=>b.favorite);if(page==='estante'||page==='favoritos')list=list.filter(b=>(!f||b.status===f)&&[b.title,b.author,b.genre,b.series].join(' ').toLocaleLowerCase('pt-BR').includes(q));if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));else if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);else if(sort==='progress')list.sort((a,b)=>progress(b)-progress(a));else if(sort==='oldest')list.reverse();else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(page==='inicio'){list=books.filter(b=>b.status==='Lendo').concat(books.filter(b=>b.status==='Quero ler').slice(0,4));if(!list.length)list=books.slice(0,6);$('#countLabel').textContent=books.length?list.length+' sugestão(ões) para continuar':'Adicione seu primeiro livro para começar';}else $('#countLabel').textContent=list.length+' de '+books.length+' livro(s)';$('#books').innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty"><b>'+((page==='favoritos')?'Seus favoritos começam aqui ♡':books.length?'Nenhum livro encontrado':'Sua estante está esperando por você.')+'</b>'+((page==='favoritos')?'Toque no coração de um livro para guardá-lo nesta página.':books.length?'Tente alterar a busca ou os filtros.':'Adicione um livro e comece a construir sua biblioteca.')+'</div>'}
@@ -243,7 +270,7 @@ const fromOpenLibrary=async()=>{
  finally{btn.disabled=false;btn.textContent='Buscar'}
 }
 $('#lookupBtn').addEventListener('click',lookupISBN);$('#isbnLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupISBN()}});
-$('#bookForm').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(e.target));raw.favorite=$('#bookForm').elements.favorite.checked;let d=normalize(raw);if(d.pages&&d.pagesRead>d.pages)d.pagesRead=d.pages;if(d.status==='Lido'){if(d.pages)d.pagesRead=d.pages;if(!d.finishDate)d.finishDate=new Date().toISOString().slice(0,10);if(!d.yearRead)d.yearRead=Number(d.finishDate.slice(0,4))}if(d.status==='Lendo'&&!d.startDate)d.startDate=new Date().toISOString().slice(0,10);if(!d.yearRead&&d.startDate)d.yearRead=Number(d.startDate.slice(0,4));if(editing){const old=books.find(x=>x.id===editing);d.id=editing;d.createdAt=old?.createdAt||Date.now();books=books.map(x=>x.id===editing?d:x)}else{d.createdAt=Date.now();books.unshift(d)}save();closeForm();render();toast('Livro salvo na sua biblioteca ♡')};
+$('#bookForm').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(e.target));raw.favorite=$('#bookForm').elements.favorite.checked;let d=normalize(raw);if(d.pages&&d.pagesRead>d.pages)d.pagesRead=d.pages;if(d.status==='Lido'){if(d.pages)d.pagesRead=d.pages;if(!d.finishDate)d.finishDate=new Date().toISOString().slice(0,10);if(!d.yearRead)d.yearRead=Number(d.finishDate.slice(0,4))}if(d.status==='Lendo'&&!d.startDate)d.startDate=new Date().toISOString().slice(0,10);if(!d.yearRead&&d.startDate)d.yearRead=Number(d.startDate.slice(0,4));if(editing){const old=books.find(x=>x.id===editing);d.id=editing;d.createdAt=old?.createdAt||Date.now();books=books.map(x=>x.id===editing?d:x)}else{d.createdAt=Date.now();books.unshift(d)}save();closeForm();render();toast('Livro salvo na sua biblioteca ♡');if(d.isbn&&!d.cover){resolveBookCover(d).then(url=>{if(url){const saved=books.find(x=>x.id===d.id);if(saved&&!saved.cover){saved.cover=url;save();render();toast('Capa adicionada automaticamente ♡')}}})}};
 $('#goalEdit').onclick=()=>{const n=prompt('Quantos livros você quer ler neste ano?',String(goal));if(n===null)return;const v=Number(n);if(!Number.isInteger(v)||v<1||v>500){toast('Digite uma meta entre 1 e 500');return}goal=v;localStorage.setItem(GOAL,String(goal));render();toast('Meta atualizada!')};$('#goalReset').onclick=()=>alert('A meta conta automaticamente os livros marcados como Lido neste ano. Seus livros e históricos nunca são apagados por aqui.');
 $('#export').onclick=()=>{const payload={app:'Minha Biblioteca',version:2,exportedAt:new Date().toISOString(),goal,books};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=u;a.download='minha-biblioteca-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup exportado')};
 $('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),arr=Array.isArray(data)?data:data.books;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.title==='string'))throw Error('invalid');if(confirm('Importar '+arr.length+' livro(s) e substituir a estante atual?')){books=arr.map(normalize);if(data.goal)goal=Math.max(1,Number(data.goal)||12);save();localStorage.setItem(GOAL,String(goal));page='inicio';activeGroup=null;render();toast('Backup restaurado com sucesso!')}}catch{toast('Não consegui ler este arquivo de backup')}e.target.value=''};
