@@ -368,18 +368,28 @@ async function lookupISBN(){
  try{
   const results=await Promise.allSettled([fromGoogle(),fromBrasilAPI(),fromOpenLibrary()]);
   const combined={};for(const result of results)if(result.status==='fulfilled')merge(combined,result.value);
-  if(!combined.title)throw Error('notfound');
   const map={title:'title',author:'author',genre:'genre',pages:'pages',publisher:'publisher',language:'language',publishedDate:'publishedDate',description:'description',series:'series'};
   for(const [source,name] of Object.entries(map)){
    const el=form.elements[name],value=combined[source];
    if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value);
   }
   form.elements.isbn.value=code;
-  if(!form.elements.coverData.value&&!form.elements.cover.value){
-   const coverUrl=combined.cover||await resolveBookCover({isbn:code,title:form.elements.title.value,author:form.elements.author.value});
-   if(coverUrl){const stored=await imageToStoredData(String(coverUrl).replace(/^http:/,'https:'));if(stored){form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden')}else if(!form.elements.cover.value)form.elements.cover.value=String(coverUrl).replace(/^http:/,'https:')}
+  let coverAdded=Boolean(form.elements.coverData.value||form.elements.cover.value);
+  if(!coverAdded){
+   const candidates=[combined.cover,await resolveBookCover({isbn:code,title:form.elements.title.value,author:form.elements.author.value})].filter(Boolean);
+   for(const candidate of [...new Set(candidates)]){
+    const coverUrl=String(candidate).replace(/^http:/,'https:');
+    const stored=await imageToStoredData(coverUrl);
+    if(stored){
+     form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden');coverAdded=true;break;
+    }
+    if(!form.elements.cover.value&&await imageExists(coverUrl)){
+     form.elements.cover.value=coverUrl;$('#coverPreview').src=coverUrl;$('#coverPreview').classList.remove('hidden');coverAdded=true;break;
+    }
+   }
   }
-  toast(form.elements.coverData.value?'Livro encontrado! Dados e capa preenchidos. Confira antes de salvar ♡':'Livro encontrado! Dados preenchidos. Confira antes de salvar ♡');
+  if(!combined.title&&!coverAdded)throw Error('notfound');
+  toast(coverAdded?'Livro identificado! Capa adicionada automaticamente. Confira os dados e salve ♡':combined.title?'Livro encontrado! Dados preenchidos. Confira antes de salvar ♡':'ISBN identificado. Não encontrei a capa automaticamente, mas você pode tentar novamente.');
  }catch(e){
   toast(e.message==='notfound'?'ISBN não encontrado nas bases consultadas. Você pode preencher os dados manualmente.':'Não foi possível consultar agora. Verifique a internet e tente novamente.');
  }finally{btn.disabled=false;btn.textContent='Buscar'}
