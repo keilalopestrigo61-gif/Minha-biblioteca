@@ -174,7 +174,7 @@ footer{color:var(--soft)}
  .toolbar{gap:7px}.sectionhead h2{font-size:23px}.backup{padding:16px}.welcome h2{font-size:25px}
 }
 @media(max-width:370px){.bottom-nav button span:last-child{font-size:8px}.nav-icon{font-size:15px}.brandname{font-size:22px}.tagline{max-width:180px}.toprow>.head-actions .primary{font-size:9px}.install-btn{font-size:9px}}
-</style>
+.isbn-scanner{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.isbn-scanner video{display:block;width:100%;max-height:270px;object-fit:cover;background:#090a08;border-radius:10px}.isbn-scanner .hint{margin:9px 0}.isbn-scanner button{font-size:11px}@media(max-width:520px){#scanISBNBtn{flex:1}}</style>
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="eyebrow">Seu universo literário</div><div class="brandname">Minha Biblioteca</div><p class="tagline">Cada livro guarda um mundo. Cada leitura deixa uma marca.</p></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Aparência</button><button class="install-btn" id="installBtn" type="button">⇩ Instalar app</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Aparência</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div></div></div></header>
@@ -193,7 +193,8 @@ footer{color:var(--soft)}
 </main><footer class="shell">Feito com carinho para todas as histórias que ainda moram por aqui ♡</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><form class="dialog" id="bookForm"><h2 id="formTitle">Adicionar à estante</h2><p class="dialog-intro">Preencha o que souber. Você pode completar os detalhes depois.</p><div class="fields">
 <label class="wide">Buscar pelo código de barras (ISBN-13 / EAN-13)
-<div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button></div>
+<div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="primary" id="scanISBNBtn">▣ Ler com câmera</button></div>
+<div id="isbnScanner" class="isbn-scanner hidden"><video id="isbnVideo" playsinline muted></video><p id="scannerStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopScannerBtn">Fechar câmera</button></div>
 </label>
 <label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
 <label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" maxlength="70" placeholder="Fantasia, romance..."></label>
@@ -273,30 +274,73 @@ function render(){updateDashboard();document.querySelectorAll('.nav button').for
 function renderGroups(){const field={autores:'author',series:'series',generos:'genre',anos:'yearRead'}[page],groups=new Map();books.forEach(b=>{const key=String(b[field]||'').trim()||(page==='anos'?'Sem ano informado':'Não informado');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(b)});const entries=[...groups.entries()].sort((a,b)=>page==='anos'?String(b[0]).localeCompare(String(a[0]),'pt-BR',{numeric:true}):String(a[0]).localeCompare(String(b[0]),'pt-BR'));$('#countLabel').textContent=entries.length+' categoria(s) na sua biblioteca';if(activeGroup!==null){const arr=groups.get(activeGroup)||[];$('#books').innerHTML='<div class="detailbar"><strong>'+esc(activeGroup)+'</strong><button class="quiet" onclick="activeGroup=null;render()">← Todas as categorias</button></div>'+ (arr.length?arr.map(bookCard).join(''):'<div class="empty">Nenhum livro nesta categoria.</div>');return}$('#books').className='groups';$('#books').innerHTML=entries.length?entries.map(([name,items])=>'<button class="group" onclick="openGroup(decodeURIComponent(\''+encodeURIComponent(name)+'\'))"><strong>'+esc(name)+'</strong><span>'+items.length+' '+(items.length===1?'livro':'livros')+'</span><em>'+items.slice(0,2).map(x=>esc(x.title)).join(' · ')+(items.length>2?' + '+(items.length-2):'')+'</em></button>').join(''):'<div class="empty"><b>Esta página será preenchida com suas leituras.</b>Adicione livros e informe '+({autores:'o nome dos autores',series:'a série ou coleção',generos:'o gênero literário',anos:'o ano da leitura'}[page])+'.</div>'}
 window.openGroup=name=>{activeGroup=name;render()};window.editBook=id=>openForm(books.find(b=>b.id===id));window.toggleFavorite=id=>{const b=books.find(x=>x.id===id);if(b){b.favorite=!b.favorite;save();render();toast(b.favorite?'Adicionado aos favoritos ♡':'Removido dos favoritos')}};window.removeBook=id=>{const b=books.find(x=>x.id===id);if(b&&confirm('Excluir “'+b.title+'” da sua biblioteca?')){books=books.filter(x=>x.id!==id);save();closeForm();render();toast('Livro excluído')}}
 function openForm(b){editing=b?.id||null;$('#bookForm').reset();$('#formTitle').textContent=b?'Editar livro':'Adicionar à estante';$('#deleteFromForm').classList.toggle('hidden',!b);if(b){for(const [k,v] of Object.entries(b)){const el=$('#bookForm').elements[k];if(el){if(el.type==='checkbox')el.checked=Boolean(v);else if(el.type!=='file')el.value=v}}}const preview=$('#coverPreview');preview.src=b?.coverData||b?.cover||'';preview.classList.toggle('hidden',!preview.src);$('#modal').classList.add('open');$('#bookForm').elements.title.focus()}
-function closeForm(){$('#modal').classList.remove('open');editing=null}
+function closeForm(){stopISBNScanner();const scanButton=$('#scanISBNBtn');if(scanButton){scanButton.disabled=false;scanButton.textContent='▣ Ler com câmera'}$('#modal').classList.remove('open');editing=null}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;activeGroup=null;render()});$('#addBtn').onclick=()=>openForm();$('#heroAction').onclick=()=>openForm();$('#cancel').onclick=closeForm;$('#search').oninput=render;$('#filter').onchange=render;$('#sort').onchange=render;$('#clearFilters').onclick=()=>{$('#search').value='';$('#filter').value='';$('#sort').value='recent';render()};$('#quickReading').onclick=()=>{const b=books.find(x=>x.status==='Lendo');if(b)openForm(b);else{openForm();$('#bookForm').elements.status.value='Lendo'}};
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});$('#deleteFromForm').onclick=()=>editing&&removeBook(editing);
 
 
 
-function validISBN13(value){const n=String(value).replace(/\\D/g,'');if(!/^97[89]\\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
+function validISBN13(value){const n=String(value).replace(/\D/g,'');if(!/^97[89]\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
+let isbnStream=null,isbnScanFrame=0,isbnDetector=null,isbnScanning=false;
+function stopISBNScanner(){
+ isbnScanning=false;if(isbnScanFrame)cancelAnimationFrame(isbnScanFrame);isbnScanFrame=0;
+ if(isbnStream){isbnStream.getTracks().forEach(track=>track.stop());isbnStream=null}
+ const video=$('#isbnVideo');if(video){video.pause();video.srcObject=null}
+ $('#isbnScanner')?.classList.add('hidden');
+}
+async function startISBNScanner(){
+ const panel=$('#isbnScanner'),video=$('#isbnVideo'),status=$('#scannerStatus'),button=$('#scanISBNBtn');
+ if(!navigator.mediaDevices?.getUserMedia){toast('Este navegador não permite acessar a câmera.');return}
+ if(!('BarcodeDetector'in window)){status.textContent='A leitura automática não é compatível com este navegador. Use o campo ISBN-13 para digitar o código.';panel.classList.remove('hidden');return}
+ try{
+  const supported=await BarcodeDetector.getSupportedFormats();
+  if(!supported.includes('ean_13'))throw Error('EAN-13 não disponível neste navegador');
+  isbnDetector=new BarcodeDetector({formats:['ean_13']});
+  panel.classList.remove('hidden');button.disabled=true;status.textContent='Abrindo câmera traseira...';
+  isbnStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  video.srcObject=isbnStream;await video.play();
+  const track=isbnStream.getVideoTracks()[0];
+  try{await track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  status.textContent='Aponte a câmera para as barras do código ISBN-13. Mantenha o livro firme e bem iluminado.';
+  isbnScanning=true;button.textContent='Câmera ativa';
+  const scan=async()=>{
+   if(!isbnScanning||!video.videoWidth){if(isbnScanning)isbnScanFrame=requestAnimationFrame(scan);return}
+   try{
+    const codes=await isbnDetector.detect(video);
+    const found=codes.find(x=>x.format==='ean_13'&&validISBN13(x.rawValue));
+    if(found){
+     const code=String(found.rawValue).replace(/\D/g,'');$('#isbnLookup').value=code;
+     stopISBNScanner();button.disabled=false;button.textContent='▣ Ler com câmera';
+     toast('ISBN identificado! Buscando os dados do livro...');
+     lookupISBN();return;
+    }
+   }catch(e){}
+   if(isbnScanning)isbnScanFrame=requestAnimationFrame(scan);
+  };
+  isbnScanFrame=requestAnimationFrame(scan);
+ }catch(error){
+  stopISBNScanner();button.disabled=false;button.textContent='▣ Ler com câmera';
+  const message=error?.name==='NotAllowedError'?'Permita o acesso à câmera nas configurações do navegador.':error?.name==='NotFoundError'?'Nenhuma câmera foi encontrada neste aparelho.':'Não foi possível iniciar a câmera. Confira a permissão e tente novamente.';
+  status.textContent=message;panel.classList.remove('hidden');toast(message);
+ }
+}
 async function lookupISBN(){
- const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\\D/g,'');
- if(!validISBN13(code)){toast('Digite um ISBN-13 válido com 13 números');input.focus();return}
+ const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\D/g,'');
+ if(!validISBN13(code)){toast('Digite ou leia um ISBN-13 válido com 13 números');input.focus();return}
  btn.disabled=true;btn.textContent='Buscando...';
  const form=$('#bookForm');
  const merge=(target,source)=>{for(const [k,v] of Object.entries(source||{}))if((target[k]===undefined||target[k]===''||target[k]===null)&&v!==undefined&&v!==null&&String(v).trim()!=='')target[k]=v;return target};
- const timed=async(url,ms=9000)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}};
+ const timed=async(url,ms=10000)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}};
  const fromGoogle=async()=>{
   const data=await timed('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code)+'&maxResults=20');
-  const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/\\D/g,'')===code));
+  const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/\D/g,'')===code));
   if(!item)return {};
   const v=item.volumeInfo||{};
   return {title:v.title,author:v.authors?.join(', '),genre:v.categories?.join(', '),pages:v.pageCount,publisher:v.publisher,language:v.language,publishedDate:v.publishedDate,description:v.description,cover:v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.medium||v.imageLinks?.thumbnail,series:v.seriesInfo?.bookDisplayNumber?'Volume '+v.seriesInfo.bookDisplayNumber:''};
  };
  const fromBrasilAPI=async()=>{
   const v=await timed('https://brasilapi.com.br/api/isbn/v1/'+encodeURIComponent(code));
-  if(v.isbn&&String(v.isbn).replace(/\\D/g,'')!==code)return {};
+  if(v.isbn&&String(v.isbn).replace(/\D/g,'')!==code)return {};
   return {title:v.title,author:Array.isArray(v.authors)?v.authors.join(', '):v.authors,genre:Array.isArray(v.subjects)?v.subjects.join(', '):v.subjects,pages:v.page_count,publisher:v.publisher,language:v.language,publishedDate:v.year,description:v.synopsis||v.description,series:v.series};
  };
  const fromOpenLibrary=async()=>{
@@ -310,21 +354,24 @@ async function lookupISBN(){
   const results=await Promise.allSettled([fromGoogle(),fromBrasilAPI(),fromOpenLibrary()]);
   const combined={};for(const result of results)if(result.status==='fulfilled')merge(combined,result.value);
   if(!combined.title)throw Error('notfound');
-  const map={title:'title',author:'author',genre:'genre',pages:'pages',publisher:'publisher',language:'language',publishedDate:'publishedDate',description:'description',series:'series',cover:'cover'};
+  const map={title:'title',author:'author',genre:'genre',pages:'pages',publisher:'publisher',language:'language',publishedDate:'publishedDate',description:'description',series:'series'};
   for(const [source,name] of Object.entries(map)){
    const el=form.elements[name],value=combined[source];
-   if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value).replace(/^http:/,'https:');
+   if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value);
   }
   form.elements.isbn.value=code;
   if(!form.elements.coverData.value&&!form.elements.cover.value){
    const coverUrl=combined.cover||await resolveBookCover({isbn:code,title:form.elements.title.value,author:form.elements.author.value});
-   if(coverUrl){const stored=await imageToStoredData(coverUrl);if(stored){form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden')}else if(!form.elements.cover.value)form.elements.cover.value=coverUrl}
+   if(coverUrl){const stored=await imageToStoredData(String(coverUrl).replace(/^http:/,'https:'));if(stored){form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden')}else if(!form.elements.cover.value)form.elements.cover.value=String(coverUrl).replace(/^http:/,'https:')}
   }
   toast(form.elements.coverData.value?'Livro encontrado! Dados e capa preenchidos. Confira antes de salvar ♡':'Livro encontrado! Dados preenchidos. Confira antes de salvar ♡');
  }catch(e){
   toast(e.message==='notfound'?'ISBN não encontrado nas bases consultadas. Você pode preencher os dados manualmente.':'Não foi possível consultar agora. Verifique a internet e tente novamente.');
  }finally{btn.disabled=false;btn.textContent='Buscar'}
 }
+$('#scanISBNBtn').addEventListener('click',startISBNScanner);
+$('#stopScannerBtn').addEventListener('click',()=>{stopISBNScanner();const b=$('#scanISBNBtn');b.disabled=false;b.textContent='▣ Ler com câmera'});
+$('#lookupBtn').addEventListener('click',lookupISBN);$('#isbnLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupISBN()}});
 $('#coverFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Escolha um arquivo de imagem');return}try{const url=URL.createObjectURL(file),stored=await imageToStoredData(url);URL.revokeObjectURL(url);if(!stored)throw Error('convert');$('#bookForm').elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden');toast('Foto da capa adicionada ao cadastro ♡')}catch(err){toast('Não consegui guardar essa imagem. Tente outra foto.')}});
 $('#lookupBtn').addEventListener('click',lookupISBN);$('#isbnLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupISBN()}});
 $('#bookForm').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(e.target));raw.favorite=$('#bookForm').elements.favorite.checked;let d=normalize(raw);if(d.pages&&d.pagesRead>d.pages)d.pagesRead=d.pages;if(d.status==='Lido'){if(d.pages)d.pagesRead=d.pages;if(!d.finishDate)d.finishDate=new Date().toISOString().slice(0,10);if(!d.yearRead)d.yearRead=Number(d.finishDate.slice(0,4))}if(d.status==='Lendo'&&!d.startDate)d.startDate=new Date().toISOString().slice(0,10);if(!d.yearRead&&d.startDate)d.yearRead=Number(d.startDate.slice(0,4));if(editing){const old=books.find(x=>x.id===editing);d.id=editing;d.createdAt=old?.createdAt||Date.now();books=books.map(x=>x.id===editing?d:x)}else{d.createdAt=Date.now();books.unshift(d)}save();closeForm();render();toast('Livro salvo na sua biblioteca ♡');if(d.isbn&&!d.coverData&&!d.cover){resolveBookCover(d).then(async url=>{if(url){const stored=await imageToStoredData(url),saved=books.find(x=>x.id===d.id);if(saved&&!saved.coverData&&!saved.cover){if(stored)saved.coverData=stored;else saved.cover=url;save();render();toast('Capa adicionada automaticamente ♡')}}})}};
