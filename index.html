@@ -223,6 +223,43 @@ footer{color:var(--soft)}
 .primary,.nav button.active,.bottom-nav button.active,.goal-number,.stat strong,
 .status,.group em,.eyebrow,.hero small,.accent-heading{transition:color .2s,background .2s,border-color .2s}
 
+
+/* Tema claro: branco puro em todas as superfícies. */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#ffffff;--surface:#ffffff;--surface2:#ffffff;--surface3:#ffffff;
+ --line:#e5e8e5;--text:#292d29;--muted:#68716b;--soft:#929a94;
+ --shadow:0 16px 42px #20282010;
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] .shell,
+:root[data-theme="light"] .main{background:#fff}
+:root[data-theme="light"] .topbar{background:#fff;border-color:var(--line)}
+:root[data-theme="light"] .hero,
+:root[data-theme="light"] .goal,
+:root[data-theme="light"] .stat,
+:root[data-theme="light"] .book,
+:root[data-theme="light"] .group,
+:root[data-theme="light"] .empty,
+:root[data-theme="light"] .backup,
+:root[data-theme="light"] .dialog,
+:root[data-theme="light"] .control,
+:root[data-theme="light"] .install-btn,
+:root[data-theme="light"] .theme-panel,
+:root[data-theme="light"] .detailbar,
+:root[data-theme="light"] .nav button,
+:root[data-theme="light"] .secondary,
+:root[data-theme="light"] .fields input,
+:root[data-theme="light"] .fields select,
+:root[data-theme="light"] .fields textarea,
+:root[data-theme="light"] .theme-mode button,
+:root[data-theme="light"] .bottom-nav{background:#fff!important}
+:root[data-theme="light"] .hero{background:#fff!important}
+:root[data-theme="light"] .cover.placeholder{background:#fff;color:var(--accent);border:1px solid var(--line)}
+:root[data-theme="light"] .goalbar,
+:root[data-theme="light"] .bar{background:#edf0ed}
+:root[data-theme="light"] .bottom-nav button.active{background:var(--accent2)!important;color:var(--accentText)}
+
 </style>
 </head>
 <body>
@@ -457,7 +494,7 @@ const THEME_KEY='minha-biblioteca-theme-v1',ACCENT_KEY='minha-biblioteca-accent-
 function applyAppearance(){
  const root=document.documentElement,theme=localStorage.getItem(THEME_KEY)||'dark',accent=localStorage.getItem(ACCENT_KEY)||'sage';
  root.dataset.theme=theme;root.dataset.accent=accent;
- const colors={dark:'#151613',light:'#f5f4ef'};document.querySelector('meta[name="theme-color"]')?.setAttribute('content',colors[theme]||colors.dark);
+ const colors={dark:'#151613',light:'#ffffff'};document.querySelector('meta[name="theme-color"]')?.setAttribute('content',colors[theme]||colors.dark);
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme));
  document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===accent));
 }
