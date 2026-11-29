@@ -264,7 +264,7 @@ async function startBarcodeCamera(){
    else{
     cameraStream?.getTracks().forEach(t=>t.stop());cameraStream=null;video.pause();video.srcObject=null;video.classList.add('hidden');
     $('#cameraStatus').textContent='Ativando segundo leitor de códigos...';
-    const Html5=await loadHtml5Qr();html5Scanner=new Html5('barcodeHtml5',{verbose:false,formatsToSupport:[Html5.SupportedFormats.EAN_13]});
+    const Html5=await loadHtml5Qr();html5Scanner=new Html5('barcodeHtml5',{verbose:false,formatsToSupport:window.Html5QrcodeSupportedFormats?[window.Html5QrcodeSupportedFormats.EAN_13]:undefined});
     $('#barcodeHtml5').classList.remove('hidden');
     await html5Scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:280,height:130},aspectRatio:1.777},decoded=>{if(acceptScannedCode(decoded))$('#cameraStatus').textContent='ISBN reconhecido. Buscando os dados do livro...'},()=>{});
     scannerActive=true;$('#cameraStatus').textContent='Segundo leitor ativo. Centralize o código de barras e aguarde.';
