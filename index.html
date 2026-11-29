@@ -85,21 +85,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </main><footer class="shell">Feito com carinho para todas as histórias que ainda moram por aqui ♡</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><form class="dialog" id="bookForm"><h2 id="formTitle">Adicionar à estante</h2><p class="dialog-intro">Preencha o que souber. Você pode completar os detalhes depois.</p><div class="fields">
 <label class="wide">Buscar pelo código de barras (ISBN-13 / EAN-13)
-<div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="secondary" id="cameraBtn">▣ Ler com câmera</button></div>
-<div id="cameraPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#191520"><video id="barcodeVideo" autoplay muted playsinline title="Toque na imagem para tentar focar" style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:9px;background:#08060c;touch-action:manipulation"></video><div id="barcodeHtml5" class="hidden" style="width:100%;overflow:hidden;border-radius:9px;background:#08060c"></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" id="focusAuto">◎ Foco automático</button><button type="button" class="secondary" id="focusNear">＋ Focar de perto</button><button type="button" class="secondary" id="focusFar">－ Focar de longe</button></div><p id="cameraStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopCamera">Fechar câmera</button></div>
-<small class="hint">Aponte a câmera para o código ISBN-13 na parte de trás do livro. Quando for reconhecido, os dados serão buscados automaticamente.</small></label>
-<label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
-<label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" maxlength="70" placeholder="Fantasia, romance..."></label>
-<label>Série / coleção<input name="series" maxlength="110" placeholder="Ex.: Os Bridgertons"></label><label>Ordem na série<input name="seriesOrder" type="number" min="0" max="999" placeholder="Ex.: 2"></label>
-<label>Status<select name="status"><option>Quero ler</option><option>Lendo</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select></label><label>Formato<select name="format"><option value="">Não informado</option><option>Físico</option><option>E-book</option><option>Audiolivro</option></select></label>
-<label>Total de páginas<input name="pages" type="number" min="0" max="100000" placeholder="Ex.: 320"></label><label>Páginas lidas<input name="pagesRead" type="number" min="0" max="100000" placeholder="Ex.: 85"></label>
-<label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,5"></label><label>Ano da leitura<input name="yearRead" type="number" min="1900" max="2100" placeholder="Preencha ao começar/concluir"></label>
-<label>Data de início<input name="startDate" type="date"></label><label>Data de conclusão<input name="finishDate" type="date"></label>
-<label>Editora<input name="publisher" maxlength="90" placeholder="Editora"></label><label>Idioma<input name="language" maxlength="40" placeholder="Português, inglês..."></label><label>Data de publicação<input name="publishedDate" maxlength="30" placeholder="Ex.: 2024"></label><label class="wide">Sinopse<textarea name="description" rows="3" maxlength="3000" placeholder="Sinopse do livro..."></textarea></label>
-<label class="wide">Foto da capa<input id="coverFile" type="file" accept="image/*" capture="environment"><small class="hint">Escolha uma foto da galeria ou tire uma foto da capa. A imagem será guardada no cadastro do livro.</small><img id="coverPreview" class="cover hidden" alt="Prévia da capa" style="width:112px;height:158px;object-fit:contain"><input name="coverData" type="hidden"></label><label class="wide">Link da capa (opcional)<input name="cover" type="url" placeholder="https://..."></label>
-<label class="wide">Minha frase favorita<textarea name="quote" rows="2" maxlength="500" placeholder="Um trecho que quero guardar..."></textarea></label>
-<label class="wide">Minhas anotações<textarea name="notes" rows="3" maxlength="1800" placeholder="Impressões, personagens, comentários..."></textarea></label>
-</div><label class="checkrow"><input name="favorite" type="checkbox"> Guardar nos meus favoritos ♡</label><p class="hint">O progresso é calculado automaticamente pelas páginas lidas. Marcar como lido completa o progresso.</p><div class="formfoot"><button type="button" class="quiet" id="cancel">Cancelar</button><div><button type="button" class="dangerbtn hidden" id="deleteFromForm">Excluir</button><button type="submit" class="primary">Salvar livro</button></div></div></form></div>
+<div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button></div>
+</form></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const KEY='minha-biblioteca-v1',GOAL='minha-biblioteca-meta-v1';let books=[],editing=null,page='inicio',activeGroup=null,goal=12,toastTimer;
@@ -166,117 +153,12 @@ function render(){updateDashboard();document.querySelectorAll('.nav button').for
 function renderGroups(){const field={autores:'author',series:'series',generos:'genre',anos:'yearRead'}[page],groups=new Map();books.forEach(b=>{const key=String(b[field]||'').trim()||(page==='anos'?'Sem ano informado':'Não informado');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(b)});const entries=[...groups.entries()].sort((a,b)=>page==='anos'?String(b[0]).localeCompare(String(a[0]),'pt-BR',{numeric:true}):String(a[0]).localeCompare(String(b[0]),'pt-BR'));$('#countLabel').textContent=entries.length+' categoria(s) na sua biblioteca';if(activeGroup!==null){const arr=groups.get(activeGroup)||[];$('#books').innerHTML='<div class="detailbar"><strong>'+esc(activeGroup)+'</strong><button class="quiet" onclick="activeGroup=null;render()">← Todas as categorias</button></div>'+ (arr.length?arr.map(bookCard).join(''):'<div class="empty">Nenhum livro nesta categoria.</div>');return}$('#books').className='groups';$('#books').innerHTML=entries.length?entries.map(([name,items])=>'<button class="group" onclick="openGroup(decodeURIComponent(\''+encodeURIComponent(name)+'\'))"><strong>'+esc(name)+'</strong><span>'+items.length+' '+(items.length===1?'livro':'livros')+'</span><em>'+items.slice(0,2).map(x=>esc(x.title)).join(' · ')+(items.length>2?' + '+(items.length-2):'')+'</em></button>').join(''):'<div class="empty"><b>Esta página será preenchida com suas leituras.</b>Adicione livros e informe '+({autores:'o nome dos autores',series:'a série ou coleção',generos:'o gênero literário',anos:'o ano da leitura'}[page])+'.</div>'}
 window.openGroup=name=>{activeGroup=name;render()};window.editBook=id=>openForm(books.find(b=>b.id===id));window.toggleFavorite=id=>{const b=books.find(x=>x.id===id);if(b){b.favorite=!b.favorite;save();render();toast(b.favorite?'Adicionado aos favoritos ♡':'Removido dos favoritos')}};window.removeBook=id=>{const b=books.find(x=>x.id===id);if(b&&confirm('Excluir “'+b.title+'” da sua biblioteca?')){books=books.filter(x=>x.id!==id);save();closeForm();render();toast('Livro excluído')}}
 function openForm(b){editing=b?.id||null;$('#bookForm').reset();$('#formTitle').textContent=b?'Editar livro':'Adicionar à estante';$('#deleteFromForm').classList.toggle('hidden',!b);if(b){for(const [k,v] of Object.entries(b)){const el=$('#bookForm').elements[k];if(el){if(el.type==='checkbox')el.checked=Boolean(v);else if(el.type!=='file')el.value=v}}}const preview=$('#coverPreview');preview.src=b?.coverData||b?.cover||'';preview.classList.toggle('hidden',!preview.src);$('#modal').classList.add('open');$('#bookForm').elements.title.focus()}
-function closeForm(){stopBarcodeCamera();$('#modal').classList.remove('open');editing=null}
+function closeForm(){$('#modal').classList.remove('open');editing=null}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;activeGroup=null;render()});$('#addBtn').onclick=()=>openForm();$('#heroAction').onclick=()=>openForm();$('#cancel').onclick=closeForm;$('#search').oninput=render;$('#filter').onchange=render;$('#sort').onchange=render;$('#clearFilters').onclick=()=>{$('#search').value='';$('#filter').value='';$('#sort').value='recent';render()};$('#quickReading').onclick=()=>{const b=books.find(x=>x.status==='Lendo');if(b)openForm(b);else{openForm();$('#bookForm').elements.status.value='Lendo'}};
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});$('#deleteFromForm').onclick=()=>editing&&removeBook(editing);
 
 
-let cameraStream=null,scannerActive=false,barcodeDetector=null,zxingReader=null,html5Scanner=null,scanBusy=false,scanTimer=null;
-async function stopBarcodeCamera(){
- scannerActive=false;scanBusy=false;if(scanTimer)clearTimeout(scanTimer);scanTimer=null;
- if(html5Scanner){try{await html5Scanner.stop()}catch(e){}try{html5Scanner.clear()}catch(e){}html5Scanner=null}
- $('#barcodeHtml5')?.classList.add('hidden');$('#barcodeVideo')?.classList.remove('hidden');
- try{if(zxingReader)zxingReader.reset()}catch(e){}
- zxingReader=null;
- if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
- const video=$('#barcodeVideo');if(video){video.pause();video.srcObject=null}
- $('#cameraPanel').classList.add('hidden');$('#cameraBtn').textContent='▣ Ler com câmera';
-}
-function acceptScannedCode(value){
- const code=String(value||'').replace(/\D/g,'');
- if(!validISBN13(code))return false;
- $('#isbnLookup').value=code;stopBarcodeCamera();toast('ISBN reconhecido! Buscando os dados...');lookupISBN();return true;
-}
-function loadHtml5Qr(){
- if(window.Html5Qrcode)return Promise.resolve(window.Html5Qrcode);
- return new Promise((resolve,reject)=>{const urls=['https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];let i=0;const next=()=>{if(window.Html5Qrcode){resolve(window.Html5Qrcode);return}if(i>=urls.length){reject(Error('Leitor alternativo indisponível'));return}const script=document.createElement('script');script.src=urls[i++];script.async=true;script.onload=()=>window.Html5Qrcode?resolve(window.Html5Qrcode):next();script.onerror=next;document.head.appendChild(script)};next()});
-}
-function loadZXing(){
- if(window.ZXing?.BrowserMultiFormatReader)return Promise.resolve(window.ZXing);
- return new Promise((resolve,reject)=>{
-  const urls=['https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js','https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js'];
-  let index=0;
-  const next=()=>{
-   if(window.ZXing?.BrowserMultiFormatReader){resolve(window.ZXing);return}
-   if(index>=urls.length){reject(Error('Não foi possível carregar o leitor de códigos'));return}
-   const script=document.createElement('script');script.src=urls[index++];script.async=true;
-   script.onload=()=>window.ZXing?.BrowserMultiFormatReader?resolve(window.ZXing):next();
-   script.onerror=next;document.head.appendChild(script);
-  };
-  next();
- });
-}
-async function scanWithNativeDetector(video){
- barcodeDetector=new BarcodeDetector({formats:['ean_13']});scannerActive=true;
- const scan=async()=>{
-  if(!scannerActive||scanBusy)return;
-  scanBusy=true;
-  try{if(video.readyState>=2){const codes=await barcodeDetector.detect(video);const found=codes.find(x=>x.format==='ean_13');if(found&&acceptScannedCode(found.rawValue))return}}
-  catch(e){}
-  finally{scanBusy=false}
-  if(scannerActive)scanTimer=setTimeout(scan,180);
- };
- scan();
-}
-async function setCameraFocus(mode){
- const track=cameraStream?.getVideoTracks?.()[0]||$('#barcodeVideo')?.srcObject?.getVideoTracks?.()[0];
- if(!track){toast('A câmera ainda está iniciando.');return}
- try{
-  const caps=track.getCapabilities?.()||{};
-  if(caps.focusMode?.includes(mode)){
-   await track.applyConstraints({advanced:[{focusMode:mode}]});
-   toast(mode==='continuous'?'Foco automático ativado.':'Ajuste de foco aplicado.');
-  }else if(mode==='continuous'){
-   toast('O aparelho não oferece controle de foco por este navegador. Toque no código para tentar focar.');
-  }else{
-   toast('O foco manual não é compatível com esta câmera. Use o foco automático.');
-  }
- }catch(e){toast('Não foi possível ajustar o foco nesta câmera.')}
-}
-$('#focusAuto').addEventListener('click',()=>setCameraFocus('continuous'));
-$('#focusNear').addEventListener('click',()=>setCameraFocus('single-shot'));
-$('#focusFar').addEventListener('click',()=>setCameraFocus('continuous'));
-$('#barcodeVideo').addEventListener('click',async()=>{
- const track=cameraStream?.getVideoTracks?.()[0]||$('#barcodeVideo').srcObject?.getVideoTracks?.()[0];
- if(!track)return;
- try{const caps=track.getCapabilities?.()||{};if(caps.focusMode?.includes('single-shot'))await track.applyConstraints({advanced:[{focusMode:'single-shot'}]});else if(caps.focusMode?.includes('continuous'))await track.applyConstraints({advanced:[{focusMode:'continuous'}]});toast('Tentando ajustar o foco...')}catch(e){toast('A câmera não permite ajuste manual de foco.')}
-});
-async function startBarcodeCamera(){
- if(!navigator.mediaDevices?.getUserMedia){toast('Abra o aplicativo pelo Chrome e permita o acesso à câmera.');return}
- await stopBarcodeCamera();
- $('#cameraPanel').classList.remove('hidden');$('#cameraBtn').textContent='Câmera aberta';$('#cameraStatus').textContent='Iniciando a câmera traseira...';
- const video=$('#barcodeVideo');
- try{
-  cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:{ideal:'continuous'}}});
-  video.srcObject=cameraStream;await video.play();
-  $('#cameraStatus').textContent='Câmera ativa. Enquadre as barras na área central, sem cortar as extremidades.';
-  try{
-   const ZX=await loadZXing();
-   const hints=new Map();hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13]);hints.set(ZX.DecodeHintType.TRY_HARDER,true);
-   zxingReader=new ZX.BrowserMultiFormatReader(hints,{delayBetweenScanAttempts:80,delayBetweenScanSuccess:250});
-   scannerActive=true;
-   zxingReader.decodeFromVideoElementContinuously(video,(result,error)=>{
-    if(!scannerActive||!result)return;
-    if(acceptScannedCode(result.getText()))$('#cameraStatus').textContent='ISBN reconhecido. Buscando os dados do livro...';
-   });
-  }catch(scanError){
-   if('BarcodeDetector'in window){await scanWithNativeDetector(video);$('#cameraStatus').textContent='Leitor alternativo ativo. Mantenha o código centralizado.'}
-   else{
-    cameraStream?.getTracks().forEach(t=>t.stop());cameraStream=null;video.pause();video.srcObject=null;video.classList.add('hidden');
-    $('#cameraStatus').textContent='Ativando segundo leitor de códigos...';
-    const Html5=await loadHtml5Qr();html5Scanner=new Html5('barcodeHtml5',{verbose:false,formatsToSupport:window.Html5QrcodeSupportedFormats?[window.Html5QrcodeSupportedFormats.EAN_13]:undefined});
-    $('#barcodeHtml5').classList.remove('hidden');
-    await html5Scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:280,height:130},aspectRatio:1.777},decoded=>{if(acceptScannedCode(decoded))$('#cameraStatus').textContent='ISBN reconhecido. Buscando os dados do livro...'},()=>{});
-    scannerActive=true;$('#cameraStatus').textContent='Segundo leitor ativo. Centralize o código de barras e aguarde.';
-   }
-  }
- }catch(e){
-  const name=e?.name||'';
-  await stopBarcodeCamera();
-  toast(name==='NotAllowedError'?'Permita o acesso à câmera nas configurações do navegador.':name==='NotFoundError'?'Não encontrei uma câmera disponível.':'Não consegui iniciar o leitor. Verifique a conexão e tente novamente.');
- }
-}
-$('#cameraBtn').addEventListener('click',startBarcodeCamera);$('#stopCamera').addEventListener('click',stopBarcodeCamera);
+
 function validISBN13(value){const n=String(value).replace(/\D/g,'');if(!/^97[89]\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
 async function lookupISBN(){
  const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\D/g,'');
