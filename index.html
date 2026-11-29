@@ -358,6 +358,34 @@ footer{color:var(--soft)}
 
 .cover-picker-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cover-picker-actions button{font-size:12px;padding:10px 13px}@media(max-width:520px){.cover-picker-actions{flex-direction:column}.cover-picker-actions button{width:100%}}
 [hidden]{display:none!important}
+
+/* Painel de aparência responsivo: sempre dentro da área visível do celular. */
+#themePanel{
+ position:fixed!important;
+ top:max(12px,env(safe-area-inset-top))!important;
+ right:12px!important;
+ bottom:auto!important;
+ left:12px!important;
+ width:auto!important;
+ max-width:460px!important;
+ max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ box-sizing:border-box!important;
+ padding:18px!important;
+ z-index:1000!important;
+ margin-inline:auto!important;
+}
+#themePanel .theme-mode{display:flex;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+#themePanel .theme-mode button{flex:1 1 110px;min-width:0}
+#themePanel .accent-options{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%;min-width:0}
+#themePanel .accent-swatch{flex:0 0 38px;min-width:38px}
+@media(max-width:380px){
+ #themePanel{left:10px!important;right:10px!important;padding:15px!important}
+ #themePanel .accent-options{justify-content:space-around;gap:4px}
+ #themePanel .accent-swatch{flex-basis:36px;min-width:36px}
+}
+
 </style>
 </head>
 <body>
