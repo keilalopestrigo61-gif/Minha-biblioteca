@@ -209,6 +209,7 @@ footer{color:var(--soft)}
 <label class="wide">Minhas anotações<textarea name="notes" rows="3" maxlength="1800" placeholder="Impressões, personagens, comentários..."></textarea></label>
 </div><label class="checkrow"><input name="favorite" type="checkbox"> Guardar nos meus favoritos ♡</label><p class="hint">O progresso é calculado automaticamente pelas páginas lidas. Marcar como lido completa o progresso.</p><div class="formfoot"><button type="button" class="quiet" id="cancel">Cancelar</button><div><button type="button" class="dangerbtn hidden" id="deleteFromForm">Excluir</button><button type="submit" class="primary">Salvar livro</button></div></div></form></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js" crossorigin="anonymous"></script>
 <script>
 const KEY='minha-biblioteca-v1',GOAL='minha-biblioteca-meta-v1';let books=[],editing=null,page='inicio',activeGroup=null,goal=12,toastTimer;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -281,48 +282,62 @@ $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEvent
 
 
 function validISBN13(value){const n=String(value).replace(/\D/g,'');if(!/^97[89]\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
-let isbnStream=null,isbnScanFrame=0,isbnDetector=null,isbnScanning=false;
+let isbnStream=null,isbnScanFrame=0,isbnDetector=null,isbnScanning=false,isbnZXingControls=null,isbnZXingReader=null;
 function stopISBNScanner(){
  isbnScanning=false;if(isbnScanFrame)cancelAnimationFrame(isbnScanFrame);isbnScanFrame=0;
+ if(isbnZXingControls){try{isbnZXingControls.stop()}catch(e){}isbnZXingControls=null}
  if(isbnStream){isbnStream.getTracks().forEach(track=>track.stop());isbnStream=null}
  const video=$('#isbnVideo');if(video){video.pause();video.srcObject=null}
  $('#isbnScanner')?.classList.add('hidden');
 }
 async function startISBNScanner(){
  const panel=$('#isbnScanner'),video=$('#isbnVideo'),status=$('#scannerStatus'),button=$('#scanISBNBtn');
- if(!navigator.mediaDevices?.getUserMedia){toast('Este navegador não permite acessar a câmera.');return}
- if(!('BarcodeDetector'in window)){status.textContent='A leitura automática não é compatível com este navegador. Use o campo ISBN-13 para digitar o código.';panel.classList.remove('hidden');return}
+ if(!navigator.mediaDevices?.getUserMedia){toast('Abra o aplicativo pelo Chrome e permita o acesso à câmera.');return}
+ panel.classList.remove('hidden');button.disabled=true;status.textContent='Preparando leitor de código de barras...';
  try{
-  const supported=await BarcodeDetector.getSupportedFormats();
-  if(!supported.includes('ean_13'))throw Error('EAN-13 não disponível neste navegador');
-  isbnDetector=new BarcodeDetector({formats:['ean_13']});
-  panel.classList.remove('hidden');button.disabled=true;status.textContent='Abrindo câmera traseira...';
-  isbnStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
-  video.srcObject=isbnStream;await video.play();
-  const track=isbnStream.getVideoTracks()[0];
-  try{await track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
-  status.textContent='Aponte a câmera para as barras do código ISBN-13. Mantenha o livro firme e bem iluminado.';
-  isbnScanning=true;button.textContent='Câmera ativa';
-  const scan=async()=>{
-   if(!isbnScanning||!video.videoWidth){if(isbnScanning)isbnScanFrame=requestAnimationFrame(scan);return}
-   try{
-    const codes=await isbnDetector.detect(video);
-    const found=codes.find(x=>x.format==='ean_13'&&validISBN13(x.rawValue));
-    if(found){
-     const code=String(found.rawValue).replace(/\D/g,'');$('#isbnLookup').value=code;
-     stopISBNScanner();button.disabled=false;button.textContent='▣ Ler com câmera';
-     toast('ISBN identificado! Buscando os dados do livro...');
-     lookupISBN();return;
+  if('BarcodeDetector'in window){
+   try{const supported=await BarcodeDetector.getSupportedFormats();if(supported.includes('ean_13'))isbnDetector=new BarcodeDetector({formats:['ean_13']})}catch(e){isbnDetector=null}
+  }
+  if(isbnDetector){
+   status.textContent='Abrindo câmera traseira...';
+   isbnStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+   video.srcObject=isbnStream;await video.play();
+   try{await isbnStream.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+   status.textContent='Aponte para as barras na parte de trás do livro. A leitura será automática.';
+   isbnScanning=true;button.textContent='Leitor ativo';
+   const scan=async()=>{
+    if(!isbnScanning)return;
+    if(video.readyState>=2&&video.videoWidth){
+     try{const codes=await isbnDetector.detect(video),found=codes.find(x=>x.format==='ean_13'&&validISBN13(x.rawValue));if(found){isbnFound(found.rawValue);return}}catch(e){}
     }
-   }catch(e){}
-   if(isbnScanning)isbnScanFrame=requestAnimationFrame(scan);
-  };
-  isbnScanFrame=requestAnimationFrame(scan);
+    if(isbnScanning)isbnScanFrame=requestAnimationFrame(scan);
+   };
+   isbnScanFrame=requestAnimationFrame(scan);
+   return;
+  }
+  if(!window.ZXingBrowser?.BrowserMultiFormatReader)throw Error('Leitor de código não carregou. Verifique a conexão com a internet e tente novamente.');
+  status.textContent='Iniciando leitor compatível com este aparelho...';
+  isbnZXingReader=new ZXingBrowser.BrowserMultiFormatReader();
+  isbnScanning=true;button.textContent='Leitor ativo';
+  isbnZXingControls=await isbnZXingReader.decodeFromVideoDevice(undefined,video,(result,error)=>{
+   if(!isbnScanning||!result)return;
+   const code=result.getText?.()||'';
+   if(validISBN13(code))isbnFound(code);
+  });
+  try{await video.play()}catch(e){}
+  status.textContent='Aponte a câmera traseira para as barras do ISBN na parte de trás do livro. Segure firme e aproxime até focar.';
  }catch(error){
   stopISBNScanner();button.disabled=false;button.textContent='▣ Ler com câmera';
-  const message=error?.name==='NotAllowedError'?'Permita o acesso à câmera nas configurações do navegador.':error?.name==='NotFoundError'?'Nenhuma câmera foi encontrada neste aparelho.':'Não foi possível iniciar a câmera. Confira a permissão e tente novamente.';
+  const message=error?.name==='NotAllowedError'?'Permita o acesso à câmera nas configurações do Chrome.':error?.name==='NotFoundError'?'Nenhuma câmera foi encontrada neste aparelho.':error?.message||'Não foi possível iniciar a câmera. Confira a permissão e tente novamente.';
   status.textContent=message;panel.classList.remove('hidden');toast(message);
  }
+}
+function isbnFound(value){
+ const code=String(value).replace(/\D/g,'');if(!validISBN13(code))return;
+ $('#isbnLookup').value=code;stopISBNScanner();
+ const button=$('#scanISBNBtn');button.disabled=false;button.textContent='▣ Ler com câmera';
+ toast('Código ISBN identificado! Buscando informações do livro...');
+ lookupISBN();
 }
 async function lookupISBN(){
  const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\D/g,'');
