@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><form class="dialog" id="bookForm"><h2 id="formTitle">Adicionar à estante</h2><p class="dialog-intro">Preencha o que souber. Você pode completar os detalhes depois.</p><div class="fields">
 <label class="wide">Buscar pelo código de barras (ISBN-13 / EAN-13)
 <div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="secondary" id="cameraBtn">▣ Ler com câmera</button></div>
-<div id="cameraPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#191520"><video id="barcodeVideo" autoplay muted playsinline style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:9px;background:#08060c"></video><p id="cameraStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopCamera">Fechar câmera</button></div>
+<div id="cameraPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#191520"><video id="barcodeVideo" autoplay muted playsinline title="Toque na imagem para tentar focar" style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:9px;background:#08060c;touch-action:manipulation"></video><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" id="focusAuto">◎ Foco automático</button><button type="button" class="secondary" id="focusNear">＋ Focar de perto</button><button type="button" class="secondary" id="focusFar">－ Focar de longe</button></div><p id="cameraStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopCamera">Fechar câmera</button></div>
 <small class="hint">Aponte a câmera para o código ISBN-13 na parte de trás do livro. Quando for reconhecido, os dados serão buscados automaticamente.</small></label>
 <label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
 <label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" maxlength="70" placeholder="Fantasia, romance..."></label>
@@ -206,6 +206,29 @@ async function scanWithNativeDetector(video){
  };
  scan();
 }
+async function setCameraFocus(mode){
+ const track=cameraStream?.getVideoTracks?.()[0]||$('#barcodeVideo')?.srcObject?.getVideoTracks?.()[0];
+ if(!track){toast('A câmera ainda está iniciando.');return}
+ try{
+  const caps=track.getCapabilities?.()||{};
+  if(caps.focusMode?.includes(mode)){
+   await track.applyConstraints({advanced:[{focusMode:mode}]});
+   toast(mode==='continuous'?'Foco automático ativado.':'Ajuste de foco aplicado.');
+  }else if(mode==='continuous'){
+   toast('O aparelho não oferece controle de foco por este navegador. Toque no código para tentar focar.');
+  }else{
+   toast('O foco manual não é compatível com esta câmera. Use o foco automático.');
+  }
+ }catch(e){toast('Não foi possível ajustar o foco nesta câmera.')}
+}
+$('#focusAuto').addEventListener('click',()=>setCameraFocus('continuous'));
+$('#focusNear').addEventListener('click',()=>setCameraFocus('single-shot'));
+$('#focusFar').addEventListener('click',()=>setCameraFocus('continuous'));
+$('#barcodeVideo').addEventListener('click',async()=>{
+ const track=cameraStream?.getVideoTracks?.()[0]||$('#barcodeVideo').srcObject?.getVideoTracks?.()[0];
+ if(!track)return;
+ try{const caps=track.getCapabilities?.()||{};if(caps.focusMode?.includes('single-shot'))await track.applyConstraints({advanced:[{focusMode:'single-shot'}]});else if(caps.focusMode?.includes('continuous'))await track.applyConstraints({advanced:[{focusMode:'continuous'}]});toast('Tentando ajustar o foco...')}catch(e){toast('A câmera não permite ajuste manual de foco.')}
+});
 async function startBarcodeCamera(){
  if(!navigator.mediaDevices?.getUserMedia){toast('A câmera não está disponível neste navegador.');return}
  await stopBarcodeCamera();
