@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><form class="dialog" id="bookForm"><h2 id="formTitle">Adicionar à estante</h2><p class="dialog-intro">Preencha o que souber. Você pode completar os detalhes depois.</p><div class="fields">
 <label class="wide">Buscar pelo código de barras (ISBN-13 / EAN-13)
 <div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="secondary" id="cameraBtn">▣ Ler com câmera</button></div>
-<div id="cameraPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#191520"><video id="barcodeVideo" autoplay muted playsinline title="Toque na imagem para tentar focar" style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:9px;background:#08060c;touch-action:manipulation"></video><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" id="focusAuto">◎ Foco automático</button><button type="button" class="secondary" id="focusNear">＋ Focar de perto</button><button type="button" class="secondary" id="focusFar">－ Focar de longe</button></div><p id="cameraStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopCamera">Fechar câmera</button></div>
+<div id="cameraPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#191520"><video id="barcodeVideo" autoplay muted playsinline title="Toque na imagem para tentar focar" style="display:block;width:100%;max-height:230px;object-fit:cover;border-radius:9px;background:#08060c;touch-action:manipulation"></video><div id="barcodeHtml5" class="hidden" style="width:100%;overflow:hidden;border-radius:9px;background:#08060c"></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" id="focusAuto">◎ Foco automático</button><button type="button" class="secondary" id="focusNear">＋ Focar de perto</button><button type="button" class="secondary" id="focusFar">－ Focar de longe</button></div><p id="cameraStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopCamera">Fechar câmera</button></div>
 <small class="hint">Aponte a câmera para o código ISBN-13 na parte de trás do livro. Quando for reconhecido, os dados serão buscados automaticamente.</small></label>
 <label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
 <label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" maxlength="70" placeholder="Fantasia, romance..."></label>
@@ -171,9 +171,11 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{page=b.datase
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});$('#deleteFromForm').onclick=()=>editing&&removeBook(editing);
 
 
-let cameraStream=null,scannerActive=false,barcodeDetector=null,zxingReader=null,scanBusy=false,scanTimer=null;
+let cameraStream=null,scannerActive=false,barcodeDetector=null,zxingReader=null,html5Scanner=null,scanBusy=false,scanTimer=null;
 async function stopBarcodeCamera(){
  scannerActive=false;scanBusy=false;if(scanTimer)clearTimeout(scanTimer);scanTimer=null;
+ if(html5Scanner){try{await html5Scanner.stop()}catch(e){}try{html5Scanner.clear()}catch(e){}html5Scanner=null}
+ $('#barcodeHtml5')?.classList.add('hidden');$('#barcodeVideo')?.classList.remove('hidden');
  try{if(zxingReader)zxingReader.reset()}catch(e){}
  zxingReader=null;
  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
@@ -184,6 +186,10 @@ function acceptScannedCode(value){
  const code=String(value||'').replace(/\D/g,'');
  if(!validISBN13(code))return false;
  $('#isbnLookup').value=code;stopBarcodeCamera();toast('ISBN reconhecido! Buscando os dados...');lookupISBN();return true;
+}
+function loadHtml5Qr(){
+ if(window.Html5Qrcode)return Promise.resolve(window.Html5Qrcode);
+ return new Promise((resolve,reject)=>{const urls=['https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];let i=0;const next=()=>{if(window.Html5Qrcode){resolve(window.Html5Qrcode);return}if(i>=urls.length){reject(Error('Leitor alternativo indisponível'));return}const script=document.createElement('script');script.src=urls[i++];script.async=true;script.onload=()=>window.Html5Qrcode?resolve(window.Html5Qrcode):next();script.onerror=next;document.head.appendChild(script)};next()});
 }
 function loadZXing(){
  if(window.ZXing?.BrowserMultiFormatReader)return Promise.resolve(window.ZXing);
@@ -255,7 +261,14 @@ async function startBarcodeCamera(){
    });
   }catch(scanError){
    if('BarcodeDetector'in window){await scanWithNativeDetector(video);$('#cameraStatus').textContent='Leitor alternativo ativo. Mantenha o código centralizado.'}
-   else throw scanError;
+   else{
+    cameraStream?.getTracks().forEach(t=>t.stop());cameraStream=null;video.pause();video.srcObject=null;video.classList.add('hidden');
+    $('#cameraStatus').textContent='Ativando segundo leitor de códigos...';
+    const Html5=await loadHtml5Qr();html5Scanner=new Html5('barcodeHtml5',{verbose:false,formatsToSupport:[Html5.SupportedFormats.EAN_13]});
+    $('#barcodeHtml5').classList.remove('hidden');
+    await html5Scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:280,height:130},aspectRatio:1.777},decoded=>{if(acceptScannedCode(decoded))$('#cameraStatus').textContent='ISBN reconhecido. Buscando os dados do livro...'},()=>{});
+    scannerActive=true;$('#cameraStatus').textContent='Segundo leitor ativo. Centralize o código de barras e aguarde.';
+   }
   }
  }catch(e){
   const name=e?.name||'';
