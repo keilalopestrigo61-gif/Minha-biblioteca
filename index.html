@@ -39,7 +39,7 @@
 <label>Total de páginas<input name="pages" type="number" min="0" max="100000" placeholder="Ex.: 320"></label><label>Páginas lidas<input name="pagesRead" type="number" min="0" max="100000" placeholder="Ex.: 85"></label>
 <label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,5"></label><label>Ano da leitura<input name="yearRead" type="number" min="1900" max="2100" placeholder="Preencha ao começar/concluir"></label>
 <label>Data de início<input name="startDate" type="date"></label><label>Data de conclusão<input name="finishDate" type="date"></label>
-<label>Editora<input name="publisher" maxlength="90" placeholder="Editora"></label><label>Idioma<input name="language" maxlength="40" placeholder="Português, inglês..."></label>
+<label>Editora<input name="publisher" maxlength="90" placeholder="Editora"></label><label>Idioma<input name="language" maxlength="40" placeholder="Português, inglês..."></label><label>Data de publicação<input name="publishedDate" maxlength="30" placeholder="Ex.: 2024"></label><label class="wide">Sinopse<textarea name="description" rows="3" maxlength="3000" placeholder="Sinopse do livro..."></textarea></label>
 <label class="wide">Link da capa<input name="cover" type="url" placeholder="https://..."></label>
 <label class="wide">Minha frase favorita<textarea name="quote" rows="2" maxlength="500" placeholder="Um trecho que quero guardar..."></textarea></label>
 <label class="wide">Minhas anotações<textarea name="notes" rows="3" maxlength="1800" placeholder="Impressões, personagens, comentários..."></textarea></label>
@@ -49,7 +49,7 @@
 const KEY='minha-biblioteca-v1',GOAL='minha-biblioteca-meta-v1';let books=[],editing=null,page='inicio',activeGroup=null,goal=12,toastTimer;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
-function normalize(b){return{id:b.id||uid(),title:String(b.title||''),author:String(b.author||''),genre:String(b.genre||''),series:String(b.series||''),seriesOrder:Number(b.seriesOrder)||0,yearRead:Number(b.yearRead)||0,status:b.status||'Quero ler',pages:Math.max(0,Number(b.pages)||0),pagesRead:Math.max(0,Number(b.pagesRead)||0),rating:Math.max(0,Math.min(5,Number(b.rating)||0)),notes:String(b.notes||''),cover:String(b.cover||''),format:String(b.format||''),favorite:Boolean(b.favorite),startDate:b.startDate||'',finishDate:b.finishDate||'',publisher:String(b.publisher||''),language:String(b.language||''),isbn:String(b.isbn||''),quote:String(b.quote||'')}}
+function normalize(b){return{id:b.id||uid(),title:String(b.title||''),author:String(b.author||''),genre:String(b.genre||''),series:String(b.series||''),seriesOrder:Number(b.seriesOrder)||0,yearRead:Number(b.yearRead)||0,status:b.status||'Quero ler',pages:Math.max(0,Number(b.pages)||0),pagesRead:Math.max(0,Number(b.pagesRead)||0),rating:Math.max(0,Math.min(5,Number(b.rating)||0)),notes:String(b.notes||''),cover:String(b.cover||''),format:String(b.format||''),favorite:Boolean(b.favorite),startDate:b.startDate||'',finishDate:b.finishDate||'',publisher:String(b.publisher||''),language:String(b.language||''),isbn:String(b.isbn||''),publishedDate:String(b.publishedDate||''),description:String(b.description||''),quote:String(b.quote||'')}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');books=Array.isArray(d)?d.filter(x=>x&&typeof x==='object').map(normalize):[]}catch{books=[]}try{goal=Math.max(1,Number(localStorage.getItem(GOAL))||12)}catch{goal=12}}
 function save(){localStorage.setItem(KEY,JSON.stringify(books))}
 function progress(b){return b.status==='Lido'?100:b.pages?Math.min(100,Math.round(b.pagesRead/b.pages*100)):0}
@@ -66,54 +66,101 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{page=b.datase
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});$('#deleteFromForm').onclick=()=>editing&&removeBook(editing);
 
 
-let cameraStream=null,scanFrame=null,scannerActive=false,barcodeDetector=null;
-async function stopBarcodeCamera(){scannerActive=false;if(scanFrame!==null)cancelAnimationFrame(scanFrame);scanFrame=null;if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}const video=$('#barcodeVideo');if(video)video.srcObject=null;$('#cameraPanel').classList.add('hidden');$('#cameraBtn').textContent='▣ Ler com câmera'}
-async function scanBarcodeFrame(){if(!scannerActive||!barcodeDetector)return;const video=$('#barcodeVideo');if(video.readyState>=2){try{const codes=await barcodeDetector.detect(video);const found=codes.find(x=>x.format==='ean_13');if(found){$('#isbnLookup').value=found.rawValue;await stopBarcodeCamera();toast('Código reconhecido! Buscando o livro...');await lookupISBN();return}}catch(e){}}if(scannerActive)scanFrame=requestAnimationFrame(scanBarcodeFrame)}
-async function startBarcodeCamera(){if(!('BarcodeDetector'in window)){toast('Seu navegador não oferece leitura de código pela câmera. Use o campo para digitar o ISBN.');return}if(!navigator.mediaDevices?.getUserMedia){toast('A câmera não está disponível neste navegador.');return}try{await stopBarcodeCamera();barcodeDetector=new BarcodeDetector({formats:['ean_13']});cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});const video=$('#barcodeVideo');video.srcObject=cameraStream;$('#cameraPanel').classList.remove('hidden');$('#cameraBtn').textContent='Câmera aberta';await video.play();scannerActive=true;scanBarcodeFrame()}catch(e){await stopBarcodeCamera();toast(e.name==='NotAllowedError'?'Permita o acesso à câmera para ler o código.':'Não foi possível abrir a câmera. Confira a permissão do navegador.')}}
+let cameraStream=null,scannerActive=false,barcodeDetector=null,zxingReader=null,scanBusy=false,scanTimer=null;
+async function stopBarcodeCamera(){
+ scannerActive=false;scanBusy=false;if(scanTimer)clearTimeout(scanTimer);scanTimer=null;
+ try{if(zxingReader)zxingReader.reset()}catch(e){}
+ zxingReader=null;
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ const video=$('#barcodeVideo');if(video){video.pause();video.srcObject=null}
+ $('#cameraPanel').classList.add('hidden');$('#cameraBtn').textContent='▣ Ler com câmera';
+}
+function acceptScannedCode(value){
+ const code=String(value||'').replace(/\D/g,'');
+ if(!validISBN13(code))return false;
+ $('#isbnLookup').value=code;stopBarcodeCamera();toast('ISBN reconhecido! Buscando os dados...');lookupISBN();return true;
+}
+function loadZXing(){
+ return new Promise((resolve,reject)=>{
+  if(window.ZXing?.BrowserMultiFormatReader){resolve(window.ZXing);return}
+  const old=document.querySelector('script[data-zxing]');
+  if(old){old.addEventListener('load',()=>resolve(window.ZXing),{once:true});old.addEventListener('error',reject,{once:true});return}
+  const script=document.createElement('script');script.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';script.dataset.zxing='1';
+  script.onload=()=>window.ZXing?resolve(window.ZXing):reject(Error('ZXing indisponível'));script.onerror=()=>reject(Error('Falha ao carregar leitor'));document.head.appendChild(script);
+ });
+}
+async function scanWithNativeDetector(video){
+ barcodeDetector=new BarcodeDetector({formats:['ean_13']});scannerActive=true;
+ const scan=async()=>{
+  if(!scannerActive||scanBusy)return;
+  scanBusy=true;
+  try{if(video.readyState>=2){const codes=await barcodeDetector.detect(video);const found=codes.find(x=>x.format==='ean_13');if(found&&acceptScannedCode(found.rawValue))return}}
+  catch(e){}
+  finally{scanBusy=false}
+  if(scannerActive)scanTimer=setTimeout(scan,180);
+ };
+ scan();
+}
+async function startBarcodeCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){toast('A câmera não está disponível neste navegador.');return}
+ await stopBarcodeCamera();
+ $('#cameraPanel').classList.remove('hidden');$('#cameraBtn').textContent='Câmera aberta';$('#cameraStatus').textContent='Preparando a câmera. Mantenha o código inteiro dentro da imagem.';
+ try{
+  const video=$('#barcodeVideo');
+  if('BarcodeDetector'in window){
+   cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:'continuous'}});
+   video.srcObject=cameraStream;await video.play();await scanWithNativeDetector(video);
+  }else{
+   const ZX=await loadZXing();scannerActive=true;
+   const hints=new Map();hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13]);hints.set(ZX.DecodeHintType.TRY_HARDER,true);
+   zxingReader=new ZX.BrowserMultiFormatReader(hints,{delayBetweenScanAttempts:120,delayBetweenScanSuccess:500});
+   await zxingReader.decodeFromVideoDevice(undefined,video,(result,error)=>{
+    if(!scannerActive||!result)return;
+    acceptScannedCode(result.getText());
+   });
+   cameraStream=video.srcObject?video.srcObject:null;
+  }
+  const track=cameraStream?.getVideoTracks?.()[0];
+  if(track?.applyConstraints){try{await track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}}
+ }catch(e){
+  await stopBarcodeCamera();
+  toast(e.name==='NotAllowedError'?'Permita o acesso à câmera para ler o código.':e.name==='NotFoundError'?'Não encontrei uma câmera disponível.':'Não foi possível iniciar a leitura. Tente novamente ou digite o ISBN.');
+ }
+}
 $('#cameraBtn').addEventListener('click',startBarcodeCamera);$('#stopCamera').addEventListener('click',stopBarcodeCamera);
 function validISBN13(value){const n=String(value).replace(/\D/g,'');if(!/^97[89]\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
 async function lookupISBN(){
- const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\\D/g,'');
+ const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\D/g,'');
  if(!validISBN13(code)){toast('Digite um ISBN-13 válido com 13 números');input.focus();return}
- btn.disabled=true;btn.textContent='Buscando...';
- const form=$('#bookForm');
- const fill=(v)=>{
-  if(!v)return false;
-  const set=(name,value)=>{const el=form.elements[name];if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value)};
-  set('title',v.title);set('author',Array.isArray(v.authors)?v.authors.join(', '):v.author);
-  set('genre',Array.isArray(v.categories)?v.categories.join(', '):v.genre);
-  set('pages',v.pageCount||v.pages);set('publisher',v.publisher);set('language',v.language);set('isbn',code);
-  if(v.publishedDate){const year=String(v.publishedDate).match(/\\d{4}/);if(year)set('yearRead',year[0])}
-  const cover=v.imageLinks?.thumbnail||v.cover;if(cover&&!form.elements.cover.value)form.elements.cover.value=String(cover).replace(/^http:/,'https:');
-  return Boolean(form.elements.title.value);
+ btn.disabled=true;btn.textContent='Buscando...';const form=$('#bookForm');
+ const merge=(target,source)=>{for(const [k,v] of Object.entries(source||{}))if((target[k]===undefined||target[k]===''||target[k]===null)&&v!==undefined&&v!==null&&v!=='')target[k]=v;return target};
+ const fromGoogle=async()=>{
+  const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code)+'&maxResults=20');
+  if(!res.ok)throw Error('Google Books indisponível');const data=await res.json();
+  const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/-/g,'')===code));
+  if(!item)return {};
+  const v=item.volumeInfo||{};
+  return {title:v.title,author:v.authors?.join(', '),genre:v.categories?.join(', '),pages:v.pageCount,publisher:v.publisher,language:v.language,publishedDate:v.publishedDate,description:v.description,cover:v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.thumbnail,series:v.seriesInfo?.bookDisplayNumber?'Volume '+v.seriesInfo.bookDisplayNumber:''};
  };
- const localCatalog={
-  '9786583060341':{title:'Grupo de Apoio a Serial Killers',author:'Saratoga Schaefer',genre:'Thriller psicológico, suspense investigativo, crime',pages:352,publisher:'Mood',language:'Português',publishedDate:'2025'}
+ const fromOpenLibrary=async()=>{
+  const urls=['https://openlibrary.org/api/books?bibkeys=ISBN:'+encodeURIComponent(code)+'&format=json&jscmd=data','https://openlibrary.org/isbn/'+encodeURIComponent(code)+'.json'];
+  let data={};
+  for(const url of urls){try{const res=await fetch(url);if(!res.ok)continue;const json=await res.json();if(url.includes('/api/books'))data=json['ISBN:'+code]||{};else data=merge(data,json);if(Object.keys(data).length)break}catch(e){}}
+  const authors=Array.isArray(data.authors)?data.authors.map(x=>x.name||x.author?.name).filter(Boolean):[];
+  const subjects=Array.isArray(data.subjects)?data.subjects.map(x=>typeof x==='string'?x:x.name).filter(Boolean):[];
+  return {title:data.title,author:authors.join(', '),genre:subjects.slice(0,5).join(', '),pages:data.number_of_pages,publisher:Array.isArray(data.publishers)?data.publishers.map(x=>x.name||x).join(', '):'',language:Array.isArray(data.languages)?data.languages.map(x=>x.key?.split('/').pop()).join(', '):'',publishedDate:data.publish_date,description:typeof data.description==='string'?data.description:data.description?.value,cover:data.cover?.large||data.cover?.medium||data.cover?.small,series:Array.isArray(data.series)?data.series.join(', '):''};
  };
  try{
-  let found=false,lastError=null;
-  const urls=[
-   'https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code)+'&maxResults=10',
-   'https://openlibrary.org/api/books?bibkeys=ISBN:'+encodeURIComponent(code)+'&format=json&jscmd=data'
-  ];
-  for(let i=0;i<urls.length&&!found;i++){
-   try{
-    const response=await fetch(urls[i]);
-    if(!response.ok)throw Error('network');
-    const data=await response.json();
-    if(i===0){
-     const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/-/g,'')===code))||(data.items||[])[0];
-     if(item)found=fill(item.volumeInfo||{});
-    }else{
-     const item=data['ISBN:'+code];
-     if(item)found=fill({title:item.title,authors:item.authors?.map(x=>x.name),pages:item.number_of_pages,publisher:item.publishers?.map(x=>x.name).join(', '),publishedDate:item.publish_date,cover:item.cover?.large||item.cover?.medium||item.cover?.small,genre:item.subjects?.slice(0,3).map(x=>x.name).join(', ')});
-    }
-   }catch(e){lastError=e}
-  }
-  if(!found&&localCatalog[code])found=fill(localCatalog[code]);
-  if(!found)throw Error(lastError?'network':'notfound');
-  toast('Livro encontrado! Confira os dados antes de salvar ♡');
- }catch(err){toast(err.message==='notfound'?'Nenhum livro encontrado nas bases consultadas.':'Não foi possível consultar as bases agora. Tente novamente.')}
+  const results=await Promise.allSettled([fromGoogle(),fromOpenLibrary()]);
+  const combined={};for(const result of results)if(result.status==='fulfilled')merge(combined,result.value);
+  const local={'9786583060341':{title:'Grupo de Apoio a Serial Killers',author:'Saratoga Schaefer',genre:'Thriller psicológico, suspense investigativo, crime',publisher:'Mood',language:'Português'}};
+  merge(combined,local[code]||{});
+  if(!combined.title)throw Error('notfound');
+  const map={title:'title',author:'author',genre:'genre',pages:'pages',publisher:'publisher',language:'language',publishedDate:'publishedDate',description:'description',series:'series',cover:'cover'};
+  for(const [source,name] of Object.entries(map)){const el=form.elements[name],value=combined[source];if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value).replace(/^http:/,'https:')}
+  if(form.elements.isbn)form.elements.isbn.value=code;
+  toast('Dados encontrados! Preenchi os campos disponíveis. Confira antes de salvar ♡');
+ }catch(e){toast(e.message==='notfound'?'Esse ISBN não foi localizado nas bases consultadas.':'Falha na consulta. Confira a internet e tente novamente.')}
  finally{btn.disabled=false;btn.textContent='Buscar'}
 }
 $('#lookupBtn').addEventListener('click',lookupISBN);$('#isbnLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupISBN()}});
