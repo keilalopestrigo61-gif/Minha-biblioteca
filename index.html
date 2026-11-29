@@ -499,30 +499,31 @@ footer{color:var(--soft)}
 
 .progress-status-label{display:block;margin:15px 0 6px;font-size:12px;font-weight:700;color:var(--muted)}.progress-status{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;margin-bottom:12px}
 
-/* Lista editorial: composição de catálogo literário */
-#books:has(.shelf-list-card){counter-reset:editorial-section}
-#books .shelf-list-card{counter-increment:editorial-section;position:relative;margin:22px 0 28px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:5px;background:var(--surface);box-shadow:none}
-#books .shelf-list-card .shelf-status-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 11px;border-bottom:1px solid var(--line)}
-#books .shelf-list-card .shelf-status-head:before{content:"SEÇÃO 0" counter(editorial-section);display:block;position:absolute;top:18px;right:16px;color:var(--soft);font-size:9px;font-weight:800;letter-spacing:1.8px}
-#books .shelf-list-card .shelf-status-head h2{font:normal 25px/1.1 Georgia,serif;letter-spacing:-.45px;margin:13px 0 0}
-#books .shelf-list-card .shelf-status-head span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding-right:76px}
+/* Catálogo de livraria: lista com capas e ficha editorial */
+#books:has(.shelf-list-card){counter-reset:catalog-section}
+#books .shelf-list-card{counter-increment:catalog-section;margin:22px 0 28px;padding:17px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 5px 18px #0000000a}
+#books .shelf-list-card .shelf-status-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 5px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+#books .shelf-list-card .shelf-status-head:before{content:"COLEÇÃO 0" counter(catalog-section);display:block;position:absolute;margin-top:-38px;color:var(--soft);font-size:8px;font-weight:800;letter-spacing:1.6px}
+#books .shelf-list-card .shelf-status-head h2{font:normal 24px/1.15 Georgia,serif;letter-spacing:-.35px;margin:12px 0 0}
+#books .shelf-list-card .shelf-status-head span{font-size:10px;color:var(--muted);letter-spacing:.35px}
 #books .shelf-list-card .shelf-compact-list{display:flex;flex-direction:column;gap:0;margin:0}
-#books .shelf-list-card .shelf-list-book{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;column-gap:14px;padding:13px 34px 13px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
-#books .shelf-list-card .shelf-list-book:last-child{border-bottom:0;padding-bottom:3px}
-#books .shelf-list-card .shelf-list-book>.cover{grid-row:1;grid-column:1;width:58px;height:84px;flex:none;border-radius:2px;object-fit:cover;box-shadow:2px 3px 8px #0003}
+#books .shelf-list-card .shelf-list-book{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;column-gap:15px;padding:15px 35px 15px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+#books .shelf-list-card .shelf-list-book:last-child{border-bottom:0;padding-bottom:5px}
+#books .shelf-list-card .shelf-list-book>.cover{grid-row:1;grid-column:1;width:72px;height:105px;flex:none;border-radius:4px;object-fit:cover;background:var(--surface2);box-shadow:0 4px 12px #0003}
 #books .shelf-list-card .shelf-list-book>.bookinfo{grid-row:1;grid-column:2;min-width:0;padding:0}
-#books .shelf-list-card .shelf-list-book h3{font:normal 17px/1.22 Georgia,serif;letter-spacing:-.2px;margin:0 0 5px}
-#books .shelf-list-card .shelf-list-book .author{font-size:10px;letter-spacing:.65px;text-transform:uppercase;margin:0 0 7px}
-#books .shelf-list-card .shelf-list-book .metadata{font-size:10px;color:var(--muted);letter-spacing:.15px}
-#books .shelf-list-card .shelf-list-book .shelf-list-progress{margin-top:9px}
-#books .shelf-list-card .shelf-list-progress-label{font-size:9px;letter-spacing:.2px}
-#books .shelf-list-card .shelf-list-progress .bar{height:3px;margin-top:6px;border-radius:0}
-#books .shelf-list-card .shelf-list-progress .bar span{border-radius:0}
-#books .shelf-list-card .shelf-list-book .bookactions{margin-top:8px}
-#books .shelf-list-card .shelf-list-book .bookactions button{padding:3px 0;border:0;border-bottom:1px solid var(--accent);border-radius:0;background:transparent;color:var(--text);font-size:9px;letter-spacing:.35px}
-#books .shelf-list-card .shelf-list-book .fav{right:0;top:14px;width:25px;height:25px;background:transparent;border:0;font-size:17px}
-#books .shelf-list-card .shelf-carousel-empty{padding:13px 2px;border:0;border-radius:0;background:transparent;font-size:11px}
-@media(max-width:380px){#books .shelf-list-card{padding:15px 12px}#books .shelf-list-card .shelf-list-book{grid-template-columns:50px minmax(0,1fr);column-gap:11px;padding-right:28px}#books .shelf-list-card .shelf-list-book>.cover{width:50px;height:73px}#books .shelf-list-card .shelf-status-head h2{font-size:22px}}
+#books .shelf-list-card .shelf-list-book h3{font:normal 18px/1.2 Georgia,serif;letter-spacing:-.2px;margin:0 0 5px}
+#books .shelf-list-card .shelf-list-book .author{font-size:10px;line-height:1.4;letter-spacing:.8px;text-transform:uppercase;margin:0 0 9px;color:var(--muted)}
+#books .shelf-list-card .shelf-list-book .metadata{font-size:10px;line-height:1.6;color:var(--soft);letter-spacing:.1px}
+#books .shelf-list-card .shelf-list-book .rating{color:var(--gold);font-weight:750}
+#books .shelf-list-card .shelf-list-book .shelf-list-progress{margin-top:10px}
+#books .shelf-list-card .shelf-list-progress-label{font-size:9px;letter-spacing:.15px}
+#books .shelf-list-card .shelf-list-progress .bar{height:4px;margin-top:6px;border-radius:5px}
+#books .shelf-list-card .shelf-list-progress .bar span{border-radius:5px}
+#books .shelf-list-card .shelf-list-book .bookactions{margin-top:9px}
+#books .shelf-list-card .shelf-list-book .bookactions button{padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);color:var(--text);font-size:9px;letter-spacing:.2px}
+#books .shelf-list-card .shelf-list-book .fav{right:0;top:15px;width:27px;height:27px;background:var(--surface2);border:1px solid var(--line);font-size:15px}
+#books .shelf-list-card .shelf-carousel-empty{padding:14px 2px;border:0;border-radius:0;background:transparent;font-size:11px}
+@media(max-width:380px){#books .shelf-list-card{padding:15px 12px}#books .shelf-list-card .shelf-list-book{grid-template-columns:62px minmax(0,1fr);column-gap:12px;padding-right:30px}#books .shelf-list-card .shelf-list-book>.cover{width:62px;height:91px}#books .shelf-list-card .shelf-list-book h3{font-size:16px}#books .shelf-list-card .shelf-status-head h2{font-size:22px}}
 
 /* Organização da Estante */
 .shelf-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin:8px 0 24px;padding:19px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,var(--surface),var(--surface2))}
