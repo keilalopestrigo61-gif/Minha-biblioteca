@@ -222,7 +222,7 @@ function applyAppearance(){
  root.dataset.theme=theme;root.dataset.accent=accent==='lilac'?'sage':accent;if(accent==='lilac')localStorage.setItem(ACCENT_KEY,'sage');
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='light'?'#f7f4f8':'#17131f');
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme));
- document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===accent));
+ document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===root.dataset.accent));
 }
 $('#themeBtn').addEventListener('click',()=>{const panel=$('#themePanel'),open=panel.classList.toggle('hidden')===false;$('#themeBtn').setAttribute('aria-expanded',String(open))});
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(THEME_KEY,b.dataset.themeChoice);applyAppearance()}));
