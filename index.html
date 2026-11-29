@@ -151,10 +151,15 @@ async function resolveBookCover(book){
  return '';
 }
 async function loadMissingCovers(){
- const missing=books.filter(b=>!b.coverData&&!b.cover&&(b.isbn||b.title));
- for(const book of missing){
-  const url=await resolveBookCover(book);
-  if(url&&!book.coverData&&!book.cover){const stored=await imageToStoredData(url);if(stored)book.coverData=stored;else book.cover=url;save();render()}
+ for(const book of books){
+  if(book.cover&&!book.coverData){
+   const stored=await imageToStoredData(book.cover);
+   if(stored){book.coverData=stored;save();render()}
+  }
+  if(!book.coverData&&!book.cover&&(book.isbn||book.title)){
+   const url=await resolveBookCover(book);
+   if(url){const stored=await imageToStoredData(url);if(stored)book.coverData=stored;else book.cover=url;save();render()}
+  }
  }
 }
 function render(){updateDashboard();document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const names={inicio:'Continue sua jornada',estante:'Minha estante',autores:'Autores',series:'Séries de livros',generos:'Gêneros literários',anos:'Anos de leitura',favoritos:'Seus favoritos'};$('#pageTitle').textContent=names[page];$('#toolbar').classList.toggle('hidden',!['estante','favoritos'].includes(page));$('#shelfTools').classList.toggle('hidden',page!=='estante');$('#books').className='bookgrid';if(['autores','series','generos','anos'].includes(page)){renderGroups();return}let list=[...books],q=$('#search').value.trim().toLocaleLowerCase('pt-BR'),f=$('#filter').value,sort=$('#sort').value;if(page==='favoritos')list=list.filter(b=>b.favorite);if(page==='estante'||page==='favoritos')list=list.filter(b=>(!f||b.status===f)&&[b.title,b.author,b.genre,b.series].join(' ').toLocaleLowerCase('pt-BR').includes(q));if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));else if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);else if(sort==='progress')list.sort((a,b)=>progress(b)-progress(a));else if(sort==='oldest')list.reverse();else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(page==='inicio'){list=books.filter(b=>b.status==='Lendo').concat(books.filter(b=>b.status==='Quero ler').slice(0,4));if(!list.length)list=books.slice(0,6);$('#countLabel').textContent=books.length?list.length+' sugestão(ões) para continuar':'Adicione seu primeiro livro para começar';}else $('#countLabel').textContent=list.length+' de '+books.length+' livro(s)';$('#books').innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty"><b>'+((page==='favoritos')?'Seus favoritos começam aqui ♡':books.length?'Nenhum livro encontrado':'Sua estante está esperando por você.')+'</b>'+((page==='favoritos')?'Toque no coração de um livro para guardá-lo nesta página.':books.length?'Tente alterar a busca ou os filtros.':'Adicione um livro e comece a construir sua biblioteca.')+'</div>'}
