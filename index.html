@@ -104,27 +104,28 @@ async function scanWithNativeDetector(video){
 async function startBarcodeCamera(){
  if(!navigator.mediaDevices?.getUserMedia){toast('A câmera não está disponível neste navegador.');return}
  await stopBarcodeCamera();
- $('#cameraPanel').classList.remove('hidden');$('#cameraBtn').textContent='Câmera aberta';$('#cameraStatus').textContent='Preparando a câmera. Mantenha o código inteiro dentro da imagem.';
+ $('#cameraPanel').classList.remove('hidden');$('#cameraBtn').textContent='Câmera aberta';$('#cameraStatus').textContent='Preparando o leitor. Mantenha o código inteiro dentro da imagem e aproxime devagar.';
+ const video=$('#barcodeVideo');
  try{
-  const video=$('#barcodeVideo');
-  if('BarcodeDetector'in window){
-   cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:'continuous'}});
-   video.srcObject=cameraStream;await video.play();await scanWithNativeDetector(video);
-  }else{
-   const ZX=await loadZXing();scannerActive=true;
-   const hints=new Map();hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13]);hints.set(ZX.DecodeHintType.TRY_HARDER,true);
-   zxingReader=new ZX.BrowserMultiFormatReader(hints,{delayBetweenScanAttempts:120,delayBetweenScanSuccess:500});
-   await zxingReader.decodeFromVideoDevice(undefined,video,(result,error)=>{
-    if(!scannerActive||!result)return;
-    acceptScannedCode(result.getText());
-   });
-   cameraStream=video.srcObject?video.srcObject:null;
-  }
-  const track=cameraStream?.getVideoTracks?.()[0];
-  if(track?.applyConstraints){try{await track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}}
+  const ZX=await loadZXing();
+  scannerActive=true;
+  const hints=new Map();hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13]);hints.set(ZX.DecodeHintType.TRY_HARDER,true);
+  zxingReader=new ZX.BrowserMultiFormatReader(hints,{delayBetweenScanAttempts:100,delayBetweenScanSuccess:350});
+  await zxingReader.decodeFromVideoDevice(undefined,video,(result,error)=>{
+   if(!scannerActive||!result)return;
+   acceptScannedCode(result.getText());
+  });
+  cameraStream=video.srcObject?video.srcObject:null;
  }catch(e){
-  await stopBarcodeCamera();
-  toast(e.name==='NotAllowedError'?'Permita o acesso à câmera para ler o código.':e.name==='NotFoundError'?'Não encontrei uma câmera disponível.':'Não foi possível iniciar a leitura. Tente novamente ou digite o ISBN.');
+  try{
+   if('BarcodeDetector'in window){
+    cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    video.srcObject=cameraStream;await video.play();await scanWithNativeDetector(video);
+   }else throw e;
+  }catch(f){
+   await stopBarcodeCamera();
+   toast(f.name==='NotAllowedError'?'Permita o acesso à câmera para ler o código.':f.name==='NotFoundError'?'Não encontrei uma câmera disponível.':'Não foi possível iniciar a leitura. Tente novamente ou digite o ISBN.');
+  }
  }
 }
 $('#cameraBtn').addEventListener('click',startBarcodeCamera);$('#stopCamera').addEventListener('click',stopBarcodeCamera);
