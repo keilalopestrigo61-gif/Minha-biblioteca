@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero{background:linear-gradient(130deg,#34362f,#22241f 76%);padding:28px}
 .hero:after{color:#e5d9bf13;font-size:130px;right:24px}
 .hero small{color:var(--accent);letter-spacing:1.7px}
-.hero .hero-brand-title{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.25px;margin:0 0 12px;color:var(--accent)}
+.hero .hero-brand-title{display:flex;align-items:center;gap:9px;font:normal 23px/1.2 Georgia,serif;letter-spacing:-.25px;margin:0 0 12px;color:var(--accent)!important}.hero-brand-icon{display:inline-flex;align-items:center;font:normal 21px/1 sans-serif;color:var(--accent);filter:saturate(.9)}
 @media(max-width:380px){.hero .hero-brand-title{font-size:21px}}
 .hero h3{font-size:31px;line-height:1.16}
 .hero p{color:#c7c3b7;line-height:1.7}
@@ -582,7 +582,7 @@ footer{color:var(--soft)}
 <main class="shell main">
 <section class="welcome"><div><h2 id="greeting">Sua estante, suas histórias.</h2></div><span class="date-label" id="today"></span></section>
 <section class="dashboard">
-<div class="hero"><h3 class="hero-brand-title">Uma Página de cada vez</h3><p id="heroText">Registre suas leituras, acompanhe seu ritmo e deixe suas próximas histórias esperando por você.</p><div id="heroCurrentReads" class="hero-current-reads"></div><button class="primary" id="heroAction">Adicionar meu primeiro livro</button></div>
+<div class="hero"><h3 class="hero-brand-title"><span class="hero-brand-icon" aria-hidden="true">📖</span><span>Uma página de cada vez</span></h3><p id="heroText">Registre suas leituras, acompanhe seu ritmo e deixe suas próximas histórias esperando por você.</p><div id="heroCurrentReads" class="hero-current-reads"></div><button class="primary" id="heroAction">Adicionar meu primeiro livro</button></div>
 
 </section>
 <div class="year-summary"><div class="sectionhead"><div><h2>Resumo do ano</h2><p id="yearSummaryLabel">Seu ano em páginas e histórias.</p></div></div><div class="year-summary-grid"><div class="year-summary-item"><strong id="yearReadCount">00 / 00</strong><span id="yearReadText">Livros lidos esse ano</span></div><div class="year-summary-item"><strong id="yearAverage">Ainda sem avaliações</strong><span>Minha média de avaliação</span></div></div></div>
