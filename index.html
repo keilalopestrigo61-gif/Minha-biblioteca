@@ -279,48 +279,51 @@ $('#modal').onclick=e=>{if(e.target===$('#modal'))closeForm()};document.addEvent
 
 
 
-function validISBN13(value){const n=String(value).replace(/\D/g,'');if(!/^97[89]\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
+function validISBN13(value){const n=String(value).replace(/\\D/g,'');if(!/^97[89]\\d{10}$/.test(n))return false;let sum=0;for(let i=0;i<12;i++)sum+=Number(n[i])*(i%2?3:1);return (10-sum%10)%10===Number(n[12])}
 async function lookupISBN(){
- const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\D/g,'');
+ const input=$('#isbnLookup'),btn=$('#lookupBtn'),code=input.value.replace(/\\D/g,'');
  if(!validISBN13(code)){toast('Digite um ISBN-13 válido com 13 números');input.focus();return}
- btn.disabled=true;btn.textContent='Buscando...';const form=$('#bookForm');
- const merge=(target,source)=>{for(const [k,v] of Object.entries(source||{}))if((target[k]===undefined||target[k]===''||target[k]===null)&&v!==undefined&&v!==null&&v!=='')target[k]=v;return target};
+ btn.disabled=true;btn.textContent='Buscando...';
+ const form=$('#bookForm');
+ const merge=(target,source)=>{for(const [k,v] of Object.entries(source||{}))if((target[k]===undefined||target[k]===''||target[k]===null)&&v!==undefined&&v!==null&&String(v).trim()!=='')target[k]=v;return target};
+ const timed=async(url,ms=9000)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}};
  const fromGoogle=async()=>{
-  const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code)+'&maxResults=20');
-  if(!res.ok)throw Error('Google Books indisponível');const data=await res.json();
-  const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/-/g,'')===code));
+  const data=await timed('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(code)+'&maxResults=20');
+  const item=(data.items||[]).find(x=>(x.volumeInfo?.industryIdentifiers||[]).some(id=>String(id.identifier||'').replace(/\\D/g,'')===code));
   if(!item)return {};
   const v=item.volumeInfo||{};
-  return {title:v.title,author:v.authors?.join(', '),genre:v.categories?.join(', '),pages:v.pageCount,publisher:v.publisher,language:v.language,publishedDate:v.publishedDate,description:v.description,cover:v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.thumbnail,series:v.seriesInfo?.bookDisplayNumber?'Volume '+v.seriesInfo.bookDisplayNumber:''};
+  return {title:v.title,author:v.authors?.join(', '),genre:v.categories?.join(', '),pages:v.pageCount,publisher:v.publisher,language:v.language,publishedDate:v.publishedDate,description:v.description,cover:v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.medium||v.imageLinks?.thumbnail,series:v.seriesInfo?.bookDisplayNumber?'Volume '+v.seriesInfo.bookDisplayNumber:''};
  };
-  const fromBrasilAPI=async()=>{
-  const res=await fetch('https://brasilapi.com.br/api/isbn/v1/'+encodeURIComponent(code));
-  if(!res.ok)throw Error('BrasilAPI indisponível');
-  const v=await res.json();
+ const fromBrasilAPI=async()=>{
+  const v=await timed('https://brasilapi.com.br/api/isbn/v1/'+encodeURIComponent(code));
+  if(v.isbn&&String(v.isbn).replace(/\\D/g,'')!==code)return {};
   return {title:v.title,author:Array.isArray(v.authors)?v.authors.join(', '):v.authors,genre:Array.isArray(v.subjects)?v.subjects.join(', '):v.subjects,pages:v.page_count,publisher:v.publisher,language:v.language,publishedDate:v.year,description:v.synopsis||v.description,series:v.series};
  };
-const fromOpenLibrary=async()=>{
-  const urls=['https://openlibrary.org/api/books?bibkeys=ISBN:'+encodeURIComponent(code)+'&format=json&jscmd=data','https://openlibrary.org/isbn/'+encodeURIComponent(code)+'.json'];
-  let data={};
-  for(const url of urls){try{const res=await fetch(url);if(!res.ok)continue;const json=await res.json();if(url.includes('/api/books'))data=json['ISBN:'+code]||{};else data=merge(data,json);if(Object.keys(data).length)break}catch(e){}}
-  const authors=Array.isArray(data.authors)?data.authors.map(x=>x.name||x.author?.name).filter(Boolean):[];
-  const subjects=Array.isArray(data.subjects)?data.subjects.map(x=>typeof x==='string'?x:x.name).filter(Boolean):[];
-  return {title:data.title,author:authors.join(', '),genre:subjects.slice(0,5).join(', '),pages:data.number_of_pages,publisher:Array.isArray(data.publishers)?data.publishers.map(x=>x.name||x).join(', '):'',language:Array.isArray(data.languages)?data.languages.map(x=>x.key?.split('/').pop()).join(', '):'',publishedDate:data.publish_date,description:typeof data.description==='string'?data.description:data.description?.value,cover:data.cover?.large||data.cover?.medium||data.cover?.small,series:Array.isArray(data.series)?data.series.join(', '):''};
+ const fromOpenLibrary=async()=>{
+  const data=await timed('https://openlibrary.org/api/books?bibkeys=ISBN:'+encodeURIComponent(code)+'&format=json&jscmd=data');
+  const v=data['ISBN:'+code]||{};
+  const authors=Array.isArray(v.authors)?v.authors.map(x=>x.name||x.author?.name).filter(Boolean):[];
+  const subjects=Array.isArray(v.subjects)?v.subjects.map(x=>typeof x==='string'?x:x.name).filter(Boolean):[];
+  return {title:v.title,author:authors.join(', '),genre:subjects.slice(0,5).join(', '),pages:v.number_of_pages,publisher:Array.isArray(v.publishers)?v.publishers.map(x=>x.name||x).join(', '):'',publishedDate:v.publish_date,description:typeof v.description==='string'?v.description:v.description?.value,cover:v.cover?.large||v.cover?.medium||v.cover?.small};
  };
  try{
-  const withTimeout=(promise,ms=8000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('Tempo esgotado')),ms))]);
-  const results=await Promise.allSettled([withTimeout(fromGoogle()),withTimeout(fromOpenLibrary()),withTimeout(fromBrasilAPI())]);
+  const results=await Promise.allSettled([fromGoogle(),fromBrasilAPI(),fromOpenLibrary()]);
   const combined={};for(const result of results)if(result.status==='fulfilled')merge(combined,result.value);
-  const local={'9786583060341':{title:'Grupo de Apoio a Serial Killers',author:'Saratoga Schaefer',genre:'Thriller psicológico, suspense investigativo, crime',publisher:'Mood',language:'Português'},'9786558812289':{title:'Terapia',author:'Sebastian Fitzek',genre:'Thriller, crime, suspense e mistério',pages:272,publisher:'Companhia Editora Nacional',language:'Português',publishedDate:'2025',description:'Há quatro anos, Josy, filha do psiquiatra Viktor Larenz, desapareceu sem deixar rastros. Quando a escritora Anna Spiegel chega à ilha onde Viktor tenta se recuperar, os personagens de suas histórias parecem se aproximar do desaparecimento de Josy.'}};
-  merge(combined,local[code]||{});
   if(!combined.title)throw Error('notfound');
   const map={title:'title',author:'author',genre:'genre',pages:'pages',publisher:'publisher',language:'language',publishedDate:'publishedDate',description:'description',series:'series',cover:'cover'};
-  for(const [source,name] of Object.entries(map)){const el=form.elements[name],value=combined[source];if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value).replace(/^http:/,'https:')}
-  if(form.elements.isbn)form.elements.isbn.value=code;
-  if(!form.elements.coverData.value&&!form.elements.cover.value){const coverUrl=combined.cover||await resolveBookCover({isbn:code,title:form.elements.title.value,author:form.elements.author.value});if(coverUrl){const stored=await imageToStoredData(coverUrl);if(stored){form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden')}else if(!form.elements.cover.value)form.elements.cover.value=coverUrl}}
-  toast(form.elements.coverData.value?'Dados e capa encontrados! Confira antes de salvar ♡':'Dados encontrados. A capa não está disponível para download nesta fonte.');
- }catch(e){toast(e.message==='notfound'?'Esse ISBN não foi localizado nas bases consultadas.':'Falha na consulta. Confira a internet e tente novamente.')}
- finally{btn.disabled=false;btn.textContent='Buscar'}
+  for(const [source,name] of Object.entries(map)){
+   const el=form.elements[name],value=combined[source];
+   if(el&&value!==undefined&&value!==null&&String(value).trim()&&!el.value)el.value=String(value).replace(/^http:/,'https:');
+  }
+  form.elements.isbn.value=code;
+  if(!form.elements.coverData.value&&!form.elements.cover.value){
+   const coverUrl=combined.cover||await resolveBookCover({isbn:code,title:form.elements.title.value,author:form.elements.author.value});
+   if(coverUrl){const stored=await imageToStoredData(coverUrl);if(stored){form.elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden')}else if(!form.elements.cover.value)form.elements.cover.value=coverUrl}
+  }
+  toast(form.elements.coverData.value?'Livro encontrado! Dados e capa preenchidos. Confira antes de salvar ♡':'Livro encontrado! Dados preenchidos. Confira antes de salvar ♡');
+ }catch(e){
+  toast(e.message==='notfound'?'ISBN não encontrado nas bases consultadas. Você pode preencher os dados manualmente.':'Não foi possível consultar agora. Verifique a internet e tente novamente.');
+ }finally{btn.disabled=false;btn.textContent='Buscar'}
 }
 $('#coverFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Escolha um arquivo de imagem');return}try{const url=URL.createObjectURL(file),stored=await imageToStoredData(url);URL.revokeObjectURL(url);if(!stored)throw Error('convert');$('#bookForm').elements.coverData.value=stored;$('#coverPreview').src=stored;$('#coverPreview').classList.remove('hidden');toast('Foto da capa adicionada ao cadastro ♡')}catch(err){toast('Não consegui guardar essa imagem. Tente outra foto.')}});
 $('#lookupBtn').addEventListener('click',lookupISBN);$('#isbnLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupISBN()}});
