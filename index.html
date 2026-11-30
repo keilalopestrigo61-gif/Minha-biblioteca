@@ -1202,18 +1202,23 @@ body{font-size:14px;line-height:1.55}
 #themePanel .accent-swatch{width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px!important}
 #themePanel .accent-swatch span{width:22px!important;height:22px!important}
 @media(max-width:760px){
- #themePanel{
-  position:fixed!important;
-  top:calc(76px + env(safe-area-inset-top))!important;
-  right:12px!important;
-  left:auto!important;
-  bottom:auto!important;
-  width:min(360px,calc(100vw - 24px))!important;
-  max-width:calc(100vw - 24px)!important;
-  max-height:calc(100dvh - 170px - env(safe-area-inset-top))!important;
-  padding:16px!important;
+  .topbar{position:relative!important;z-index:90!important;overflow:visible!important}
+  .topbar>.shell,.toprow,.head-actions{overflow:visible!important}
+  .head-actions{position:relative!important;z-index:91!important}
+  #themePanel{
+   position:absolute!important;
+   top:calc(100% + 10px)!important;
+   right:0!important;
+   left:auto!important;
+   bottom:auto!important;
+   width:min(390px,calc(100vw - 28px))!important;
+   max-width:calc(100vw - 28px)!important;
+   max-height:calc(100dvh - 190px - env(safe-area-inset-top))!important;
+   overflow-y:auto!important;
+   padding:16px!important;
+   z-index:100!important;
+  }
  }
-}
 @media(max-width:380px){
  #themePanel{right:10px!important;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;padding:14px!important}
  #themePanel .accent-options{justify-content:space-around!important;gap:3px!important}
