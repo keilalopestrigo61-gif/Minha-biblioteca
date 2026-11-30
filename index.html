@@ -1547,6 +1547,23 @@ body.month-book-open{overflow:hidden}
 .month-open-cover-flap img{display:block;object-fit:cover;width:76%;height:72%;background:#e8e0d0;border:5px solid #e8e0d0}
 .month-open-book.opening .month-open-cover-flap{animation:monthCoverSwing 1.45s cubic-bezier(.2,.72,.18,1) .12s forwards}
 @keyframes monthCoverSwing{0%{transform:rotateY(0deg);filter:brightness(1)}18%{transform:rotateY(-12deg);filter:brightness(.9)}100%{transform:rotateY(-165deg);filter:brightness(.96)}}
+
+/* Abertura física: a capa original é uma peça independente, presa à lombada. */
+.month-open-book{position:relative;overflow:visible;transform-style:preserve-3d;perspective:1800px}
+.month-open-pages{position:relative;z-index:1;overflow:visible;isolation:isolate;transform:none!important}
+.month-open-left{z-index:1;transform:none!important;animation:none!important}
+.month-open-right{z-index:1}
+.month-open-cover-flap{position:absolute!important;z-index:8!important;left:0;top:0;width:50%;height:100%;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:18px;visibility:visible!important;opacity:1!important;pointer-events:none;transform:rotateY(0deg);transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(145deg,#756b56 0%,#514938 48%,#302e28 100%);border:2px solid #b9aa88;border-left:5px solid #c8b995;border-right:7px solid #c8b995;border-radius:5px 2px 2px 5px;box-shadow:inset 10px 0 18px #0005,7px 0 20px #0006;color:#eee4d0}
+.month-open-cover-flap img{display:block;width:76%;height:72%;object-fit:contain;background:#e8e0d0;border:5px solid #e8e0d0;border-radius:3px;box-shadow:0 8px 20px #0006}
+.month-open-cover-flap>span{font:54px Georgia;color:#e6d9bd}
+.month-open-cover-flap small{font:8px Georgia,serif;letter-spacing:2px;color:#e6d9bd}
+.month-open-book.opening .month-open-cover-flap{animation:monthRealCoverOpen 1.35s cubic-bezier(.2,.72,.18,1) .08s forwards}
+.month-open-book.closing .month-open-cover-flap{animation:monthRealCoverClose .9s cubic-bezier(.2,.72,.18,1) both}
+.month-open-book.opening .month-open-right{animation:monthPageReveal .8s ease .28s both}
+.month-open-layer.closing{opacity:1;visibility:visible}
+@keyframes monthRealCoverOpen{0%{transform:rotateY(0deg);filter:brightness(1)}18%{transform:rotateY(-12deg);filter:brightness(.9)}100%{transform:rotateY(-165deg);filter:brightness(.96)}}
+@keyframes monthRealCoverClose{0%{transform:rotateY(-165deg)}100%{transform:rotateY(0deg)}}
+@media(prefers-reduced-motion:reduce){.month-open-book.opening .month-open-cover-flap,.month-open-book.closing .month-open-cover-flap{animation-duration:.01ms}}
 </style>
 </head>
 <body>
@@ -1725,16 +1742,29 @@ function openMonthBook(bookId){
  const layer=document.getElementById('monthOpenLayer'),pages=document.getElementById('monthOpenPages');if(!layer||!pages)return;
  const cover=book.coverData||book.cover||'',rating=Number(book.rating)||0,stars=rating?Array.from({length:5},(_,i)=>'<span class="'+(i<Math.round(rating)?'filled':'')+'">★</span>').join(''):'Ainda sem avaliação';
  const finish=book.finishDate?new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(book.finishDate+'T12:00:00')):'Data não informada';
- pages.innerHTML='<div class="month-open-left"><div class="month-open-cover">'+(cover?'<img src="'+esc(cover)+'" alt="Capa de '+esc(book.title)+'">':'<span>♡</span>')+'</div><small>UMA HISTÓRIA DA SUA ESTANTE</small></div><div class="month-open-right"><span class="eyebrow">LIVRO CONCLUÍDO</span><h3>'+esc(book.title)+'</h3><p class="month-open-author">'+esc(book.author||'Autoria não informada')+'</p><div class="month-open-detail"><span>Concluído em</span><b>'+finish+'</b></div><div class="month-open-detail"><span>Avaliação</span><b class="month-open-stars">'+stars+'</b></div>'+(book.notes?'<div class="month-open-note"><span>Sua anotação</span><p>'+esc(book.notes)+'</p></div>':'')+'</div><div class="month-open-cover-flap" aria-hidden="true">'+(cover?'<img src="'+esc(cover)+'" alt="">':'<span>♡</span>')+'<small>SEU UNIVERSO LITERÁRIO</small></div>';
- const bookPanel=layer.querySelector('.month-open-book');if(bookPanel)bookPanel.classList.remove('opening');
- layer.classList.add('open');layer.setAttribute('aria-hidden','false');document.body.classList.add('month-book-open');
+ pages.innerHTML='<div class="month-open-left"><div class="month-open-cover">'+(cover?'<img src="'+esc(cover)+'" alt="Capa de '+esc(book.title)+'">':'<span>♡</span>')+'</div><small>UMA HISTÓRIA DA SUA ESTANTE</small></div><div class="month-open-right"><span class="eyebrow">LIVRO CONCLUÍDO</span><h3>'+esc(book.title)+'</h3><p class="month-open-author">'+esc(book.author||'Autoria não informada')+'</p><div class="month-open-detail"><span>Concluído em</span><b>'+finish+'</b></div><div class="month-open-detail"><span>Avaliação</span><b class="month-open-stars">'+stars+'</b></div>'+(book.notes?'<div class="month-open-note"><span>Sua anotação</span><p>'+esc(book.notes)+'</p></div>':'')+'</div>';
+ const bookPanel=layer.querySelector('.month-open-book');
+ if(bookPanel){
+  bookPanel.classList.remove('opening','closing');
+  let flap=bookPanel.querySelector('.month-open-cover-flap');
+  if(!flap){flap=document.createElement('div');flap.className='month-open-cover-flap';flap.setAttribute('aria-hidden','true');bookPanel.appendChild(flap)}
+  flap.innerHTML=(cover?'<img src="'+esc(cover)+'" alt="">':'<span>♡</span>')+'<small>SEU UNIVERSO LITERÁRIO</small>';
+ }
+ layer.classList.add('open');layer.classList.remove('closing');layer.setAttribute('aria-hidden','false');document.body.classList.add('month-book-open');
  if(bookPanel)requestAnimationFrame(()=>{void bookPanel.offsetWidth;bookPanel.classList.add('opening')});
  if(!monthBookHistoryActive){history.pushState({monthBook:true},'','#livro-aberto');monthBookHistoryActive=true}
 }
 function closeMonthBook(fromPop=false){
- const layer=document.getElementById('monthOpenLayer');if(!layer||!layer.classList.contains('open'))return;
- layer.classList.remove('open');layer.setAttribute('aria-hidden','true');document.body.classList.remove('month-book-open');
- if(monthBookHistoryActive&&!fromPop){monthBookHistoryActive=false;history.back()}else monthBookHistoryActive=false;
+ const layer=document.getElementById('monthOpenLayer');if(!layer||!layer.classList.contains('open')||layer.classList.contains('closing'))return;
+ if(monthBookHistoryActive&&!fromPop){history.back();return}
+ const panel=layer.querySelector('.month-open-book');
+ if(panel){panel.classList.remove('opening');panel.classList.add('closing')}
+ layer.classList.add('closing');
+ const finishClose=()=>{
+  layer.classList.remove('open','closing');layer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('month-book-open');monthBookHistoryActive=false;
+ };
+ window.setTimeout(finishClose,1050);
 }
 window.addEventListener('popstate',()=>{if(monthBookHistoryActive)closeMonthBook(true)});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('monthOpenLayer')?.classList.contains('open'))closeMonthBook()});
