@@ -1384,6 +1384,28 @@ body{font-size:14px;line-height:1.55}
  justify-self:center!important;
 }
 
+
+/* TELA INTEGRAL: ocupa toda a área disponível e preserva as barras do Android */
+html{
+ min-height:100%!important;
+ width:100%!important;
+ background:var(--bg)!important;
+}
+body{
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ width:100%!important;
+ margin:0!important;
+ background-color:var(--bg)!important;
+}
+:root[data-theme="light"]{
+ background:#ffffff!important;
+ color-scheme:light;
+}
+:root[data-theme="light"] body{
+ background-color:#ffffff!important;
+}
+
 </style>
 </head>
 <body>
