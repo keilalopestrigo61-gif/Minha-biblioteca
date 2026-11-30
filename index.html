@@ -1301,6 +1301,31 @@ body{font-size:14px;line-height:1.55}
  .bottom-nav button.active:after{display:none!important;content:none!important}
 }
 
+
+/* O painel Tema mantém o acabamento escuro mesmo com o app no tema claro */
+:root[data-theme="light"] #themePanel{
+ background:#101010!important;
+ color:#f5f5f5!important;
+ border:1px solid #303030!important;
+ box-shadow:0 18px 48px #00000035!important;
+}
+:root[data-theme="light"] #themePanel>strong{color:#f5f5f5!important}
+:root[data-theme="light"] #themePanel .theme-mode button{
+ background:#181818!important;
+ color:#f5f5f5!important;
+ border:1px solid #303030!important;
+}
+:root[data-theme="light"] #themePanel .theme-mode button.selected{
+ background:var(--accent2)!important;
+ color:var(--accentText)!important;
+ border:1.5px solid var(--accent)!important;
+}
+:root[data-theme="light"] #themePanel .accent-heading{color:#c4c4c4!important}
+:root[data-theme="light"] #themePanel .accent-swatch.selected{
+ border-color:var(--accent)!important;
+ box-shadow:0 0 0 2px #101010,0 0 0 3px color-mix(in srgb,var(--accent) 42%,transparent)!important;
+}
+
 </style>
 </head>
 <body>
