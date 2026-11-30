@@ -773,6 +773,18 @@ body{font-size:14px;line-height:1.55}
   .bottom-nav button.active:after{animation:none}
 }
 
+
+/* Menu inferior minimalista: somente ícones visíveis */
+@media(max-width:760px){
+ .bottom-nav{align-items:center;gap:8px;padding:9px 18px calc(9px + env(safe-area-inset-bottom));}
+ .bottom-nav button{height:46px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:15px;font-size:0;transition:background .22s ease,color .22s ease,transform .22s ease;}
+ .bottom-nav button .nav-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+ .bottom-nav button .nav-icon{display:block;font-size:25px;line-height:1;font-weight:400;transition:transform .22s ease,color .22s ease;}
+ .bottom-nav button.active{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);}
+ .bottom-nav button.active .nav-icon{transform:translateY(-1px) scale(1.06);}
+ .bottom-nav button:active{transform:scale(.94);}
+}
+@media(prefers-reduced-motion:reduce){.bottom-nav button,.bottom-nav button .nav-icon{transition:none!important}}
 </style>
 </head>
 <body>
@@ -789,7 +801,7 @@ body{font-size:14px;line-height:1.55}
 <section class="home-extras" id="homeExtras">
   <div class="home-list-section"><div class="sectionhead"><div><h2>Livros TBR</h2><p>Sua lista de próximas leituras.</p></div></div><div class="bookgrid home-bookgrid" id="homeTBR"></div></div>
  </section>
-<nav class="nav bottom-nav" aria-label="Menu principal"><button class="active" data-page="inicio"><span class="nav-icon">⌂</span><span>Início</span></button><button data-page="estante"><span class="nav-icon">▤</span><span>Estante</span></button><button data-page="metas"><span class="nav-icon">◎</span><span>Metas</span></button></nav>
+<nav class="nav bottom-nav" aria-label="Menu principal"><button class="active" data-page="inicio" aria-label="Início" title="Início"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Início</span></button><button data-page="estante" aria-label="Estante" title="Estante"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Estante</span></button><button data-page="metas" aria-label="Metas" title="Metas"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Metas</span></button></nav>
 <div class="sectionhead"><div><h2 id="pageTitle">Continue sua jornada</h2><p id="countLabel">Seus livros mais recentes aparecem aqui.</p></div><div class="shelf-tools" id="shelfTools"><div class="shelf-view-toggle" role="group" aria-label="Formato de visualização"><button type="button" id="shelfCarouselBtn" class="active" aria-pressed="true" onclick="setShelfView('carousel')">Carrossel</button><button type="button" id="shelfListBtn" aria-pressed="false" onclick="setShelfView('list')">Lista</button></div><button class="secondary" id="quickReading">＋ Registrar leitura</button></div></div>
 <div class="shelf-categories hidden" id="shelfCategories" aria-label="Categorias da estante"><button type="button" data-page="estante" class="active">Todos os livros</button><button type="button" data-page="autores">Autores</button><button type="button" data-page="series">Séries</button><button type="button" data-page="generos">Gêneros</button><button type="button" data-page="favoritos">♡ Favoritos</button></div>
 <div class="shelf-categories hidden" id="metasCategories" aria-label="Seções de metas"><button type="button" data-metas-view="meta" class="active">Meta de leitura</button><button type="button" data-metas-view="anos">Anos lidos</button></div>
