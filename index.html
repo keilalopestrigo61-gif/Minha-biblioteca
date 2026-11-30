@@ -1338,6 +1338,52 @@ body{font-size:14px;line-height:1.55}
 :root[data-theme="light"] #themePanel .accent-swatch.selected{border-color:var(--accent)!important;box-shadow:0 0 0 2px #ffffff,0 0 0 3px color-mix(in srgb,var(--accent) 42%,transparent)!important}
 :root[data-theme="light"] #themePanel .accent-swatch span{width:22px!important;height:22px!important}
 
+
+/* PAINEL TEMA: estrutura vertical igual nos modos claro e escuro */
+#themePanel:not(.hidden){
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:0!important;
+}
+#themePanel>strong{
+ display:block!important;
+ width:100%!important;
+ margin:0 0 22px!important;
+ text-align:left!important;
+}
+#themePanel .theme-mode{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:100%!important;
+ gap:14px!important;
+ margin:0 0 26px!important;
+}
+#themePanel .theme-mode button{
+ width:100%!important;
+ min-width:0!important;
+ min-height:58px!important;
+ white-space:nowrap!important;
+}
+#themePanel .accent-heading{
+ display:block!important;
+ width:100%!important;
+ margin:0 0 14px!important;
+ text-align:left!important;
+}
+#themePanel .accent-options{
+ display:grid!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ align-items:center!important;
+ justify-items:center!important;
+ width:100%!important;
+ gap:8px!important;
+ margin:0!important;
+}
+#themePanel .accent-swatch{
+ justify-self:center!important;
+}
+
 </style>
 </head>
 <body>
