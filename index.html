@@ -595,6 +595,24 @@ body{font-size:14px;line-height:1.55}
  .hero .hero-brand-title{font-size:21px!important}
  .goal h3,.dialog h2{font-size:19px!important}
 }
+
+/* AJUSTES DO RESUMO DO ANO */
+.year-summary .sectionhead h2{
+ font-size:23px!important;
+ line-height:1.25!important;
+ font-weight:700!important;
+ color:var(--pink)!important;
+}
+.year-summary-item #yearAverage{
+ font-family:inherit!important;
+ font-size:14px!important;
+ line-height:1.35!important;
+ font-weight:600!important;
+}
+@media(max-width:380px){
+ .year-summary .sectionhead h2{font-size:21px!important}
+ .year-summary-item #yearAverage{font-size:13px!important}
+}
 </style>
 </head>
 <body>
@@ -605,7 +623,7 @@ body{font-size:14px;line-height:1.55}
 <div class="hero"><h3 class="hero-brand-title"><span class="hero-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 26" width="25" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 6.5C12.8 3.8 8.2 3.1 2.5 4.2V21c5.7-1.1 10.3-.4 13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5c3.2-2.7 7.8-3.4 13.5-2.3V21c-5.7-1.1-10.3-.4-13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5v17.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Uma página de cada vez</span></h3><p id="heroText">Registre suas leituras, acompanhe seu ritmo e deixe suas próximas histórias esperando por você.</p><div id="heroCurrentReads" class="hero-current-reads"></div><button class="primary" id="heroAction">Adicionar meu primeiro livro</button></div>
 
 </section>
-<div class="year-summary"><div class="sectionhead"><div><h2>Resumo do ano</h2><p id="yearSummaryLabel">Seu ano em páginas e histórias.</p></div></div><div class="year-summary-grid"><div class="year-summary-item"><strong id="yearReadCount">00 / 00</strong><span id="yearReadText">Livros lidos esse ano</span></div><div class="year-summary-item"><strong id="yearAverage">Ainda sem avaliações</strong><span>Minha média de avaliação</span></div></div></div>
+<div class="year-summary"><div class="sectionhead"><div><h2>Resumo do ano</h2><p id="yearSummaryLabel">Seu ano em páginas e histórias.</p></div></div><div class="year-summary-grid"><div class="year-summary-item"><strong id="yearReadCount">0/0</strong><span id="yearReadText">Livros lidos esse ano</span></div><div class="year-summary-item"><strong id="yearAverage">Ainda sem avaliação</strong><span>Minha média de avaliação</span></div></div></div>
 <div class="hidden" aria-hidden="true"><span id="goalNumber">0/12</span><span id="goalCaption"></span><div id="goalBar"></div><button id="goalEdit" type="button">Ajustar meta</button><button id="goalReset" type="button">Como funciona</button></div>
 <div class="hidden" aria-hidden="true"><span id="total">0</span><span id="read">0</span><span id="reading">0</span><span id="pages">0</span></div>
 <section class="home-extras" id="homeExtras">
@@ -720,7 +738,7 @@ function updateHomeSections(){
  renderHomeList('homeReading',readingBooks,'Nenhuma leitura em andamento por enquanto.');
  renderHomeList('homeTBR',tbrBooks,'Sua lista TBR está vazia. Adicione livros com status “Quero ler”.');
  const goalCount=document.getElementById('yearReadCount'),average=document.getElementById('yearAverage');
- if(goalCount)goalCount.textContent=String(yearBooks.length).padStart(2,'0')+' / '+String(goal).padStart(2,'0');
+ if(goalCount)goalCount.textContent=String(yearBooks.length)+'/'+String(goal);
  const rated=yearBooks.filter(b=>b.rating!==''&&b.rating!==null&&b.rating!==undefined&&Number.isFinite(Number(b.rating)));
  if(average)average.textContent=rated.length?(rated.reduce((sum,b)=>sum+Number(b.rating),0)/rated.length).toFixed(1).replace('.',',')+' ★':'Ainda sem avaliações';
  const label=document.getElementById('yearSummaryLabel');if(label)label.textContent='Seu desempenho em '+year+'.';
