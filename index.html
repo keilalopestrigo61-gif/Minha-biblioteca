@@ -946,6 +946,90 @@ body{font-size:14px;line-height:1.55}
  :root[data-theme="light"] .offensive-stats>.offensive-stat{min-height:112px}
 }
 
+
+/* CORREÇÃO RESPONSIVA DA HOME NO TEMA CLARO */
+@media(max-width:760px){
+ :root[data-theme="light"] .dashboard{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+ }
+ :root[data-theme="light"] .dashboard>.hero{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:20px!important;
+ }
+ :root[data-theme="light"] .hero .hero-brand-title{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+ }
+ :root[data-theme="light"] .hero .hero-brand-title>span:last-child{
+  min-width:0!important;
+  flex:1 1 180px!important;
+ }
+ :root[data-theme="light"] .hero #heroText{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+ }
+ :root[data-theme="light"] .hero-current-reads{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+ }
+ :root[data-theme="light"] .hero-current-carousel{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+ }
+ :root[data-theme="light"] .hero-current-item{
+  display:flex!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  align-items:flex-start!important;
+ }
+ :root[data-theme="light"] .hero-current-item>.cover{
+  width:clamp(76px,22vw,88px)!important;
+  height:clamp(112px,32vw,128px)!important;
+  flex:0 0 clamp(76px,22vw,88px)!important;
+  object-fit:contain!important;
+ }
+ :root[data-theme="light"] .hero-current-item>.bookinfo{
+  display:block!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:0 18px 0 0!important;
+  overflow-wrap:anywhere!important;
+ }
+ :root[data-theme="light"] .hero-current-item h3,
+ :root[data-theme="light"] .hero-current-item .author,
+ :root[data-theme="light"] .hero-current-item .metadata,
+ :root[data-theme="light"] .hero-current-item .hero-reading-details{
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+ }
+}
+
 </style>
 </head>
 <body>
