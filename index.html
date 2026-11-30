@@ -1057,6 +1057,43 @@ body{font-size:14px;line-height:1.55}
  :root:not([data-theme="light"]) .brandname{font-size:22px!important}
 }
 
+
+/* BOTÃO TEMA: MESMAS PROPORÇÕES E APARÊNCIA NOS DOIS MODOS */
+#themeBtn,
+:root[data-theme="light"] #themeBtn,
+:root:not([data-theme="light"]) #themeBtn{
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex-direction:row!important;
+ gap:7px!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:max-content!important;
+ height:44px!important;
+ min-height:44px!important;
+ padding:0 16px!important;
+ margin:0!important;
+ border:1px solid var(--line)!important;
+ border-radius:999px!important;
+ background:var(--surface2)!important;
+ color:var(--text)!important;
+ font-size:13px!important;
+ font-weight:750!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+ box-shadow:0 3px 12px color-mix(in srgb,var(--text) 5%,transparent)!important;
+}
+#themeBtn:active{transform:scale(.97)}
+@media(max-width:520px){
+ #themeBtn,
+ :root[data-theme="light"] #themeBtn,
+ :root:not([data-theme="light"]) #themeBtn{
+  height:42px!important;min-height:42px!important;padding:0 13px!important;font-size:12px!important;
+ }
+}
+
 </style>
 </head>
 <body>
