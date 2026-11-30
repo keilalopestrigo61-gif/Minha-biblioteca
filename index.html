@@ -1538,6 +1538,15 @@ body.month-book-open{overflow:hidden}
 @keyframes monthPageReveal{0%{opacity:.08;transform:translateX(-9px)}100%{opacity:1;transform:translateX(0)}}
 @media(max-width:520px){.month-shelf-book{flex-basis:132px}.month-shelf-cover,.month-shelf-placeholder{width:122px;height:178px}.month-open-layer{padding:8px}.month-open-pages,.month-open-left,.month-open-right{min-height:360px}.month-open-cover{height:190px}.month-open-cover-flap img{width:84%;height:64%}.month-open-cover-flap small{font-size:6px;letter-spacing:1px}}
 @media(max-width:370px){.month-open-pages,.month-open-left,.month-open-right{min-height:330px}}
+
+/* Correção da camada da capa: a capa fechada precisa ficar à frente das páginas */
+.month-open-pages{position:relative;isolation:isolate;perspective:1800px}
+.month-open-left{z-index:1;transform:none!important;animation:none!important}
+.month-open-right{z-index:0}
+.month-open-cover-flap{z-index:8;display:flex!important;visibility:visible!important;opacity:1!important;transform:rotateY(0deg);transform-origin:left center;backface-visibility:hidden;pointer-events:none;background:linear-gradient(145deg,#756b56 0%,#514938 48%,#302e28 100%);border:2px solid #b9aa88;border-left:5px solid #c8b995;border-right:7px solid #c8b995;box-shadow:inset 10px 0 18px #0005,7px 0 20px #0006}
+.month-open-cover-flap img{display:block;object-fit:cover;width:76%;height:72%;background:#e8e0d0;border:5px solid #e8e0d0}
+.month-open-book.opening .month-open-cover-flap{animation:monthCoverSwing 1.45s cubic-bezier(.2,.72,.18,1) .12s forwards}
+@keyframes monthCoverSwing{0%{transform:rotateY(0deg);filter:brightness(1)}18%{transform:rotateY(-12deg);filter:brightness(.9)}100%{transform:rotateY(-165deg);filter:brightness(.96)}}
 </style>
 </head>
 <body>
