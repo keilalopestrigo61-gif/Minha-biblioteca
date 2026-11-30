@@ -1094,6 +1094,90 @@ body{font-size:14px;line-height:1.55}
  }
 }
 
+
+/* PAINEL TEMA: INTERIOR UNIFICADO NOS MODOS CLARO E ESCURO */
+#themePanel,
+:root[data-theme="light"] #themePanel,
+:root:not([data-theme="light"]) #themePanel{
+ background:var(--surface)!important;
+ color:var(--text)!important;
+ border:1px solid var(--line)!important;
+ border-radius:20px!important;
+ padding:20px!important;
+ box-shadow:0 18px 48px color-mix(in srgb,var(--text) 14%,transparent)!important;
+}
+#themePanel>strong{
+ display:block!important;
+ margin:0 0 14px!important;
+ color:var(--text)!important;
+ font-family:inherit!important;
+ font-size:17px!important;
+ font-weight:800!important;
+ letter-spacing:-.2px!important;
+}
+#themePanel .theme-mode{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;
+ width:100%!important;
+}
+#themePanel .theme-mode button{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ min-height:44px!important;
+ padding:10px 12px!important;
+ border:1px solid var(--line)!important;
+ border-radius:12px!important;
+ background:var(--surface2)!important;
+ color:var(--text)!important;
+ font:700 13px/1.2 'Nunito Sans',sans-serif!important;
+ box-shadow:none!important;
+ transition:background .2s,border-color .2s,color .2s,transform .2s!important;
+}
+#themePanel .theme-mode button.selected{
+ background:color-mix(in srgb,var(--accent2) 72%,var(--surface))!important;
+ border:1.5px solid var(--accent)!important;
+ color:var(--text)!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent)!important;
+ font-weight:850!important;
+}
+#themePanel .theme-mode button:active{transform:scale(.98)}
+#themePanel .accent-heading{
+ margin:18px 0 10px!important;
+ color:var(--muted)!important;
+ font:800 11px/1.3 'Nunito Sans',sans-serif!important;
+ letter-spacing:1px!important;
+ text-transform:uppercase!important;
+}
+#themePanel .accent-options{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:8px!important;
+ width:100%!important;
+}
+#themePanel .accent-swatch{
+ width:38px!important;
+ height:38px!important;
+ min-width:38px!important;
+ flex:0 0 38px!important;
+ border:2px solid transparent!important;
+ border-radius:50%!important;
+ background:transparent!important;
+}
+#themePanel .accent-swatch.selected{
+ border-color:var(--accent)!important;
+ box-shadow:0 0 0 2px var(--surface),0 0 0 3px color-mix(in srgb,var(--accent) 38%,transparent)!important;
+}
+#themePanel .accent-swatch span{width:24px!important;height:24px!important}
+@media(max-width:380px){
+ #themePanel,:root[data-theme="light"] #themePanel,:root:not([data-theme="light"]) #themePanel{padding:16px!important}
+ #themePanel .accent-options{justify-content:space-around!important;gap:4px!important}
+ #themePanel .accent-swatch{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+}
+
 </style>
 </head>
 <body>
