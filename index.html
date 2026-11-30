@@ -1039,12 +1039,11 @@ function showOffensiveMonthSummary(monthKey){
  offensiveSummaryMonth=monthKey;
  const [year,month]=monthKey.split('-').map(Number),nextMonth=shiftOffensiveMonth(monthKey,1),currentMonth=localDateKey().slice(0,7);
  const label=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(year,month-1,1));
- const history=books.flatMap(book=>(book.progressHistory||[]).filter(entry=>String(entry.date||'').startsWith(monthKey)).map(entry=>({book,entry})));
- const pages=history.reduce((sum,item)=>sum+(Number(item.entry.pagesRead)||0),0);
  const completed=books.filter(book=>book.status==='Lido'&&String(book.finishDate||'').startsWith(monthKey));
- const stats='<div class="offensive-day-stats"><div><strong>'+completed.length+'</strong><span>livros lidos</span></div><div><strong>'+pages.toLocaleString('pt-BR')+'</strong><span>páginas registradas</span></div></div>';
+ const pages=completed.reduce((sum,book)=>sum+(Number(book.pages)||0),0);
+ const stats='<div class="offensive-day-stats"><div><strong>'+completed.length+'</strong><span>livros lidos</span></div><div><strong>'+pages.toLocaleString('pt-BR')+'</strong><span>páginas lidas</span></div></div>';
  const list=completed.length?'<h3 class="offensive-day-section-title">Livros concluídos</h3><div class="offensive-record-list">'+completed.map(book=>{const cover=book.coverData||book.cover||'';return '<div class="offensive-record">'+(cover?'<img class="offensive-record-cover" src="'+esc(cover)+'" alt="Capa de '+esc(book.title)+'" loading="eager" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'')+'<div class="offensive-record-cover-placeholder" aria-hidden="true" style="display:'+(cover?'none':'grid')+'">♡</div><div class="offensive-record-info"><b>'+esc(book.title)+'</b><small>'+esc(book.author||'Autoria não informada')+'</small></div></div>'}).join('')+'</div>':'<div class="offensive-day-empty"><strong>Nenhum livro concluído neste mês</strong><p>Quando você finalizar uma leitura, ela aparecerá aqui.</p></div>';
- content.innerHTML=stats+list+'<p class="offensive-day-footnote">As páginas são somadas a partir dos registros de progresso feitos no mês.</p>';
+ content.innerHTML=stats+list+'<p class="offensive-day-footnote">A contagem considera o total de páginas dos livros concluídos neste mês.</p>';
  const title=document.getElementById('offensiveMonthLabel');if(title)title.textContent=label;
  const prev=document.getElementById('offensiveMonthPrev'),next=document.getElementById('offensiveMonthNext');
  if(prev)prev.onclick=()=>showOffensiveMonthSummary(shiftOffensiveMonth(offensiveSummaryMonth,-1));
