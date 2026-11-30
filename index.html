@@ -1009,7 +1009,7 @@ async function loadMissingCovers(){
 const OFFENSIVE_KEY='minha-biblioteca-offensive-days-v1';
 function localDateKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return y+'-'+m+'-'+d}
 function getOffensiveDays(){try{const value=JSON.parse(localStorage.getItem(OFFENSIVE_KEY)||'[]');return Array.isArray(value)?[...new Set(value.filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)))].sort():[]}catch{return[]}}
-function recordOffensiveProgress(dateValue){const days=getOffensiveDays(),day=dateValue||localDateKey();if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(day))return;if(!days.includes(day)){days.push(day);localStorage.setItem(OFFENSIVE_KEY,JSON.stringify(days))}}
+function recordOffensiveProgress(dateValue){const days=getOffensiveDays(),day=dateValue||localDateKey();if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;if(!days.includes(day)){days.push(day);localStorage.setItem(OFFENSIVE_KEY,JSON.stringify(days))}}
 function updateOffensiveCard(){
  const days=getOffensiveDays(),today=new Date(),todayKey=localDateKey(today),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
  const set=new Set(days),anchor=set.has(todayKey)?todayKey:localDateKey(yesterday);let streak=0,cursor=new Date(anchor+'T12:00:00');
