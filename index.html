@@ -1823,6 +1823,14 @@ body.month-book-open{overflow:hidden}
 @media(max-width:390px){.bottom-nav{gap:2px;padding-left:6px;padding-right:6px}.bottom-nav button{min-height:56px}.bottom-nav button .nav-label{font-size:9px!important}.collection-welcome{grid-template-columns:minmax(0,1fr) 76px;padding:17px 13px}.collection-welcome-copy h2{font-size:26px}.collection-card-open{grid-template-columns:94px minmax(0,1fr);gap:10px}.collection-art,.collection-art-placeholder{height:124px}.collection-card-reading{font-size:8px}}
 
 .book-search-panel{width:100%;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:clamp(16px,3vw,25px)}.book-search-intro{color:var(--muted);font-size:13px;margin:5px 0 18px}.book-search-form{display:flex;gap:9px}.book-search-form input{flex:1;min-width:0}.book-search-results{display:grid;gap:10px;margin-top:18px}.book-search-result{display:flex;align-items:center;gap:13px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);min-width:0}.book-search-result img,.book-search-result-img{width:58px;height:82px;object-fit:cover;border-radius:5px;background:var(--surface3);flex:0 0 58px}.book-search-result-img{display:grid;place-items:center}.book-search-result-info{flex:1;min-width:0}.book-search-result-info strong{display:block;font:17px/1.25 Georgia,serif;overflow-wrap:anywhere}.book-search-result-info span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.book-search-result button{flex:0 0 auto}.book-search-message{color:var(--muted);font-size:12px;padding:16px 2px}.book-search-hint{color:var(--soft);font-size:11px;margin:14px 0 0}@media(max-width:420px){.book-search-result{gap:9px;padding:9px}.book-search-result img,.book-search-result-img{width:49px;height:70px;flex-basis:49px}.book-search-result button{padding:8px;font-size:10px}.book-search-result-info strong{font-size:15px}}
+
+/* Navegação móvel: manter os cinco atalhos em uma única linha */
+@media(max-width:760px){
+ .bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;gap:3px!important;padding-left:6px!important;padding-right:6px!important}
+ .bottom-nav button{min-width:0!important;width:100%!important;min-height:54px!important;height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:4px 1px!important;white-space:nowrap!important}
+ .bottom-nav button .nav-icon{font-size:20px!important;line-height:1!important}
+ .bottom-nav button .nav-label{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip:auto!important;white-space:nowrap!important;font-size:9px!important;line-height:1.1!important}
+}
 </style>
 </head>
 <body>
@@ -2319,5 +2327,5 @@ document.querySelectorAll('[data-accent-choice]').forEach(b=>b.addEventListener(
 document.addEventListener('click',e=>{if(!e.target.closest('#themePanel')&&!e.target.closest('#themeBtn')){$('#themePanel').classList.add('hidden');$('#themeBtn').setAttribute('aria-expanded','false')}});
 applyAppearance();
 
-load();loadCollections();render();loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+load();loadCollections();render();loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
 </script></body></html>
