@@ -2101,6 +2101,32 @@ body.month-book-open{overflow:hidden}
 .retro-highlight{display:block;color:var(--text);font:16px Georgia,serif;margin-top:4px;overflow-wrap:anywhere}
 @media(max-width:760px){.data-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-ranking-grid{grid-template-columns:1fr}.data-intro,.data-panel{padding:17px}.data-intro h2{font-size:26px}}
 
+
+/* Início: painel editorial reorganizado */
+.home-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 25px}
+.home-metric{position:relative;min-width:0;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-content:center;padding:16px 17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--surface2),var(--surface));box-shadow:0 8px 22px #00000012}
+.home-metric-icon{grid-row:1/3;align-self:center;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:17px}
+.home-metric strong{font:27px/1.1 Georgia,serif;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.home-metric>span:last-child{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.35}
+.welcome{align-items:center;margin:9px 0 18px;padding:0 2px}
+.welcome h2{font-size:clamp(27px,4vw,34px);letter-spacing:-.8px}
+.welcome .date-label{text-transform:capitalize;font-size:11px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.dashboard{grid-template-columns:1fr;margin-bottom:17px}
+.hero{min-height:220px;padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:radial-gradient(circle at 88% 20%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 32%),linear-gradient(125deg,var(--surface2),var(--surface));}
+.hero:after{content:"";width:210px;height:210px;border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);border-radius:50%;right:-65px;top:-65px;font-size:0;box-shadow:0 0 0 24px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 50px color-mix(in srgb,var(--accent) 3%,transparent)}
+.hero .hero-brand-title{font-size:25px;margin-bottom:10px}
+.hero h3{max-width:650px;font-size:clamp(29px,4.2vw,40px);letter-spacing:-1px}
+.hero p{max-width:570px;font-size:13px;line-height:1.75}
+.hero .primary{margin-top:2px}
+.hero-current-reads{width:100%;max-width:100%;margin:14px 0 0}
+.hero-current-carousel{max-width:100%}
+.hero-current-item{max-width:560px}
+.year-summary{margin:0 0 19px;background:linear-gradient(145deg,var(--surface2),var(--surface));}
+.offensive-card{margin-top:19px}
+.home-extras{display:none!important}
+@media(max-width:850px){.home-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-metric{padding:14px}.dashboard{grid-template-columns:1fr}}
+@media(max-width:520px){.welcome{align-items:flex-start;gap:9px}.welcome .date-label{font-size:10px;padding:6px 9px}.home-metrics{gap:8px;margin-bottom:19px}.home-metric{grid-template-columns:29px 1fr;padding:12px;column-gap:8px;border-radius:14px}.home-metric-icon{width:29px;height:29px;font-size:15px}.home-metric strong{font-size:24px}.home-metric>span:last-child{font-size:9px}.hero{min-height:0;padding:21px}.hero .hero-brand-title{font-size:21px}.hero h3{font-size:29px}.year-summary{margin-bottom:15px}}
+
 </style>
 </head>
 <body>
@@ -2113,7 +2139,7 @@ body.month-book-open{overflow:hidden}
 </section>
 <div class="year-summary"><div class="sectionhead"><div><h2 class="year-summary-title"><span class="year-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 13h2M14 13h2M8 17h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>Resumo do ano</span></h2><p id="yearSummaryLabel">Seu ano em páginas e histórias.</p></div></div><div class="year-summary-grid"><div class="year-summary-item"><strong id="yearReadCount">0/0</strong><span id="yearReadText">Livros lidos esse ano</span></div><div class="year-summary-item"><strong id="yearAverage">Ainda sem avaliação</strong><span>Minha média de avaliação</span></div></div></div>
 <div class="hidden" aria-hidden="true"><span id="goalNumber">0/12</span><span id="goalCaption"></span><div id="goalBar"></div><button id="goalEdit" type="button">Ajustar meta</button><button id="goalReset" type="button">Como funciona</button></div>
-<div class="hidden" aria-hidden="true"><span id="total">0</span><span id="read">0</span><span id="reading">0</span><span id="pages">0</span></div>
+<section class="home-metrics" aria-label="Resumo da biblioteca"><article class="home-metric"><span class="home-metric-icon">▤</span><strong id="total">0</strong><span>Livros na estante</span></article><article class="home-metric"><span class="home-metric-icon">✧</span><strong id="read">0</strong><span>Livros concluídos</span></article><article class="home-metric"><span class="home-metric-icon">◷</span><strong id="reading">0</strong><span>Leituras em andamento</span></article><article class="home-metric"><span class="home-metric-icon">▥</span><strong id="pages">0</strong><span>Páginas registradas</span></article></section>
 <section class="offensive-card" id="offensiveCard"><div class="offensive-top"><div><span class="offensive-kicker">SEU RITMO DE LEITURA</span><h2>Ofensiva literária</h2><p id="offensiveMessage">Registre seu progresso para começar sua ofensiva.</p></div><div class="offensive-flame" aria-hidden="true">✧</div></div><div class="offensive-summary-action"><button type="button" class="secondary" id="offensiveMonthSummaryBtn">Resumo do mês</button></div><div class="offensive-stats"><div class="offensive-stat"><span class="offensive-stat-icon" aria-hidden="true">✧</span><strong id="offensiveStreak">0</strong><span class="offensive-stat-label">Sequência atual</span><small>dias consecutivos</small></div><div class="offensive-stat"><span class="offensive-stat-icon" aria-hidden="true">♕</span><strong id="offensiveBest">0</strong><span class="offensive-stat-label">Seu recorde</span><small>dias consecutivos</small></div><div class="offensive-stat"><span class="offensive-stat-icon" aria-hidden="true">▦</span><strong id="offensiveMonthCount">0</strong><span class="offensive-stat-label">Dias ativos</span><small id="offensiveMonthCountCaption">no mês exibido</small></div><div class="offensive-stat"><span class="offensive-stat-icon" aria-hidden="true">▤</span><strong id="offensivePagesMonth">0</strong><span class="offensive-stat-label">Páginas lidas</span><small id="offensivePagesMonthCaption">no mês exibido</small></div></div><div class="offensive-achievements"><div class="offensive-achievements-heading"><span>CONQUISTAS</span><small id="offensiveAchievementCount">0 de 8 desbloqueadas</small></div><div class="offensive-achievement-carousel"><div class="offensive-achievement-viewport" id="offensiveAchievementViewport" tabindex="0" aria-label="Carrossel vertical de conquistas"><div class="offensive-achievement-track" id="offensiveAchievementTrack"></div></div></div></div><div class="offensive-calendar-section"><div class="offensive-calendar-head"><div class="offensive-month-title"><strong id="offensiveMonth"></strong><button type="button" class="offensive-today-btn" id="offensiveTodayBtn">Hoje</button></div><div class="offensive-month-controls"><button type="button" id="offensiveMonthPrev" aria-label="Mês anterior">‹</button><button type="button" id="offensiveMonthNext" aria-label="Próximo mês">›</button></div></div><div class="offensive-weekdays"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="offensive-calendar" id="offensiveCalendar"></div><div class="offensive-calendar-legend"><span><i class="offensive-legend-done"></i> Dia com leitura</span><span><i class="offensive-legend-today"></i> Hoje</span></div></div><p class="offensive-note">Um dia entra na ofensiva quando você salva uma atualização de progresso. Toque em uma data para consultar seu histórico de leitura.</p></section>
 <section class="home-extras" id="homeExtras">
   <div class="home-list-section"><div class="sectionhead"><div><h2>Livros TBR</h2><p>Sua lista de próximas leituras.</p></div></div><div class="bookgrid home-bookgrid" id="homeTBR"></div></div>
@@ -2362,10 +2388,9 @@ function updateOffensiveCard(){
 function updateHomeSections(){
  updateOffensiveCard();
  const year=new Date().getFullYear(),yearBooks=books.filter(b=>b.status==='Lido'&&(Number(b.yearRead)===year||(b.finishDate&&b.finishDate.slice(0,4)===String(year))));
- const readingBooks=books.filter(b=>b.status==='Lendo'),tbrBooks=books.filter(b=>b.status==='Quero ler');
+ const readingBooks=books.filter(b=>b.status==='Lendo');
  const renderHomeList=(id,items,message)=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=items.length?items.slice(0,4).map(bookCard).join(''):'<div class="empty"><b>'+message+'</b></div>'};
  renderHomeList('homeReading',readingBooks,'Nenhuma leitura em andamento por enquanto.');
- renderHomeList('homeTBR',tbrBooks,'Sua lista TBR está vazia. Adicione livros com status “Quero ler”.');
  const goalCount=document.getElementById('yearReadCount'),average=document.getElementById('yearAverage');
  if(goalCount)goalCount.textContent=String(Number(yearBooks.length))+'/'+String(Number(goal));
  const rated=yearBooks.filter(b=>b.rating!==''&&b.rating!==null&&b.rating!==undefined&&Number.isFinite(Number(b.rating)));
