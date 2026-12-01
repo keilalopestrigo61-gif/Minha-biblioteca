@@ -2102,19 +2102,30 @@ function renderBookSearch(){
  $('#bookSearchForm').addEventListener('submit',searchBooksByTitle);
 }
 async function searchBooksByTitle(e){
- e.preventDefault();const query=$('#bookSearchQuery').value.trim();if(!query)return;
- const request=++bookSearchRequest,button=$('#bookSearchSubmit'),results=$('#bookSearchResults');
- button.disabled=true;button.textContent='Buscando...';results.innerHTML='<div class="book-search-message">Procurando livros...</div>';
- try{
-  const response=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(query)+'&maxResults=20&printType=books&langRestrict=pt');
-  if(!response.ok)throw Error('Busca indisponível');const data=await response.json();if(request!==bookSearchRequest)return;
-  const items=(data.items||[]).map(item=>{const v=item.volumeInfo||{},ids=v.industryIdentifiers||[];return {title:v.title||'',author:(v.authors||[]).join(', '),isbn:(ids.find(x=>x.type==='ISBN_13')||ids.find(x=>x.type==='ISBN_10'))?.identifier||'',genre:(v.categories||[]).join(', '),pages:v.pageCount||'',publisher:v.publisher||'',publishedDate:v.publishedDate||'',description:v.description||'',cover:v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.medium||v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||''}}).filter(x=>x.title);
-  if(!items.length){results.innerHTML='<div class="book-search-message">Nenhum resultado encontrado. Tente outro título ou nome de autor.</div>';return}
-  results.innerHTML=items.map((b,i)=>'<article class="book-search-result">'+(b.cover?'<img src="'+esc(b.cover.replace(/^http:/,'https:'))+'" alt="Capa de '+esc(b.title)+'" loading="lazy">':'<div class="book-search-result-img" aria-hidden="true">📖</div>')+'<div class="book-search-result-info"><strong>'+esc(b.title)+'</strong><span>'+esc(b.author||'Autoria não informada')+(b.publishedDate?' · '+esc(b.publishedDate.slice(0,4)):'')+'</span><span>'+esc(b.publisher||'Editora não informada')+'</span></div><button type="button" class="secondary" data-use-book="'+i+'">Usar</button></article>').join('');
-  results.querySelectorAll('[data-use-book]').forEach(btn=>btn.addEventListener('click',()=>useSearchedBook(items[Number(btn.dataset.useBook)])));
- }catch(error){if(request===bookSearchRequest)results.innerHTML='<div class="book-search-message">Não foi possível pesquisar agora. Confira sua conexão e tente novamente.</div>'}
- finally{if(request===bookSearchRequest){button.disabled=false;button.textContent='⌕ Buscar'}}
+  e.preventDefault();const query=$('#bookSearchQuery').value.trim();if(!query)return;
+  const request=++bookSearchRequest,button=$('#bookSearchSubmit'),results=$('#bookSearchResults');
+  button.disabled=true;button.textContent='Buscando...';results.innerHTML='<div class="book-search-message">Procurando no Google Livros e no Open Library...</div>';
+  const normalizeGoogle=item=>{const v=item.volumeInfo||{},ids=v.industryIdentifiers||[],links=v.imageLinks||{};return {title:v.title||'',author:(v.authors||[]).join(', '),isbn:(ids.find(x=>x.type==='ISBN_13')||ids.find(x=>x.type==='ISBN_10'))?.identifier||'',genre:(v.categories||[]).join(', '),pages:v.pageCount||'',publisher:v.publisher||'',publishedDate:v.publishedDate||'',description:v.description||'',cover:links.extraLarge||links.large||links.medium||links.thumbnail||links.smallThumbnail||'',source:'Google Livros'}};
+  const normalizeOpen=item=>({title:item.title||'',author:Array.isArray(item.author_name)?item.author_name.join(', '):'',isbn:Array.isArray(item.isbn)?(item.isbn.find(x=>/^97[89]/.test(String(x).replace(/\D/g,'')))||item.isbn[0]||''):'',genre:Array.isArray(item.subject)?item.subject.slice(0,3).join(', '):'',pages:item.number_of_pages_median||'',publisher:Array.isArray(item.publisher)?item.publisher[0]||'':'',publishedDate:item.first_publish_year?String(item.first_publish_year):'',description:'',cover:item.cover_i?'https://covers.openlibrary.org/b/id/'+item.cover_i+'-M.jpg?default=false':'',source:'Open Library'});
+  try{
+   const googleURL='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(query)+'&maxResults=30&printType=books&orderBy=relevance';
+   const openURL='https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=30&fields=title,author_name,isbn,publisher,first_publish_year,number_of_pages_median,cover_i,subject';
+   const settled=await Promise.allSettled([fetch(googleURL).then(async response=>{if(!response.ok)throw Error('Google Livros indisponível ('+response.status+')');return response.json()}),fetch(openURL).then(async response=>{if(!response.ok)throw Error('Open Library indisponível ('+response.status+')');return response.json()})]);
+   if(request!==bookSearchRequest)return;
+   const items=[];
+   if(settled[0].status==='fulfilled')items.push(...(settled[0].value.items||[]).map(normalizeGoogle));
+   if(settled[1].status==='fulfilled')items.push(...(settled[1].value.docs||[]).map(normalizeOpen));
+   const seen=new Set(),unique=items.filter(b=>{if(!b.title)return false;const key=(b.title+'|'+b.author).toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g,'');if(seen.has(key))return false;seen.add(key);return true}).slice(0,40);
+   if(!unique.length){
+    const bothFailed=settled.every(x=>x.status==='rejected');
+    results.innerHTML='<div class="book-search-message">'+(bothFailed?'Os serviços de pesquisa não responderam. Verifique sua conexão e tente novamente.':'Nenhum resultado encontrado. Tente pesquisar apenas pelo título ou pelo sobrenome da autora.')+'</div>';return;
+   }
+   results.innerHTML=unique.map((b,i)=>'<article class="book-search-result">'+(b.cover?'<img src="'+esc(b.cover.replace(/^http:/,'https:'))+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="book-search-result-img" aria-hidden="true">📖</div>')+'<div class="book-search-result-info"><strong>'+esc(b.title)+'</strong><span>'+esc(b.author||'Autoria não informada')+(b.publishedDate?' · '+esc(b.publishedDate.slice(0,4)):'')+'</span><span>'+esc(b.publisher||'Editora não informada')+' · '+esc(b.source)+'</span></div><button type="button" class="secondary" data-use-book="'+i+'">Usar</button></article>').join('');
+   results.querySelectorAll('[data-use-book]').forEach(btn=>btn.addEventListener('click',()=>useSearchedBook(unique[Number(btn.dataset.useBook)])));
+  }catch(error){if(request===bookSearchRequest)results.innerHTML='<div class="book-search-message">Não foi possível concluir a pesquisa. Confira sua conexão e tente novamente.</div>'}
+  finally{if(request===bookSearchRequest){button.disabled=false;button.textContent='⌕ Buscar'}}
 }
+
 async function useSearchedBook(book){
  openForm();const form=$('#bookForm');
  const fields={title:book.title,author:book.author,isbn:book.isbn,genre:book.genre,pages:book.pages,publisher:book.publisher,publishedDate:book.publishedDate,description:book.description};
