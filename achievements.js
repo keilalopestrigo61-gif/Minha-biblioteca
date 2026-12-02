@@ -34,8 +34,71 @@
     { id: 'secretas', icon: '？', title: 'Conquistas secretas', description: 'Surpresas que serão reveladas conforme você avança na sua jornada.', status: 'Etapa futura' }
   ];
 
+
+  const genreCatalog = [
+    {id:'romance',name:'Romance',theme:'Laços, sentimentos e eternidade',honors:['Pacto das Letras','Laço de Palavras','Aliança Literária','Arquivo dos Sentimentos','Legado das Histórias','Ordem dos Eternos']},
+    {id:'fantasia',name:'Fantasia',theme:'Ordem Arcana',honors:['Iniciado da Ordem Arcana','Aprendiz das Artes Arcanas','Portador do Grimório','Mestre das Runas','Arquimago dos Sete Reinos','Soberano da Ordem Arcana']},
+    {id:'ficcao-cientifica',name:'Ficção científica',theme:'Origem, estrelas e universo',honors:['Sinal de Origem','Código Estelar','Rota Interestelar','Arquivo Cósmico','Conselho Galáctico','Legado Universal'],aliases:['ficcao cientifica','ficção científica','sci-fi','science fiction']},
+    {id:'suspense',name:'Suspense',theme:'A Arte da Investigação',honors:['O Primeiro Caso','Rastros de uma Verdade Oculta','A Revelação das Pistas','O Desvendamento do Mistério','A Desmascaração do Culpado','Mestre da Investigação']},
+    {id:'terror',name:'Terror',theme:'O Reino dos Pesadelos',honors:['O Primeiro Pesadelo','Ecos da Escuridão','O Despertar do Medo','O Encontro com o Sobrenatural','Sobrevivente do Horror','Mestre dos Pesadelos']},
+    {id:'distopia',name:'Distopia',theme:'A Queda do Sistema',honors:['O Início da Resistência','A Descoberta da Verdade','O Despertar da Rebelião','A Queda do Sistema','A Voz dos Oprimidos','A Liberdade Reconquistada']},
+    {id:'aventura',name:'Aventura',theme:'A Grande Expedição',honors:['O Chamado da Aventura','A Partida para o Desconhecido','A Travessia dos Perigos','A Descoberta de Territórios Inexplorados','A Conquista do Tesouro Perdido','A Grande Expedição']},
+    {id:'biografia',name:'Biografia e autobiografia',theme:'Origem, vidas e memórias',honors:['Registro de Origem','Arquivo de Vidas','Memória Documentada','Legado Humano','Galeria de Trajetórias','Patrimônio de Histórias'],aliases:['biografia','autobiografia']},
+    {id:'desenvolvimento-pessoal',name:'Desenvolvimento pessoal',theme:'Partida, evolução e crescimento',honors:['Ponto de Partida','Marco de Evolução','Código da Mudança','Arquitetura do Saber','Ordem da Evolução','Legado de Crescimento']},
+    {id:'autoajuda',name:'Autoajuda',theme:'O Caminho Interior',honors:['O Primeiro Ato de Coragem','A Reconquista da Confiança','O Encontro com a Própria Força','A Arte de Recomeçar','A Conquista da Serenidade','A Paz com o Próprio Caminho']},
+    {id:'ensaios-cronicas',name:'Ensaios e crônicas',theme:'A Arte das Palavras',honors:['O Olhar sobre o Cotidiano','A Arte da Observação','Fragmentos da Existência','Reflexões sobre o Mundo','A Palavra que Eterniza','A Crônica de uma Época'],aliases:['ensaios','cronicas','crônicas']},
+    {id:'tecnicos-academicos',name:'Livros técnicos e acadêmicos',theme:'Mérito do Saber',honors:['O Primeiro Conhecimento','A Busca pelo Saber','A Exploração do Conhecimento','O Domínio dos Fundamentos','A Maestria do Conhecimento','A Consagração Intelectual'],aliases:['livros tecnicos','livros técnicos','tecnico','técnico','academico','acadêmico']},
+    {id:'religioso-espiritualidade',name:'Religioso e espiritualidade',theme:'Caminhos da Fé',honors:['O Despertar da Fé','A Busca pela Luz','O Caminho da Devoção','A Revelação do Sagrado','A Sabedoria Espiritual','A Plenitude da Fé'],aliases:['religioso','espiritualidade','religioso e espiritualidade']}
+  ];
+  const genreMilestones = [1,5,10,15,25,50];
+  let activeGenreId = 'romance';
+  function normalizeGenre(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  }
+  function bookHasGenre(book, genre) {
+    const values = String(book.genre || '').split(/[,;|/]+/).map(normalizeGenre).filter(Boolean);
+    const accepted = [genre.name, ...(genre.aliases || [])].map(normalizeGenre);
+    return values.some(value => accepted.includes(value));
+  }
+  function genreBookCount(genre) {
+    return Array.isArray(books) ? books.filter(book => book && book.status === 'Lido' && bookHasGenre(book, genre)).length : 0;
+  }
+  function genreAchievementId(genre, count) { return 'genero-' + genre.id + '-' + count; }
+  function drawGenreAchievements() {
+    const selected = genreCatalog.find(item => item.id === activeGenreId) || genreCatalog[0];
+    const count = genreBookCount(selected);
+    const unlocked = genreMilestones.filter(value => achievementState.genresUnlocked[genreAchievementId(selected,value)]);
+    const next = genreMilestones.find(value => value > count);
+    const cards = selected.honors.map((honor,index) => {
+      const threshold = genreMilestones[index];
+      const record = achievementState.genresUnlocked[genreAchievementId(selected,threshold)];
+      const isUnlocked = Boolean(record);
+      return '<article class="achievement-card ' + (isUnlocked ? 'is-unlocked' : 'is-locked') + '">' +
+        '<div class="achievement-emblem" aria-hidden="true">' + (isUnlocked ? '✦' : '◇') + '</div>' +
+        '<div class="achievement-card-content"><div class="achievement-card-top"><span>' + escapeHTML(selected.theme) + '</span><span>' + (isUnlocked ? 'Desbloqueada' : 'Bloqueada') + '</span></div>' +
+        '<h3>' + escapeHTML(honor) + '</h3><p>Conclua ' + threshold + (threshold === 1 ? ' livro' : ' livros') + ' de ' + escapeHTML(selected.name) + ' para receber esta honraria.</p>' +
+        '<div class="achievement-card-bottom"><strong>' + threshold + (threshold === 1 ? ' livro concluído' : ' livros concluídos') + '</strong>' +
+        (isUnlocked ? '<time>' + formatDate(record.unlockedAt) + '</time>' : '') + '</div></div></article>';
+    }).join('');
+    const selector = '<div class="genre-achievement-selector">' + genreCatalog.map(item =>
+      '<button type="button" data-achievement-genre="' + item.id + '" class="' + (item.id === selected.id ? 'active' : '') + '">' + escapeHTML(item.name) + '</button>'
+    ).join('') + '</div>';
+    const progress = '<section class="achievement-progress-panel"><div class="achievement-progress-heading"><div><span class="achievements-eyebrow">' + escapeHTML(selected.theme) + '</span><h3>' + count + ' ' + (count === 1 ? 'livro concluído' : 'livros concluídos') + '</h3></div><span class="achievement-progress-symbol" aria-hidden="true">✦</span></div>' +
+      (next ? '<p>Faltam <strong>' + (next-count) + '</strong> ' + (next-count === 1 ? 'livro' : 'livros') + ' para <strong>' + escapeHTML(selected.honors[genreMilestones.indexOf(next)]) + '</strong>.</p><div class="achievement-progress-track"><span style="width:' + Math.min(100,count/next*100) + '%"></span></div>' :
+      '<p>Você conquistou todas as honrarias deste gênero. Sua jornada continua!</p>') +
+      '<div class="achievement-progress-foot"><span>' + unlocked.length + ' de 6 honrarias desbloqueadas</span><span>Próximo marco: ' + (next || '50+') + '</span></div></section>';
+    return '<section class="achievements-intro"><span class="achievements-eyebrow">CONQUISTAS POR GÊNERO</span><h2>' + escapeHTML(selected.name) + '</h2><p>Seis honrarias inspiradas em ' + escapeHTML(selected.theme) + '.</p></section>' + selector + progress + '<div class="achievement-list">' + cards + '</div>';
+  }
+  function getAllUnlocked() {
+    return getUnlocked().concat(genreCatalog.flatMap(genre => genreMilestones.map(value => {
+      const record = achievementState.genresUnlocked[genreAchievementId(genre,value)];
+      if (!record) return null;
+      return {title:genre.honors[genreMilestones.indexOf(value)],count:value,unlockedAt:record.unlockedAt,genreName:genre.name};
+    }).filter(Boolean))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
+  }
+
   let activeCategory = 'geral';
-  let achievementState = null;
+    let achievementState = null;
   let stateLoaded = false;
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
@@ -60,7 +123,7 @@
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (stored && typeof stored === 'object' && stored.unlocked && typeof stored.unlocked === 'object') {
-        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked };
+        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked, genresUnlocked: stored.genresUnlocked || {} };
         return;
       }
     } catch (error) {
@@ -72,7 +135,7 @@
     getMilestones().forEach(item => {
       if (count >= item.count) unlocked[item.id] = { unlockedAt: now, completedCount: count };
     });
-    achievementState = { version: 1, initialized: true, unlocked };
+    achievementState = { version: 1, initialized: true, unlocked, genresUnlocked: {} };
     saveAchievementState();
   }
 
@@ -85,6 +148,17 @@
         achievementState.unlocked[item.id] = { unlockedAt: new Date().toISOString(), completedCount: count };
         changed = true;
       }
+    });
+    if (!achievementState.genresUnlocked) achievementState.genresUnlocked = {};
+    genreCatalog.forEach(genre => {
+      const genreCount = genreBookCount(genre);
+      genreMilestones.forEach(value => {
+        const id = genreAchievementId(genre,value);
+        if (genreCount >= value && !achievementState.genresUnlocked[id]) {
+          achievementState.genresUnlocked[id] = { unlockedAt: new Date().toISOString(), completedCount: genreCount };
+          changed = true;
+        }
+      });
     });
     if (changed) saveAchievementState();
   }
@@ -147,13 +221,16 @@
     const selected = categories.find(item => item.id === activeCategory) || categories[0];
     const content = selected.id === 'geral'
       ? drawGeneralAchievements()
-      : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
+      : selected.id === 'generos'
+        ? drawGenreAchievements()
+        : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
     host.className = 'achievements-stage-two';
     host.innerHTML = '<section class="achievements-intro"><span class="achievements-eyebrow">SUA JORNADA LITERÁRIA</span><h2>Conquistas</h2><p>Honrarias conquistadas ao longo da sua trajetória como leitor.</p></section>' +
       '<nav class="achievements-categories" aria-label="Categorias de conquistas">' +
       categories.map(item => '<button type="button" data-achievement-category="' + item.id + '" class="' + (item.id === activeCategory ? 'active' : '') + '"><span aria-hidden="true">' + item.icon + '</span>' + escapeHTML(item.title) + '</button>').join('') +
       '</nav>' + content +
-      '<p class="achievements-stage-note">As honrarias gerais são calculadas pelos livros marcados como Lido. O registro das conquistas é independente dos dados da biblioteca.</p>';
+      '<p class="achievements-stage-note">As honrarias são calculadas pelos livros marcados como Lido. Cada livro com mais de um gênero conta em todos os gêneros informados. O registro das conquistas é independente dos dados da biblioteca.</p>';
+    host.querySelectorAll('[data-achievement-genre]').forEach(button => button.addEventListener('click', () => { activeGenreId = button.dataset.achievementGenre; drawAchievements(); }));
     host.querySelectorAll('[data-achievement-category]').forEach(button => {
       button.addEventListener('click', () => {
         activeCategory = button.dataset.achievementCategory;
@@ -165,9 +242,9 @@
   function drawHomePreview() {
     const preview = document.getElementById('homeAchievementsPreview');
     if (!preview) return;
-    const unlocked = getUnlocked().slice(0, 3);
+    const unlocked = getAllUnlocked();
     const count = completedBooksCount();
-    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
     preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
@@ -194,6 +271,9 @@
     '.achievement-progress-track span{height:100%;display:block;border-radius:20px;background:var(--accent)}',
     '.achievement-progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font-size:10px}',
     '.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+    '.genre-achievement-selector{display:flex;flex-wrap:wrap;gap:8px}',
+    '.genre-achievement-selector button{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:11px;font-weight:700}',
+    '.genre-achievement-selector button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}',
     '.achievement-card{display:flex;gap:12px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}',
     '.achievement-card.is-locked{opacity:.62}',
     '.achievement-emblem{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:var(--surface2);color:var(--accent);font-size:22px}',
