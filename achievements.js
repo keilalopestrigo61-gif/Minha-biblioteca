@@ -30,7 +30,7 @@
   const categories = [
     { id: 'geral', icon: '✦', title: 'Leitura geral', description: 'Marcos da sua trajetória, conforme a quantidade de livros concluídos.' },
     { id: 'generos', icon: '◇', title: 'Conquistas por gênero', description: 'Honrarias próprias para cada universo literário e suas diferentes jornadas.', status: 'Próxima etapa' },
-    { id: 'especiais', icon: '☆', title: 'Desafios especiais', description: 'Conquistas ligadas a desafios, metas e momentos marcantes de leitura.', status: 'Etapa futura' },
+    { id: 'especiais', icon: '☆', title: 'Desafios especiais', description: 'Conquistas ligadas a desafios, metas e momentos marcantes de leitura.' },
     { id: 'secretas', icon: '？', title: 'Conquistas secretas', description: 'Surpresas que serão reveladas conforme você avança na sua jornada.', status: 'Etapa futura' }
   ];
 
@@ -51,6 +51,67 @@
     {id:'religioso-espiritualidade',name:'Religioso e espiritualidade',theme:'Caminhos da Fé',honors:['O Despertar da Fé','A Busca pela Luz','O Caminho da Devoção','A Revelação do Sagrado','A Sabedoria Espiritual','A Plenitude da Fé'],aliases:['religioso','espiritualidade','religioso e espiritualidade']}
   ];
   const genreMilestones = [1,5,10,15,25,50];
+
+  const specialCatalog = [
+    {id:'maratona-3',title:'Leitor de Maratona',description:'Conclua 3 livros no mesmo mês.',criteria:'3 livros finalizados em um único mês.',test:()=>monthlyCompletedMaximum()>=3},
+    {id:'folego-5',title:'Fôlego Literário',description:'Conclua 5 livros no mesmo mês.',criteria:'5 livros finalizados em um único mês.',test:()=>monthlyCompletedMaximum()>=5},
+    {id:'explorador-5',title:'Explorador de Gêneros',description:'Conclua livros de 5 gêneros literários principais diferentes.',criteria:'5 gêneros distintos entre os livros concluídos.',test:()=>allCompletedGenres().size>=5},
+    {id:'espirito-versatil-10',title:'Espírito Versátil',description:'Amplie sua jornada por 10 gêneros literários principais.',criteria:'10 gêneros distintos entre os livros concluídos.',test:()=>allCompletedGenres().size>=10},
+    {id:'meta-cumprida',title:'Meta Cumprida',description:'Alcance sua meta anual de leitura.',criteria:'Atingir a meta anual configurada para o ano atual.',test:()=>completedInYear(new Date().getFullYear())>=Math.max(1,Number(goal)||12)},
+    {id:'alem-expectativas',title:'Além das Expectativas',description:'Ultrapasse sua meta anual de leitura.',criteria:'Concluir mais livros do que a meta anual configurada.',test:()=>completedInYear(new Date().getFullYear())>Math.max(1,Number(goal)||12)},
+    {id:'primeira-leitura-ano',title:'Primeira Leitura do Ano',description:'Registre uma atividade de leitura em 1º de janeiro.',criteria:'Ter ao menos um registro de leitura em 1º de janeiro.',test:()=>hasActivityOnMonthDay('01-01')},
+    {id:'ultima-pagina-ano',title:'Última Página do Ano',description:'Finalize um livro em 31 de dezembro.',criteria:'Concluir um livro com data de finalização em 31 de dezembro.',test:()=>completedBooks().some(book=>/^\d{4}-12-31$/.test(String(book.finishDate||'')))}
+  ];
+
+  function completedBooks() {
+    return Array.isArray(books) ? books.filter(book => book && book.status === 'Lido') : [];
+  }
+  function completedInYear(year) {
+    return completedBooks().filter(book => String(book.finishDate||'').slice(0,4) === String(year)).length;
+  }
+  function monthlyCompletedMaximum() {
+    const counts = {};
+    completedBooks().forEach(book => {
+      const date = String(book.finishDate||'');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const month = date.slice(0,7);
+      counts[month] = (counts[month]||0)+1;
+    });
+    return Math.max(0,...Object.values(counts));
+  }
+  function allCompletedGenres() {
+    const found = new Set();
+    completedBooks().forEach(book => {
+      genreCatalog.forEach(genre => {
+        if (bookHasGenre(book, genre)) found.add(genre.id);
+      });
+    });
+    return found;
+  }
+  function hasActivityOnMonthDay(monthDay) {
+    return (Array.isArray(books)?books:[]).some(book => {
+      const journal = Array.isArray(book.readingJournal)?book.readingJournal:[];
+      const progress = Array.isArray(book.progressHistory)?book.progressHistory:[];
+      return journal.concat(progress).some(entry => String(entry?.date||'').slice(5)===monthDay);
+    });
+  }
+  function drawSpecialAchievements() {
+    const unlocked = achievementState.specialUnlocked || {};
+    const cards = specialCatalog.map(item => {
+      const record = unlocked[item.id];
+      const isUnlocked = Boolean(record);
+      return '<article class="achievement-card ' + (isUnlocked ? 'is-unlocked' : 'is-locked') + '">' +
+        '<div class="achievement-emblem" aria-hidden="true">' + (isUnlocked ? '✦' : '◇') + '</div>' +
+        '<div class="achievement-card-content"><div class="achievement-card-top"><span>DESAFIO ESPECIAL</span><span>' + (isUnlocked ? 'Desbloqueada' : 'Bloqueada') + '</span></div>' +
+        '<h3>' + escapeHTML(item.title) + '</h3><p>' + escapeHTML(item.description) + '</p>' +
+        '<div class="achievement-card-bottom"><strong>' + escapeHTML(item.criteria) + '</strong>' +
+        (isUnlocked ? '<time>' + formatDate(record.unlockedAt) + '</time>' : '') + '</div></div></article>';
+    }).join('');
+    const count = specialCatalog.filter(item => unlocked[item.id]).length;
+    return '<section class="achievements-intro"><span class="achievements-eyebrow">DESAFIOS ESPECIAIS</span><h2>Marcos da sua jornada</h2><p>Conquistas ligadas ao ritmo, à variedade e aos momentos marcantes das suas leituras.</p></section>' +
+      '<section class="achievement-progress-panel"><div class="achievement-progress-heading"><div><span class="achievements-eyebrow">SEU PROGRESSO</span><h3>' + count + ' de ' + specialCatalog.length + ' desafios conquistados</h3></div><span class="achievement-progress-symbol" aria-hidden="true">☆</span></div></section>' +
+      '<div class="achievement-list">' + cards + '</div>';
+  }
   let activeGenreId = 'romance';
   function normalizeGenre(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -94,7 +155,7 @@
       const record = achievementState.genresUnlocked[genreAchievementId(genre,value)];
       if (!record) return null;
       return {title:genre.honors[genreMilestones.indexOf(value)],count:value,unlockedAt:record.unlockedAt,genreName:genre.name};
-    }).filter(Boolean))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
+    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:null,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
   }
 
   let activeCategory = 'geral';
@@ -123,7 +184,7 @@
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (stored && typeof stored === 'object' && stored.unlocked && typeof stored.unlocked === 'object') {
-        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked, genresUnlocked: stored.genresUnlocked || {} };
+        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked, genresUnlocked: stored.genresUnlocked || {}, specialUnlocked: stored.specialUnlocked || {} };
         return;
       }
     } catch (error) {
@@ -135,7 +196,7 @@
     getMilestones().forEach(item => {
       if (count >= item.count) unlocked[item.id] = { unlockedAt: now, completedCount: count };
     });
-    achievementState = { version: 1, initialized: true, unlocked, genresUnlocked: {} };
+    achievementState = { version: 1, initialized: true, unlocked, genresUnlocked: {}, specialUnlocked: {} };
     saveAchievementState();
   }
 
@@ -150,6 +211,7 @@
       }
     });
     if (!achievementState.genresUnlocked) achievementState.genresUnlocked = {};
+    if (!achievementState.specialUnlocked) achievementState.specialUnlocked = {};
     genreCatalog.forEach(genre => {
       const genreCount = genreBookCount(genre);
       genreMilestones.forEach(value => {
@@ -159,6 +221,12 @@
           changed = true;
         }
       });
+    });
+    specialCatalog.forEach(item => {
+      if (!achievementState.specialUnlocked[item.id] && item.test()) {
+        achievementState.specialUnlocked[item.id] = { unlockedAt: new Date().toISOString() };
+        changed = true;
+      }
     });
     if (changed) saveAchievementState();
   }
@@ -223,13 +291,15 @@
       ? drawGeneralAchievements()
       : selected.id === 'generos'
         ? drawGenreAchievements()
-        : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
+        : selected.id === 'especiais'
+          ? drawSpecialAchievements()
+          : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
     host.className = 'achievements-stage-two';
     host.innerHTML = '<section class="achievements-intro"><span class="achievements-eyebrow">SUA JORNADA LITERÁRIA</span><h2>Conquistas</h2><p>Honrarias conquistadas ao longo da sua trajetória como leitor.</p></section>' +
       '<nav class="achievements-categories" aria-label="Categorias de conquistas">' +
       categories.map(item => '<button type="button" data-achievement-category="' + item.id + '" class="' + (item.id === activeCategory ? 'active' : '') + '"><span aria-hidden="true">' + item.icon + '</span>' + escapeHTML(item.title) + '</button>').join('') +
       '</nav>' + content +
-      '<p class="achievements-stage-note">As honrarias são calculadas pelos livros marcados como Lido. Cada livro com mais de um gênero conta em todos os gêneros informados. O registro das conquistas é independente dos dados da biblioteca.</p>';
+      '<p class="achievements-stage-note">As honrarias consideram apenas livros marcados como Lido. Para desafios baseados em datas, é usada a data de conclusão registrada no livro. O registro das conquistas é independente dos dados da biblioteca.</p>';
     host.querySelectorAll('[data-achievement-genre]').forEach(button => button.addEventListener('click', () => { activeGenreId = button.dataset.achievementGenre; drawAchievements(); }));
     host.querySelectorAll('[data-achievement-category]').forEach(button => {
       button.addEventListener('click', () => {
@@ -244,7 +314,7 @@
     if (!preview) return;
     const unlocked = getAllUnlocked();
     const count = completedBooksCount();
-    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + (item.special ? 'Desafio especial' : item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos')) + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
     preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
