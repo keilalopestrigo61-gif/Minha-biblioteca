@@ -100,7 +100,7 @@
     const months = {};
     completedBooks().forEach(book => {
       const date = String(book.finishDate || '');
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
       const month = date.slice(0,7);
       if (!months[month]) months[month] = new Set();
       genreCatalog.forEach(genre => {
@@ -113,7 +113,7 @@
   function seriesBookMaximum() {
     const counts = {};
     completedBooks().forEach(book => {
-      const series = String(book.series || '').trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+      const series = String(book.series || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       if (series) counts[series] = (counts[series] || 0) + 1;
     });
     return Math.max(0, ...Object.values(counts));
