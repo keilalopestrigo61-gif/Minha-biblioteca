@@ -60,7 +60,7 @@
     {id:'meta-cumprida',title:'Meta Cumprida',description:'Alcance sua meta anual de leitura.',criteria:'Atingir a meta anual configurada para o ano atual.',test:()=>completedInYear(new Date().getFullYear())>=Math.max(1,Number(goal)||12)},
     {id:'alem-expectativas',title:'Além das Expectativas',description:'Ultrapasse sua meta anual de leitura.',criteria:'Concluir mais livros do que a meta anual configurada.',test:()=>completedInYear(new Date().getFullYear())>Math.max(1,Number(goal)||12)},
     {id:'primeira-leitura-ano',title:'Primeira Leitura do Ano',description:'Registre uma atividade de leitura em 1º de janeiro.',criteria:'Ter ao menos um registro de leitura em 1º de janeiro.',test:()=>hasActivityOnMonthDay('01-01')},
-    {id:'ultima-pagina-ano',title:'Última Página do Ano',description:'Finalize um livro em 31 de dezembro.',criteria:'Concluir um livro com data de finalização em 31 de dezembro.',test:()=>completedBooks().some(book=>/^\\d{4}-12-31$/.test(String(book.finishDate||'')))}
+    {id:'ultima-pagina-ano',title:'Última Página do Ano',description:'Finalize um livro em 31 de dezembro.',criteria:'Concluir um livro com data de finalização em 31 de dezembro.',test:()=>completedBooks().some(book=>/^\d{4}-12-31$/.test(String(book.finishDate||'')))}
   ];
 
   function completedBooks() {
@@ -73,7 +73,7 @@
     const counts = {};
     completedBooks().forEach(book => {
       const date = String(book.finishDate||'');
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
       const month = date.slice(0,7);
       counts[month] = (counts[month]||0)+1;
     });
@@ -82,7 +82,9 @@
   function allCompletedGenres() {
     const found = new Set();
     completedBooks().forEach(book => {
-      String(book.genre||'').split(/[,;|/]+/).map(normalizeGenre).filter(Boolean).forEach(value => found.add(value));
+      genreCatalog.forEach(genre => {
+        if (bookHasGenre(book, genre)) found.add(genre.id);
+      });
     });
     return found;
   }
@@ -153,7 +155,7 @@
       const record = achievementState.genresUnlocked[genreAchievementId(genre,value)];
       if (!record) return null;
       return {title:genre.honors[genreMilestones.indexOf(value)],count:value,unlockedAt:record.unlockedAt,genreName:genre.name};
-    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:0,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
+    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:0,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,count:null,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
   }
 
   let activeCategory = 'geral';
@@ -312,7 +314,7 @@
     if (!preview) return;
     const unlocked = getAllUnlocked();
     const count = completedBooksCount();
-    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + (item.special ? 'Desafio especial' : item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos')) + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
     preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
