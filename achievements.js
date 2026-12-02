@@ -229,7 +229,7 @@
       '<nav class="achievements-categories" aria-label="Categorias de conquistas">' +
       categories.map(item => '<button type="button" data-achievement-category="' + item.id + '" class="' + (item.id === activeCategory ? 'active' : '') + '"><span aria-hidden="true">' + item.icon + '</span>' + escapeHTML(item.title) + '</button>').join('') +
       '</nav>' + content +
-      '<p class="achievements-stage-note">As honrarias gerais são calculadas pelos livros marcados como Lido. O registro das conquistas é independente dos dados da biblioteca.</p>';
+      '<p class="achievements-stage-note">As honrarias são calculadas pelos livros marcados como Lido. Cada livro com mais de um gênero conta em todos os gêneros informados. O registro das conquistas é independente dos dados da biblioteca.</p>';
     host.querySelectorAll('[data-achievement-genre]').forEach(button => button.addEventListener('click', () => { activeGenreId = button.dataset.achievementGenre; drawAchievements(); }));
     host.querySelectorAll('[data-achievement-category]').forEach(button => {
       button.addEventListener('click', () => {
@@ -244,7 +244,7 @@
     if (!preview) return;
     const unlocked = getAllUnlocked();
     const count = completedBooksCount();
-    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
     preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
