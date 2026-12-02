@@ -36,6 +36,15 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  function openAchievements() {
+    page = 'metas';
+    metasView = 'conquistas';
+    activeGroup = null;
+    activeCollectionId = null;
+    window.render();
+    window.scrollTo(0, 0);
+  }
+
   function drawAchievements() {
     const host = document.getElementById('books');
     if (!host) return;
@@ -66,7 +75,7 @@
           <span class="achievements-category-status">${escapeHTML(selected.status)}</span>
         </div>
       </section>
-      <p class="achievements-stage-note">Nesta primeira etapa, estamos preparando a estrutura visual. Nenhuma conquista é desbloqueada ou altera seus dados ainda.</p>
+      <p class="achievements-stage-note">Nesta etapa, estamos preparando a estrutura visual. Nenhuma conquista é desbloqueada ou altera seus dados ainda.</p>
     `;
 
     host.querySelectorAll('[data-achievement-category]').forEach(button => {
@@ -75,6 +84,24 @@
         drawAchievements();
       });
     });
+  }
+
+  function drawHomePreview() {
+    const preview = document.getElementById('homeAchievementsPreview');
+    if (!preview) return;
+    preview.innerHTML = `
+      <div class="home-achievements-heading">
+        <div>
+          <span class="achievements-eyebrow">SUA JORNADA</span>
+          <h2>Últimas conquistas</h2>
+          <p>As honrarias que você desbloquear aparecerão aqui.</p>
+        </div>
+        <span class="home-achievements-symbol" aria-hidden="true">🏆</span>
+      </div>
+      <div class="home-achievements-empty">Sua primeira conquista está à sua espera.</div>
+      <button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>
+    `;
+    document.getElementById('homeAchievementsLink')?.addEventListener('click', openAchievements);
   }
 
   const style = document.createElement('style');
@@ -94,53 +121,59 @@
     .achievements-category-panel h3{font:21px Georgia,serif;margin:5px 0}
     .achievements-category-status{display:inline-block;margin-top:13px;color:var(--accent);font-size:11px;font-weight:700}
     .achievements-stage-note{margin:0 2px;color:var(--muted);font-size:11px}
-    @media(max-width:760px){.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}.bottom-nav .nav-label{font-size:8px!important}.achievements-categories{grid-template-columns:1fr 1fr}.achievements-intro,.achievements-category-panel{padding:17px}}
+    #homeAchievementsPreview{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+    .home-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .home-achievements-heading h2{font:22px Georgia,serif;margin:5px 0}
+    .home-achievements-heading p{font-size:12px;color:var(--muted);margin:0}
+    .home-achievements-symbol{font-size:30px}
+    .home-achievements-empty{margin:15px 0;padding:13px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px}
+    .home-achievements-link{width:100%}
+    @media(max-width:760px){.achievements-categories{grid-template-columns:1fr 1fr}.achievements-intro,.achievements-category-panel{padding:17px}}
   `;
   document.head.appendChild(style);
 
-  const nav = document.querySelector('.bottom-nav');
-  if (nav && !nav.querySelector('[data-page="conquistas"]')) {
+  const dataTabs = document.getElementById('metasCategories');
+  if (dataTabs && !dataTabs.querySelector('[data-metas-view="conquistas"]')) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.dataset.page = 'conquistas';
-    button.title = 'Conquistas';
-    button.setAttribute('aria-label', 'Conquistas');
-    button.innerHTML = '<span class="nav-icon" aria-hidden="true">🏆</span><span class="nav-label">Conquistas</span>';
-    nav.appendChild(button);
-    button.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      window.navigateMainMenu('conquistas');
+    button.dataset.metasView = 'conquistas';
+    button.textContent = 'Conquistas';
+    dataTabs.appendChild(button);
+    button.addEventListener('click', () => {
+      metasView = 'conquistas';
+      activeGroup = null;
+      window.render();
     });
   }
 
-  const originalRender = window.render;
-  const originalNavigate = window.navigateMainMenu;
+  const home = document.querySelector('.year-summary');
+  if (home && !document.getElementById('homeAchievementsPreview')) {
+    const preview = document.createElement('section');
+    preview.id = 'homeAchievementsPreview';
+    home.insertAdjacentElement('afterend', preview);
+  }
 
+  const originalRender = window.render;
   window.render = function() {
     originalRender();
-    if (page === 'conquistas') {
-      document.getElementById('pageTitle').textContent = 'Conquistas';
+    const isHome = page === 'inicio';
+    const preview = document.getElementById('homeAchievementsPreview');
+    if (preview) {
+      preview.hidden = !isHome;
+      preview.style.display = isHome ? '' : 'none';
+    }
+    drawHomePreview();
+
+    if (page === 'metas' && metasView === 'conquistas') {
+      document.getElementById('pageTitle').textContent = 'Dados da biblioteca';
       document.getElementById('toolbar').classList.add('hidden');
       document.getElementById('shelfTools').classList.add('hidden');
       document.getElementById('shelfCategories').classList.add('hidden');
-      document.getElementById('metasCategories').classList.add('hidden');
       document.getElementById('addBtn').classList.add('hidden');
       drawAchievements();
     }
   };
 
-  window.navigateMainMenu = function(nextPage) {
-    if (nextPage === 'conquistas') {
-      page = 'conquistas';
-      activeGroup = null;
-      activeCollectionId = null;
-      window.render();
-      window.scrollTo(0, 0);
-      return;
-    }
-    originalNavigate(nextPage);
-  };
-
+  window.openAchievements = openAchievements;
   window.render();
 })();
