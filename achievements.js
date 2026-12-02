@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = 'minha-biblioteca-conquistas-v1';
-  const milestones = [
+  const milestoneBase = [
     { id: 'livros-1', count: 1, title: 'Leitor Iniciado', description: 'A primeira obra concluída abre as portas da sua jornada literária.', honor: 'Primeira Honraria' },
     { id: 'livros-5', count: 5, title: 'Escudeiro das Letras', description: 'Cinco histórias concluídas firmam seus primeiros passos entre os leitores.', honor: 'Distinção de Leitura' },
     { id: 'livros-10', count: 10, title: 'Cavaleiro da Leitura', description: 'Dez obras concluídas demonstram dedicação à sua jornada.', honor: 'Ordem das Letras' },
@@ -12,10 +12,20 @@
     { id: 'livros-150', count: 150, title: 'Duque das Narrativas', description: 'Cento e cinquenta livros concluídos ampliam seu legado de leitura.', honor: 'Ordem de Excelência' },
     { id: 'livros-200', count: 200, title: 'Grão-Duque da Leitura', description: 'Duzentas obras concluídas representam uma trajetória extraordinária.', honor: 'Grã-Cruz Literária' },
     { id: 'livros-300', count: 300, title: 'Mestre da Biblioteca', description: 'Trezentos livros concluídos formam um legado de grande alcance.', honor: 'Comenda Literária' },
-    { id: 'livros-500', count: 500, title: 'Lorde das Mil Histórias', description: 'Quinhentas obras concluídas celebram uma dedicação excepcional.', honor: 'Distinção Suprema' },
+    { id: 'livros-500', count: 500, title: 'Lorde das Narrativas', description: 'Quinhentas obras concluídas celebram uma dedicação excepcional.', honor: 'Distinção Suprema' },
     { id: 'livros-750', count: 750, title: 'Grande Chanceler das Letras', description: 'Setecentos e cinquenta livros representam uma conquista monumental.', honor: 'Chancelaria das Letras' },
     { id: 'livros-1000', count: 1000, title: 'Lenda Literária', description: 'Mil livros concluídos entram para a história da sua biblioteca.', honor: 'Legado Milenar' }
   ];
+
+  function getMilestones() {
+    const count = completedBooksCount();
+    const limit = Math.max(1500, Math.ceil((count + 1) / 500) * 500);
+    const extended = [];
+    for (let value = 1500; value <= limit; value += 500) {
+      extended.push({ id: 'livros-' + value, count: value, title: 'Lenda Literária ' + value.toLocaleString('pt-BR'), description: value.toLocaleString('pt-BR') + ' livros concluídos ampliam ainda mais seu legado de leitura.', honor: 'Legado Literário' });
+    }
+    return milestoneBase.concat(extended);
+  }
 
   const categories = [
     { id: 'geral', icon: '✦', title: 'Leitura geral', description: 'Marcos da sua trajetória, conforme a quantidade de livros concluídos.' },
@@ -59,7 +69,7 @@
     const count = completedBooksCount();
     const now = new Date().toISOString();
     const unlocked = {};
-    milestones.forEach(item => {
+    getMilestones().forEach(item => {
       if (count >= item.count) unlocked[item.id] = { unlockedAt: now, completedCount: count };
     });
     achievementState = { version: 1, initialized: true, unlocked };
@@ -70,7 +80,7 @@
     loadAchievementState();
     const count = completedBooksCount();
     let changed = false;
-    milestones.forEach(item => {
+    getMilestones().forEach(item => {
       if (count >= item.count && !achievementState.unlocked[item.id]) {
         achievementState.unlocked[item.id] = { unlockedAt: new Date().toISOString(), completedCount: count };
         changed = true;
@@ -81,7 +91,7 @@
 
   function getUnlocked() {
     syncAchievements();
-    return milestones.filter(item => achievementState.unlocked[item.id])
+    return getMilestones().filter(item => achievementState.unlocked[item.id])
       .map(item => Object.assign({}, item, achievementState.unlocked[item.id]))
       .sort((a, b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt)) || b.count - a.count);
   }
@@ -94,7 +104,7 @@
   }
 
   function progressToNext(count) {
-    return milestones.find(item => item.count > count) || null;
+    return getMilestones().find(item => item.count > count) || null;
   }
 
   function openAchievements() {
@@ -110,7 +120,7 @@
     const count = completedBooksCount();
     const unlocked = getUnlocked();
     const next = progressToNext(count);
-    const cards = milestones.map(item => {
+    const cards = getMilestones().map(item => {
       const record = achievementState.unlocked[item.id];
       const isUnlocked = Boolean(record);
       return '<article class="achievement-card ' + (isUnlocked ? 'is-unlocked' : 'is-locked') + '">' +
@@ -127,7 +137,7 @@
       (next ? '<p>Faltam <strong>' + (next.count - count) + '</strong> ' + (next.count - count === 1 ? 'livro' : 'livros') + ' para <strong>' + escapeHTML(next.title) + '</strong>.</p>' +
       '<div class="achievement-progress-track"><span style="width:' + Math.min(100, count / next.count * 100) + '%"></span></div>' :
       '<p>Você alcançou todos os marcos desta escala. Seu legado continua crescendo!</p>') +
-      '<div class="achievement-progress-foot"><span>' + unlocked.length + ' de ' + milestones.length + ' honrarias desbloqueadas</span><span>Próximo marco: ' + (next ? next.count : '1.000+') + '</span></div></section>';
+      '<div class="achievement-progress-foot"><span>' + unlocked.length + ' de ' + getMilestones().length + ' honrarias desbloqueadas</span><span>Próximo marco: ' + (next ? next.count : '1.000+') + '</span></div></section>';
     return progressPanel + '<div class="achievement-list">' + cards + '</div>';
   }
 
