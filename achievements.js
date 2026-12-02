@@ -31,7 +31,7 @@
     { id: 'geral', icon: '✦', title: 'Leitura geral', description: 'Marcos da sua trajetória, conforme a quantidade de livros concluídos.' },
     { id: 'generos', icon: '◇', title: 'Conquistas por gênero', description: 'Honrarias próprias para cada universo literário e suas diferentes jornadas.', status: 'Próxima etapa' },
     { id: 'especiais', icon: '☆', title: 'Desafios especiais', description: 'Conquistas ligadas a desafios, metas e momentos marcantes de leitura.' },
-    { id: 'secretas', icon: '？', title: 'Conquistas secretas', description: 'Surpresas que serão reveladas conforme você avança na sua jornada.', status: 'Etapa futura' }
+    { id: 'secretas', icon: '？', title: 'Conquistas secretas', description: 'Surpresas que serão reveladas conforme você avança na sua jornada.' }
   ];
 
 
@@ -63,6 +63,13 @@
     {id:'ultima-pagina-ano',title:'Última Página do Ano',description:'Finalize um livro em 31 de dezembro.',criteria:'Concluir um livro com data de finalização em 31 de dezembro.',test:()=>completedBooks().some(book=>/^\d{4}-12-31$/.test(String(book.finishDate||'')))}
   ];
 
+  const secretCatalog = [
+    {id:'entre-mundos',title:'Entre Mundos',description:'Explore cinco gêneros literários diferentes em um mesmo mês.',criteria:'Concluir livros de 5 gêneros distintos no mesmo mês.',test:()=>monthlyGenreVarietyMaximum()>=5},
+    {id:'lealdade-a-saga',title:'Lealdade à Saga',description:'Conclua três livros pertencentes à mesma série.',criteria:'3 livros concluídos de uma mesma série.',test:()=>seriesBookMaximum()>=3},
+    {id:'leitor-das-madrugadas',title:'Leitor das Madrugadas',description:'Registre suas leituras em diferentes períodos do dia.',criteria:'Registrar leituras em pelo menos 3 períodos diferentes do dia.',test:()=>readingDayParts().size>=3},
+    {id:'nenhuma-historia-abandonada',title:'Nenhuma História Abandonada',description:'Conclua cinco livros consecutivos sem abandonar uma leitura.',criteria:'Concluir 5 livros diferentes em sequência, sem abandonar nenhum entre eles.',test:()=>Boolean(achievementState?.secretProgress?.consecutiveBookIds?.length>=5)}
+  ];
+
   function completedBooks() {
     return Array.isArray(books) ? books.filter(book => book && book.status === 'Lido') : [];
   }
@@ -88,6 +95,84 @@
     });
     return found;
   }
+
+  function monthlyGenreVarietyMaximum() {
+    const months = {};
+    completedBooks().forEach(book => {
+      const date = String(book.finishDate || '');
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return;
+      const month = date.slice(0,7);
+      if (!months[month]) months[month] = new Set();
+      genreCatalog.forEach(genre => {
+        if (bookHasGenre(book, genre)) months[month].add(genre.id);
+      });
+    });
+    return Math.max(0, ...Object.values(months).map(genres => genres.size));
+  }
+
+  function seriesBookMaximum() {
+    const counts = {};
+    completedBooks().forEach(book => {
+      const series = String(book.series || '').trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+      if (series) counts[series] = (counts[series] || 0) + 1;
+    });
+    return Math.max(0, ...Object.values(counts));
+  }
+
+  function readingDayParts() {
+    const timestamps = new Set();
+    (Array.isArray(books) ? books : []).forEach(book => {
+      (Array.isArray(book.readingJournal) ? book.readingJournal : []).forEach(entry => {
+        const value = Number(entry?.createdAt);
+        if (Number.isFinite(value) && value > 0) timestamps.add(value);
+      });
+      (Array.isArray(book.progressHistory) ? book.progressHistory : []).forEach(entry => {
+        const value = Number(entry?.createdAt);
+        if (Number.isFinite(value) && value > 0) timestamps.add(value);
+      });
+    });
+    const parts = new Set();
+    timestamps.forEach(value => {
+      const hour = new Date(value).getHours();
+      if (hour >= 5 && hour < 12) parts.add('manha');
+      else if (hour >= 12 && hour < 18) parts.add('tarde');
+      else if (hour >= 18 && hour < 24) parts.add('noite');
+      else parts.add('madrugada');
+    });
+    return parts;
+  }
+
+  function syncSecretReadingStreak() {
+    if (!achievementState.secretProgress) {
+      achievementState.secretProgress = {
+        bookStatuses: Object.fromEntries((Array.isArray(books) ? books : []).filter(book => book?.id).map(book => [String(book.id), String(book.status || '')])),
+        consecutiveBookIds: []
+      };
+      return true;
+    }
+    const progress = achievementState.secretProgress;
+    if (!progress.bookStatuses || typeof progress.bookStatuses !== 'object') progress.bookStatuses = {};
+    if (!Array.isArray(progress.consecutiveBookIds)) progress.consecutiveBookIds = [];
+    let changed = false;
+    (Array.isArray(books) ? books : []).forEach(book => {
+      if (!book?.id) return;
+      const id = String(book.id);
+      const currentStatus = String(book.status || '');
+      const previousStatus = progress.bookStatuses[id];
+      if (currentStatus === 'Abandonado' && previousStatus !== 'Abandonado') {
+        progress.consecutiveBookIds = [];
+        changed = true;
+      } else if (currentStatus === 'Lido' && previousStatus !== 'Lido' && !progress.consecutiveBookIds.includes(id)) {
+        progress.consecutiveBookIds.push(id);
+        changed = true;
+      }
+      if (previousStatus !== currentStatus) {
+        progress.bookStatuses[id] = currentStatus;
+        changed = true;
+      }
+    });
+    return changed;
+  }
   function hasActivityOnMonthDay(monthDay) {
     return (Array.isArray(books)?books:[]).some(book => {
       const journal = Array.isArray(book.readingJournal)?book.readingJournal:[];
@@ -95,6 +180,26 @@
       return journal.concat(progress).some(entry => String(entry?.date||'').slice(5)===monthDay);
     });
   }
+
+  function drawSecretAchievements() {
+    const unlocked = achievementState.secretUnlocked || {};
+    const cards = secretCatalog.map(item => {
+      const record = unlocked[item.id];
+      const isUnlocked = Boolean(record);
+      return '<article class="achievement-card ' + (isUnlocked ? 'is-unlocked' : 'is-locked') + '">' +
+        '<div class="achievement-emblem" aria-hidden="true">' + (isUnlocked ? '✦' : '？') + '</div>' +
+        '<div class="achievement-card-content"><div class="achievement-card-top"><span>HONRARIA OCULTA</span><span>' + (isUnlocked ? 'Desbloqueada' : 'Segredo preservado') + '</span></div>' +
+        '<h3>' + (isUnlocked ? escapeHTML(item.title) : 'Conquista secreta') + '</h3>' +
+        '<p>' + (isUnlocked ? escapeHTML(item.description) : 'Uma honraria ainda desconhecida aguarda ser descoberta.') + '</p>' +
+        '<div class="achievement-card-bottom"><strong>' + (isUnlocked ? escapeHTML(item.criteria) : 'Nome e critério ocultos') + '</strong>' +
+        (isUnlocked ? '<time>' + formatDate(record.unlockedAt) + '</time>' : '') + '</div></div></article>';
+    }).join('');
+    const count = secretCatalog.filter(item => unlocked[item.id]).length;
+    return '<section class="achievements-intro"><span class="achievements-eyebrow">CONQUISTAS SECRETAS</span><h2>Além do conhecido</h2><p>Algumas honrarias só se revelam quando são conquistadas. Continue sua jornada para descobrir cada uma delas.</p></section>' +
+      '<section class="achievement-progress-panel"><div class="achievement-progress-heading"><div><span class="achievements-eyebrow">SEGREDOS REVELADOS</span><h3>' + count + ' de ' + secretCatalog.length + ' conquistas descobertas</h3></div><span class="achievement-progress-symbol" aria-hidden="true">？</span></div></section>' +
+      '<div class="achievement-list">' + cards + '</div>';
+  }
+
   function drawSpecialAchievements() {
     const unlocked = achievementState.specialUnlocked || {};
     const cards = specialCatalog.map(item => {
@@ -155,7 +260,7 @@
       const record = achievementState.genresUnlocked[genreAchievementId(genre,value)];
       if (!record) return null;
       return {title:genre.honors[genreMilestones.indexOf(value)],count:value,unlockedAt:record.unlockedAt,genreName:genre.name};
-    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:null,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
+    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:null,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,special:true}))).concat(secretCatalog.filter(item => achievementState.secretUnlocked[item.id]).map(item => ({title:item.title,count:null,unlockedAt:achievementState.secretUnlocked[item.id].unlockedAt,secret:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
   }
 
   let activeCategory = 'geral';
@@ -184,7 +289,7 @@
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (stored && typeof stored === 'object' && stored.unlocked && typeof stored.unlocked === 'object') {
-        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked, genresUnlocked: stored.genresUnlocked || {}, specialUnlocked: stored.specialUnlocked || {} };
+        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked, genresUnlocked: stored.genresUnlocked || {}, specialUnlocked: stored.specialUnlocked || {}, secretUnlocked: stored.secretUnlocked || {}, secretProgress: stored.secretProgress || null };
         return;
       }
     } catch (error) {
@@ -196,7 +301,7 @@
     getMilestones().forEach(item => {
       if (count >= item.count) unlocked[item.id] = { unlockedAt: now, completedCount: count };
     });
-    achievementState = { version: 1, initialized: true, unlocked, genresUnlocked: {}, specialUnlocked: {} };
+    achievementState = { version: 1, initialized: true, unlocked, genresUnlocked: {}, specialUnlocked: {}, secretUnlocked: {}, secretProgress: null };
     saveAchievementState();
   }
 
@@ -212,6 +317,8 @@
     });
     if (!achievementState.genresUnlocked) achievementState.genresUnlocked = {};
     if (!achievementState.specialUnlocked) achievementState.specialUnlocked = {};
+    if (!achievementState.secretUnlocked) achievementState.secretUnlocked = {};
+    if (syncSecretReadingStreak()) changed = true;
     genreCatalog.forEach(genre => {
       const genreCount = genreBookCount(genre);
       genreMilestones.forEach(value => {
@@ -225,6 +332,12 @@
     specialCatalog.forEach(item => {
       if (!achievementState.specialUnlocked[item.id] && item.test()) {
         achievementState.specialUnlocked[item.id] = { unlockedAt: new Date().toISOString() };
+        changed = true;
+      }
+    });
+    secretCatalog.forEach(item => {
+      if (!achievementState.secretUnlocked[item.id] && item.test()) {
+        achievementState.secretUnlocked[item.id] = { unlockedAt: new Date().toISOString() };
         changed = true;
       }
     });
@@ -293,6 +406,8 @@
         ? drawGenreAchievements()
         : selected.id === 'especiais'
           ? drawSpecialAchievements()
+        : selected.id === 'secretas'
+          ? drawSecretAchievements()
           : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
     host.className = 'achievements-stage-two';
     host.innerHTML = '<section class="achievements-intro"><span class="achievements-eyebrow">SUA JORNADA LITERÁRIA</span><h2>Conquistas</h2><p>Honrarias conquistadas ao longo da sua trajetória como leitor.</p></section>' +
@@ -314,7 +429,7 @@
     if (!preview) return;
     const unlocked = getAllUnlocked();
     const count = completedBooksCount();
-    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + (item.special ? 'Desafio especial' : item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos')) + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + (item.secret ? 'Conquista secreta' : item.special ? 'Desafio especial' : item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos')) + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
     preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
