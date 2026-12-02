@@ -1,40 +1,101 @@
 (() => {
+  const STORAGE_KEY = 'minha-biblioteca-conquistas-v1';
+  const milestones = [
+    { id: 'livros-1', count: 1, title: 'Leitor Iniciado', description: 'A primeira obra concluída abre as portas da sua jornada literária.', honor: 'Primeira Honraria' },
+    { id: 'livros-5', count: 5, title: 'Escudeiro das Letras', description: 'Cinco histórias concluídas firmam seus primeiros passos entre os leitores.', honor: 'Distinção de Leitura' },
+    { id: 'livros-10', count: 10, title: 'Cavaleiro da Leitura', description: 'Dez obras concluídas demonstram dedicação à sua jornada.', honor: 'Ordem das Letras' },
+    { id: 'livros-15', count: 15, title: 'Guardião das Histórias', description: 'Quinze livros passam a integrar sua trajetória literária.', honor: 'Mérito Literário' },
+    { id: 'livros-25', count: 25, title: 'Barão das Letras', description: 'Um quarto de centena de obras concluídas merece reconhecimento.', honor: 'Título de Nobreza' },
+    { id: 'livros-50', count: 50, title: 'Conde dos Livros', description: 'Cinquenta histórias concluídas consolidam sua presença neste universo.', honor: 'Alta Distinção' },
+    { id: 'livros-75', count: 75, title: 'Visconde da Biblioteca', description: 'Setenta e cinco obras marcam uma coleção de experiências literárias.', honor: 'Honraria da Biblioteca' },
+    { id: 'livros-100', count: 100, title: 'Marquês do Conhecimento', description: 'A centésima leitura representa um marco grandioso.', honor: 'Grande Mérito' },
+    { id: 'livros-150', count: 150, title: 'Duque das Narrativas', description: 'Cento e cinquenta livros concluídos ampliam seu legado de leitura.', honor: 'Ordem de Excelência' },
+    { id: 'livros-200', count: 200, title: 'Grão-Duque da Leitura', description: 'Duzentas obras concluídas representam uma trajetória extraordinária.', honor: 'Grã-Cruz Literária' },
+    { id: 'livros-300', count: 300, title: 'Mestre da Biblioteca', description: 'Trezentos livros concluídos formam um legado de grande alcance.', honor: 'Comenda Literária' },
+    { id: 'livros-500', count: 500, title: 'Lorde das Mil Histórias', description: 'Quinhentas obras concluídas celebram uma dedicação excepcional.', honor: 'Distinção Suprema' },
+    { id: 'livros-750', count: 750, title: 'Grande Chanceler das Letras', description: 'Setecentos e cinquenta livros representam uma conquista monumental.', honor: 'Chancelaria das Letras' },
+    { id: 'livros-1000', count: 1000, title: 'Lenda Literária', description: 'Mil livros concluídos entram para a história da sua biblioteca.', honor: 'Legado Milenar' }
+  ];
+
   const categories = [
-    {
-      id: 'geral',
-      icon: '✦',
-      title: 'Leitura geral',
-      description: 'Marcos da sua trajetória, conforme a quantidade de livros concluídos.',
-      status: 'Catálogo em preparação'
-    },
-    {
-      id: 'generos',
-      icon: '◇',
-      title: 'Conquistas por gênero',
-      description: 'Honrarias próprias para cada universo literário e suas diferentes jornadas.',
-      status: '13 gêneros previstos'
-    },
-    {
-      id: 'especiais',
-      icon: '☆',
-      title: 'Desafios especiais',
-      description: 'Conquistas ligadas a desafios, metas e momentos marcantes de leitura.',
-      status: 'Desafios em preparação'
-    },
-    {
-      id: 'secretas',
-      icon: '？',
-      title: 'Conquistas secretas',
-      description: 'Surpresas que serão reveladas conforme você avança na sua jornada.',
-      status: 'Critérios ocultos'
-    }
+    { id: 'geral', icon: '✦', title: 'Leitura geral', description: 'Marcos da sua trajetória, conforme a quantidade de livros concluídos.' },
+    { id: 'generos', icon: '◇', title: 'Conquistas por gênero', description: 'Honrarias próprias para cada universo literário e suas diferentes jornadas.', status: 'Próxima etapa' },
+    { id: 'especiais', icon: '☆', title: 'Desafios especiais', description: 'Conquistas ligadas a desafios, metas e momentos marcantes de leitura.', status: 'Etapa futura' },
+    { id: 'secretas', icon: '？', title: 'Conquistas secretas', description: 'Surpresas que serão reveladas conforme você avança na sua jornada.', status: 'Etapa futura' }
   ];
 
   let activeCategory = 'geral';
+  let achievementState = null;
+  let stateLoaded = false;
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
+
+  function completedBooksCount() {
+    return Array.isArray(books) ? books.filter(book => book && book.status === 'Lido').length : 0;
+  }
+
+  function saveAchievementState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(achievementState));
+    } catch (error) {
+      console.warn('Não foi possível salvar as conquistas neste aparelho.', error);
+    }
+  }
+
+  function loadAchievementState() {
+    if (stateLoaded) return;
+    stateLoaded = true;
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (stored && typeof stored === 'object' && stored.unlocked && typeof stored.unlocked === 'object') {
+        achievementState = { version: 1, initialized: true, unlocked: stored.unlocked };
+        return;
+      }
+    } catch (error) {
+      console.warn('Não foi possível ler o registro de conquistas.', error);
+    }
+    const count = completedBooksCount();
+    const now = new Date().toISOString();
+    const unlocked = {};
+    milestones.forEach(item => {
+      if (count >= item.count) unlocked[item.id] = { unlockedAt: now, completedCount: count };
+    });
+    achievementState = { version: 1, initialized: true, unlocked };
+    saveAchievementState();
+  }
+
+  function syncAchievements() {
+    loadAchievementState();
+    const count = completedBooksCount();
+    let changed = false;
+    milestones.forEach(item => {
+      if (count >= item.count && !achievementState.unlocked[item.id]) {
+        achievementState.unlocked[item.id] = { unlockedAt: new Date().toISOString(), completedCount: count };
+        changed = true;
+      }
+    });
+    if (changed) saveAchievementState();
+  }
+
+  function getUnlocked() {
+    syncAchievements();
+    return milestones.filter(item => achievementState.unlocked[item.id])
+      .map(item => Object.assign({}, item, achievementState.unlocked[item.id]))
+      .sort((a, b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt)) || b.count - a.count);
+  }
+
+  function formatDate(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+  }
+
+  function progressToNext(count) {
+    return milestones.find(item => item.count > count) || null;
+  }
 
   function openAchievements() {
     page = 'metas';
@@ -45,39 +106,44 @@
     window.scrollTo(0, 0);
   }
 
+  function drawGeneralAchievements() {
+    const count = completedBooksCount();
+    const unlocked = getUnlocked();
+    const next = progressToNext(count);
+    const cards = milestones.map(item => {
+      const record = achievementState.unlocked[item.id];
+      const isUnlocked = Boolean(record);
+      return '<article class="achievement-card ' + (isUnlocked ? 'is-unlocked' : 'is-locked') + '">' +
+        '<div class="achievement-emblem" aria-hidden="true">' + (isUnlocked ? '✦' : '◇') + '</div>' +
+        '<div class="achievement-card-content"><div class="achievement-card-top"><span>' + escapeHTML(item.honor) + '</span><span>' + (isUnlocked ? 'Desbloqueada' : 'Bloqueada') + '</span></div>' +
+        '<h3>' + escapeHTML(item.title) + '</h3><p>' + escapeHTML(item.description) + '</p>' +
+        '<div class="achievement-card-bottom"><strong>' + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</strong>' +
+        (isUnlocked ? '<time>' + formatDate(record.unlockedAt) + '</time>' : '') + '</div></div></article>';
+    }).join('');
+
+    const progressPanel = '<section class="achievement-progress-panel"><div class="achievement-progress-heading">' +
+      '<div><span class="achievements-eyebrow">MARCO ATUAL</span><h3>' + count + ' ' + (count === 1 ? 'livro concluído' : 'livros concluídos') + '</h3></div>' +
+      '<span class="achievement-progress-symbol" aria-hidden="true">🏆</span></div>' +
+      (next ? '<p>Faltam <strong>' + (next.count - count) + '</strong> ' + (next.count - count === 1 ? 'livro' : 'livros') + ' para <strong>' + escapeHTML(next.title) + '</strong>.</p>' +
+      '<div class="achievement-progress-track"><span style="width:' + Math.min(100, count / next.count * 100) + '%"></span></div>' :
+      '<p>Você alcançou todos os marcos desta escala. Seu legado continua crescendo!</p>') +
+      '<div class="achievement-progress-foot"><span>' + unlocked.length + ' de ' + milestones.length + ' honrarias desbloqueadas</span><span>Próximo marco: ' + (next ? next.count : '1.000+') + '</span></div></section>';
+    return progressPanel + '<div class="achievement-list">' + cards + '</div>';
+  }
+
   function drawAchievements() {
     const host = document.getElementById('books');
     if (!host) return;
-
     const selected = categories.find(item => item.id === activeCategory) || categories[0];
-    host.className = 'achievements-stage-one';
-    host.innerHTML = `
-      <section class="achievements-intro">
-        <span class="achievements-eyebrow">SUA JORNADA LITERÁRIA</span>
-        <h2>Conquistas</h2>
-        <p>Um espaço para reunir cada marco da sua trajetória como leitor.</p>
-        <div class="achievements-coming">Sistema de conquistas em desenvolvimento</div>
-      </section>
-      <nav class="achievements-categories" aria-label="Categorias de conquistas">
-        ${categories.map(item => `
-          <button type="button" data-achievement-category="${item.id}" class="${item.id === activeCategory ? 'active' : ''}">
-            <span aria-hidden="true">${item.icon}</span>
-            ${escapeHTML(item.title)}
-          </button>
-        `).join('')}
-      </nav>
-      <section class="achievements-category-panel">
-        <div class="achievements-category-icon" aria-hidden="true">${selected.icon}</div>
-        <div>
-          <span class="achievements-eyebrow">CATEGORIA</span>
-          <h3>${escapeHTML(selected.title)}</h3>
-          <p>${escapeHTML(selected.description)}</p>
-          <span class="achievements-category-status">${escapeHTML(selected.status)}</span>
-        </div>
-      </section>
-      <p class="achievements-stage-note">Nesta etapa, estamos preparando a estrutura visual. Nenhuma conquista é desbloqueada ou altera seus dados ainda.</p>
-    `;
-
+    const content = selected.id === 'geral'
+      ? drawGeneralAchievements()
+      : '<section class="achievements-category-panel"><div class="achievements-category-icon" aria-hidden="true">' + selected.icon + '</div><div><span class="achievements-eyebrow">CATEGORIA</span><h3>' + escapeHTML(selected.title) + '</h3><p>' + escapeHTML(selected.description) + '</p><span class="achievements-category-status">' + escapeHTML(selected.status) + '</span></div></section>';
+    host.className = 'achievements-stage-two';
+    host.innerHTML = '<section class="achievements-intro"><span class="achievements-eyebrow">SUA JORNADA LITERÁRIA</span><h2>Conquistas</h2><p>Honrarias conquistadas ao longo da sua trajetória como leitor.</p></section>' +
+      '<nav class="achievements-categories" aria-label="Categorias de conquistas">' +
+      categories.map(item => '<button type="button" data-achievement-category="' + item.id + '" class="' + (item.id === activeCategory ? 'active' : '') + '"><span aria-hidden="true">' + item.icon + '</span>' + escapeHTML(item.title) + '</button>').join('') +
+      '</nav>' + content +
+      '<p class="achievements-stage-note">As honrarias gerais são calculadas pelos livros marcados como Lido. O registro das conquistas é independente dos dados da biblioteca.</p>';
     host.querySelectorAll('[data-achievement-category]').forEach(button => {
       button.addEventListener('click', () => {
         activeCategory = button.dataset.achievementCategory;
@@ -89,47 +155,68 @@
   function drawHomePreview() {
     const preview = document.getElementById('homeAchievementsPreview');
     if (!preview) return;
-    preview.innerHTML = `
-      <div class="home-achievements-heading">
-        <div>
-          <span class="achievements-eyebrow">SUA JORNADA</span>
-          <h2>Últimas conquistas</h2>
-          <p>As honrarias que você desbloquear aparecerão aqui.</p>
-        </div>
-        <span class="home-achievements-symbol" aria-hidden="true">🏆</span>
-      </div>
-      <div class="home-achievements-empty">Sua primeira conquista está à sua espera.</div>
-      <button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>
-    `;
+    const unlocked = getUnlocked().slice(0, 3);
+    const count = completedBooksCount();
+    const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos') + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
+    preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
+      (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
+      '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
     document.getElementById('homeAchievementsLink')?.addEventListener('click', openAchievements);
   }
 
   const style = document.createElement('style');
-  style.textContent = `
-    .achievements-stage-one{display:grid!important;gap:15px}
-    .achievements-intro,.achievements-category-panel{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
-    .achievements-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--accent)}
-    .achievements-intro h2{font:28px Georgia,serif;margin:8px 0 5px}
-    .achievements-intro p,.achievements-category-panel p{font-size:13px;color:var(--muted);margin:0}
-    .achievements-coming{display:inline-flex;margin-top:16px;padding:7px 11px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px}
-    .achievements-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .achievements-categories button{display:flex;align-items:center;gap:9px;min-height:54px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-align:left;font-size:12px;font-weight:700}
-    .achievements-categories button>span{font-size:20px;color:var(--accent)}
-    .achievements-categories button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
-    .achievements-category-panel{display:flex;align-items:flex-start;gap:15px}
-    .achievements-category-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent);font-size:25px}
-    .achievements-category-panel h3{font:21px Georgia,serif;margin:5px 0}
-    .achievements-category-status{display:inline-block;margin-top:13px;color:var(--accent);font-size:11px;font-weight:700}
-    .achievements-stage-note{margin:0 2px;color:var(--muted);font-size:11px}
-    #homeAchievementsPreview{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
-    .home-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .home-achievements-heading h2{font:22px Georgia,serif;margin:5px 0}
-    .home-achievements-heading p{font-size:12px;color:var(--muted);margin:0}
-    .home-achievements-symbol{font-size:30px}
-    .home-achievements-empty{margin:15px 0;padding:13px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px}
-    .home-achievements-link{width:100%}
-    @media(max-width:760px){.achievements-categories{grid-template-columns:1fr 1fr}.achievements-intro,.achievements-category-panel{padding:17px}}
-  `;
+  style.textContent = [
+    '.achievements-stage-two{display:grid!important;gap:15px}',
+    '.achievements-intro,.achievement-progress-panel,.achievements-category-panel{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}',
+    '.achievements-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--accent)}',
+    '.achievements-intro h2{font:28px Georgia,serif;margin:8px 0 5px}',
+    '.achievements-intro p,.achievements-category-panel p{font-size:13px;color:var(--muted);margin:0}',
+    '.achievements-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}',
+    '.achievements-categories button{display:flex;align-items:center;gap:9px;min-height:54px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-align:left;font-size:12px;font-weight:700}',
+    '.achievements-categories button>span{font-size:20px;color:var(--accent)}',
+    '.achievements-categories button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}',
+    '.achievement-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}',
+    '.achievement-progress-heading h3{font:23px Georgia,serif;margin:5px 0}',
+    '.achievement-progress-symbol{font-size:30px}',
+    '.achievement-progress-panel>p{font-size:12px;color:var(--muted);margin:8px 0 12px}',
+    '.achievement-progress-panel>p strong{color:var(--text)}',
+    '.achievement-progress-track{height:8px;border-radius:20px;background:var(--surface2);overflow:hidden}',
+    '.achievement-progress-track span{height:100%;display:block;border-radius:20px;background:var(--accent)}',
+    '.achievement-progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font-size:10px}',
+    '.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+    '.achievement-card{display:flex;gap:12px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}',
+    '.achievement-card.is-locked{opacity:.62}',
+    '.achievement-emblem{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:var(--surface2);color:var(--accent);font-size:22px}',
+    '.achievement-card.is-unlocked .achievement-emblem{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}',
+    '.achievement-card-content{min-width:0;flex:1}',
+    '.achievement-card-top{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:9px}',
+    '.achievement-card-top span:last-child{color:var(--accent);font-weight:800}',
+    '.achievement-card h3{font:18px/1.2 Georgia,serif;margin:7px 0 5px}',
+    '.achievement-card p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}',
+    '.achievement-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px}',
+    '.achievement-card-bottom strong{font-size:10px;color:var(--text)}',
+    '.achievement-card-bottom time{font-size:9px;color:var(--muted);white-space:nowrap}',
+    '.achievements-category-panel{display:flex;align-items:flex-start;gap:15px}',
+    '.achievements-category-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent);font-size:25px}',
+    '.achievements-category-panel h3{font:21px Georgia,serif;margin:5px 0}',
+    '.achievements-category-status{display:inline-block;margin-top:13px;color:var(--accent);font-size:11px;font-weight:700}',
+    '.achievements-stage-note{margin:0 2px;color:var(--muted);font-size:11px}',
+    '#homeAchievementsPreview{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}',
+    '.home-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}',
+    '.home-achievements-heading h2{font:22px Georgia,serif;margin:5px 0}',
+    '.home-achievements-heading p{font-size:12px;color:var(--muted);margin:0}',
+    '.home-achievements-symbol{font-size:30px}',
+    '.home-achievements-list{display:grid;gap:8px;margin:15px 0}',
+    '.home-achievement-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}',
+    '.home-achievement-item>span{color:var(--accent);font-size:19px}',
+    '.home-achievement-item div{min-width:0;flex:1;display:grid}',
+    '.home-achievement-item strong{font:15px Georgia,serif}',
+    '.home-achievement-item small,.home-achievement-item time{font-size:10px;color:var(--muted)}',
+    '.home-achievements-empty{margin:15px 0;padding:13px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px}',
+    '.home-achievements-link{width:100%}',
+    '@media(max-width:760px){.achievements-categories{grid-template-columns:1fr 1fr}.achievements-intro,.achievement-progress-panel,.achievements-category-panel{padding:17px}.achievement-list{grid-template-columns:1fr}.achievement-card{padding:13px}}'
+  ].join('');
+
   document.head.appendChild(style);
 
   const dataTabs = document.getElementById('metasCategories');
@@ -156,6 +243,7 @@
   const originalRender = window.render;
   window.render = function() {
     originalRender();
+    syncAchievements();
     const isHome = page === 'inicio';
     const preview = document.getElementById('homeAchievementsPreview');
     if (preview) {
@@ -163,7 +251,6 @@
       preview.style.display = isHome ? '' : 'none';
     }
     drawHomePreview();
-
     if (page === 'metas' && metasView === 'conquistas') {
       document.getElementById('pageTitle').textContent = 'Dados da biblioteca';
       document.getElementById('toolbar').classList.add('hidden');
