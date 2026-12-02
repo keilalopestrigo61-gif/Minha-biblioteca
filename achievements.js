@@ -155,7 +155,7 @@
       const record = achievementState.genresUnlocked[genreAchievementId(genre,value)];
       if (!record) return null;
       return {title:genre.honors[genreMilestones.indexOf(value)],count:value,unlockedAt:record.unlockedAt,genreName:genre.name};
-    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:0,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,count:null,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
+    }).filter(Boolean))).concat(specialCatalog.filter(item => achievementState.specialUnlocked[item.id]).map(item => ({title:item.title,count:null,unlockedAt:achievementState.specialUnlocked[item.id].unlockedAt,special:true}))).sort((a,b) => String(b.unlockedAt).localeCompare(String(a.unlockedAt))).slice(0,3);
   }
 
   let activeCategory = 'geral';
