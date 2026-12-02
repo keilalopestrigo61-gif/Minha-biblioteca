@@ -37,6 +37,7 @@ const genres=s=>String(s||'').split(/[,;|/]+/).map(x=>x.trim()).filter(Boolean);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
 let tab='geral';
+const buildRows=()=>{
 const done=()=>books.filter(b=>b.status==='Lido');
 const dates=new Set(),times=[];
 books.forEach(b=>{
@@ -63,6 +64,10 @@ S.forEach((s,i)=>{let unlocked=false;const monthly=Object.values(monthBooks);if(
 SECRET.forEach((s,i)=>{let unlocked=false;if(i===0)unlocked=Object.values(monthGenres).some(set=>set.size>=5);if(i===1)unlocked=Object.values(series).some(n=>n>=3);if(i===2){const parts=new Set(times.filter(d=>Number.isFinite(d.getTime())).map(d=>d.getHours()<6?'madrugada':d.getHours()<12?'manhã':d.getHours()<18?'tarde':'noite'));unlocked=parts.size>=2}rows.push({id:s[0],tab:'secretas',name:s[1],desc:s[2],unlocked,unavailable:i===3})});
 rows.forEach(r=>{r.unlocked=r.unlocked??(r.target?Number(r.value)>=r.target:false);if(r.unlocked&&!state[r.id])state[r.id]={recognizedAt:new Date().toISOString()}});
 try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+
+return rows;
+};
+let rows=buildRows();
 const tabs=[['geral','Leitura geral'],['generos','Gêneros'],['paginas','Páginas'],['sequencias','Sequências'],['especiais','Desafios especiais'],['secretas','Secretas']];
 const draw=()=>{
  const host=document.getElementById('books');if(!host)return;
@@ -78,7 +83,7 @@ const nav=document.querySelector('.bottom-nav');
 if(nav&&!nav.querySelector('[data-page="conquistas"]')){const b=document.createElement('button');b.type='button';b.dataset.page='conquistas';b.title='Conquistas';b.innerHTML='<span class="nav-icon">🏆</span><span class="nav-label">Conquistas</span>';nav.appendChild(b);b.onclick=e=>{e.preventDefault();e.stopPropagation();navigateMainMenu('conquistas')}}
 const originalAppRender=window.render;
 const originalNavigate=window.navigateMainMenu;
-window.render=function(){originalAppRender();if(page==='conquistas'){document.getElementById('pageTitle').textContent='Conquistas';document.getElementById('toolbar').classList.add('hidden');document.getElementById('shelfTools').classList.add('hidden');document.getElementById('shelfCategories').classList.add('hidden');document.getElementById('metasCategories').classList.add('hidden');document.getElementById('addBtn').classList.add('hidden');draw()}};
+window.render=function(){originalAppRender();if(page==='conquistas'){rows=buildRows();document.getElementById('pageTitle').textContent='Conquistas';document.getElementById('toolbar').classList.add('hidden');document.getElementById('shelfTools').classList.add('hidden');document.getElementById('shelfCategories').classList.add('hidden');document.getElementById('metasCategories').classList.add('hidden');document.getElementById('addBtn').classList.add('hidden');draw()}};
 window.navigateMainMenu=function(next){if(next==='conquistas'){page='conquistas';activeGroup=null;activeCollectionId=null;window.render();window.scrollTo(0,0)}else originalNavigate(next)};
 window.refreshReadingAchievements=()=>{window.render()};
 window.readingAchievementCatalogue=G;
