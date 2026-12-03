@@ -2229,7 +2229,7 @@ body.month-book-open{overflow:hidden}
 .shelf-shortcuts-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
 .shelf-shortcuts-heading h2{font:normal 25px Georgia,serif;margin:3px 0 0}
 .shelf-shortcuts-heading>span{font-size:10px;color:var(--muted)}
-.shelf-shortcuts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shelf-shortcuts-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .shelf-shortcut{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--surface),var(--surface2));color:var(--text);cursor:pointer;transition:transform .18s,border-color .18s}
 .shelf-shortcut:active{transform:scale(.985)}
 .shelf-shortcut:hover{border-color:var(--accent)}
@@ -2257,7 +2257,7 @@ body.month-book-open{overflow:hidden}
 .bookshelf-grid .book .metadata{font-size:9px}
 .bookshelf-grid .book .bookactions{display:flex;flex-direction:column;gap:5px;margin-top:8px}
 .bookshelf-grid .book .bookactions button{width:100%;font-size:9px;padding:6px 4px}
-@media(min-width:620px){.shelf-shortcuts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bookshelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:620px){.shelf-shortcuts-grid{grid-template-columns:1fr}.bookshelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){.bookshelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
@@ -2650,7 +2650,7 @@ function renderShelfCarousels(list){
    shelfShortcutCard('Lido','Lido',all.filter(b=>b.status==='Lido'),'✓'),
    shelfShortcutCard('Quero ler','Quero ler',all.filter(b=>b.status==='Quero ler'),'＋'),
    shelfShortcutCard('Favoritos','Favoritos',all.filter(b=>b.favorite),'♡'),
-   shelfShortcutCard('Abandonado','Abandonado',all.filter(b=>b.status==='Abandonado'),'↗'),
+   shelfShortcutCard('Abandonado','Abandonado',all.filter(b=>b.status==='Abandonado'),'×'),
    shelfShortcutCard('Pausado','Pausado',all.filter(b=>b.status==='Pausado'),'Ⅱ')
   ].join('');
   $('#books').innerHTML=overview+'<section class="shelf-shortcuts-section"><div class="shelf-shortcuts-heading"><div><span class="eyebrow">EXPLORE SEU ACERVO</span><h2>Suas prateleiras</h2></div><span>6 categorias</span></div><div class="shelf-shortcuts-grid">'+cards+'</div></section>';
