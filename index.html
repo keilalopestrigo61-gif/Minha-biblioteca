@@ -2263,6 +2263,9 @@ body.month-book-open{overflow:hidden}
 .bookshelf-grid .book .bookactions button{width:100%;font-size:9px;padding:6px 4px}
 @media(min-width:620px){.shelf-shortcuts-grid{grid-template-columns:1fr}.shelf-shortcut-covers img,.shelf-mini-placeholder:not(.shelf-empty-placeholder){width:72px;flex-basis:72px;height:108px}.bookshelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){.bookshelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Ajuste final do menu inferior: quatro destinos principais, com larguras iguais. */
+@media(max-width:760px){.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding-left:8px!important;padding-right:8px!important;}.bottom-nav button{width:100%!important;min-width:0!important;}.bottom-nav button .nav-label{display:block!important;}}
 </style>
 </head>
 <body>
@@ -2922,5 +2925,3 @@ applyAppearance();
 function migrateReadingJournalToCalendar(){let changed=false;books.forEach(book=>{book.progressHistory=Array.isArray(book.progressHistory)?book.progressHistory:[];const entries=[...(book.readingJournal||[])].filter(entry=>entry&&/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));let previousPages=0,previousChapters=0;entries.forEach(entry=>{const pages=entry.pagesRead==null?null:Number(entry.pagesRead),chapters=entry.chaptersRead==null?null:Number(entry.chaptersRead);const linked=book.progressHistory.some(event=>event.journalId===entry.id),sameDay=book.progressHistory.some(event=>event.date===entry.date);if(!linked&&!sameDay&&(pages!==null||chapters!==null)){book.progressHistory.push({date:entry.date,pagesRead:pages===null?null:Math.max(0,pages-previousPages),chaptersRead:chapters===null?null:Math.max(0,chapters-previousChapters),journalId:entry.id||'',createdAt:Number(entry.createdAt)||0,currentPages:pages,currentChapters:chapters});recordOffensiveProgress(entry.date);changed=true}if(pages!==null)previousPages=Math.max(previousPages,pages);if(chapters!==null)previousChapters=Math.max(previousChapters,chapters)});});if(changed)save()}
 load();loadCollections();loadPurchases();migrateReadingJournalToCalendar();render();loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
 </script><script src="./achievements.js"></script></body></html>
-/* Ajuste final do menu inferior: quatro destinos principais, com larguras iguais. */
-@media(max-width:760px){.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding-left:8px!important;padding-right:8px!important;}.bottom-nav button{width:100%!important;min-width:0!important;}.bottom-nav button .nav-label{display:block!important;}}
