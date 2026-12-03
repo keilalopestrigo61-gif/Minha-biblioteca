@@ -2622,7 +2622,7 @@ function renderShelfCarousels(list){
   return;
  }
  const isFavorite=shelfCategoryOpen==='Favoritos';
- const items=(isFavorite?all.filter(b=>b.favorite):all.filter(b=>b.status===shelfCategoryOpen)).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+ const items=[...list];
  const content=items.length?'<div class="bookshelf-grid">'+items.map(bookCard).join('')+'</div>':'<div class="shelf-carousel-empty">Ainda não há livros nesta prateleira.</div>';
  $('#books').innerHTML=overview+'<section class="shelf-open-category"><div class="shelf-open-heading"><button type="button" class="secondary shelf-back-button" onclick="openShelfStatus(\'\')">← Todas as categorias</button><div class="shelf-status-head"><div><span class="eyebrow">SUA COLEÇÃO</span><h2>'+shelfCategoryOpen+'</h2></div><span>'+items.length+' '+(items.length===1?'livro':'livros')+'</span></div></div>'+content+'</section>';
 }
@@ -2877,7 +2877,7 @@ load();loadCollections();loadPurchases();migrateReadingJournalToCalendar();rende
 </script><script src="./achievements.js"></script></body></html>
 
 /* Estante por categorias e prateleiras visuais */
-.shelf-shortcuts-section{margin:24px 0 32px}
+.shelf-shortcuts-section{margin:24px 0 32px}#shelfTools .shelf-view-toggle{display:none!important}
 .shelf-shortcuts-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
 .shelf-shortcuts-heading h2{font:normal 25px Georgia,serif;margin:3px 0 0}
 .shelf-shortcuts-heading>span{font-size:10px;color:var(--muted)}
