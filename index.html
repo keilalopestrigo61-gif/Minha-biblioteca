@@ -2650,7 +2650,7 @@ function renderShelfCarousels(list){
    shelfShortcutCard('Lido','Lido',all.filter(b=>b.status==='Lido'),'✓'),
    shelfShortcutCard('Quero ler','Quero ler',all.filter(b=>b.status==='Quero ler'),'＋'),
    shelfShortcutCard('Favoritos','Favoritos',all.filter(b=>b.favorite),'♡'),
-   shelfShortcutCard('Abandonado','Abandonado',all.filter(b=>b.status==='Abandonado'),'↗'),
+   shelfShortcutCard('Abandonado','Abandonado',all.filter(b=>b.status==='Abandonado'),'×'),
    shelfShortcutCard('Pausado','Pausado',all.filter(b=>b.status==='Pausado'),'Ⅱ')
   ].join('');
   $('#books').innerHTML=overview+'<section class="shelf-shortcuts-section"><div class="shelf-shortcuts-heading"><div><span class="eyebrow">EXPLORE SEU ACERVO</span><h2>Suas prateleiras</h2></div><span>6 categorias</span></div><div class="shelf-shortcuts-grid">'+cards+'</div></section>';
