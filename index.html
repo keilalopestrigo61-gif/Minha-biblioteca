@@ -2273,15 +2273,17 @@ body.month-book-open{overflow:hidden}
 .collection-book-cover{display:block;max-width:100%;width:auto;height:150px;object-fit:contain;border-radius:4px;box-shadow:2px 4px 10px #0004}
 .collection-book-placeholder{width:96px;background:var(--surface2);display:grid;place-items:center;color:var(--muted);font:30px Georgia}
 .collection-book-title{width:100%;font:13px/1.25 Georgia,serif;color:var(--text);overflow-wrap:anywhere}
-.collection-book-indicator{min-height:20px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--accent)}
-.collection-book-rating{color:var(--gold);font-weight:750}
-.collection-book-no-rating{font-size:10px;color:var(--soft);font-weight:500}
-.collection-book-heart{width:15px;height:15px;fill:var(--accent);stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.collection-book-stars{display:inline-flex;gap:1px;color:var(--gold);font-size:17px;line-height:1}.collection-book-rating{display:flex;align-items:center;justify-content:center;gap:7px}.collection-shelf-total-only{text-align:right;margin:0 0 14px;color:var(--muted);font-size:13px}
-.collection-book-progress{width:100%;display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
+.collection-book-indicator{min-height:24px;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:var(--accent)}
+.collection-book-rating{font-weight:750}
+.collection-book-heart{width:15px;height:15px;fill:var(--accent);stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.collection-book-stars{display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--accent);font-size:17px;line-height:1;white-space:nowrap}
+.collection-book-rating{display:flex;align-items:center;justify-content:center;gap:7px}
+.collection-shelf-total-only{text-align:right;margin:0 0 14px;color:var(--muted);font-size:13px}
+.collection-book-progress{width:100%;display:flex;align-items:center;gap:7px;font-size:10px;color:var(--accent)}
 .collection-book-progress-track{height:5px;flex:1;background:var(--surface3);border-radius:9px;overflow:hidden}
 .collection-book-progress-track span{display:block;height:100%;background:var(--accent);border-radius:9px}
-.collection-book-status-icon{min-height:20px;font-size:19px;line-height:1;color:var(--accent);font-weight:700}
-.collection-book-abandoned{color:var(--red);font-size:23px}
+.collection-book-status-icon{min-height:24px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;line-height:1;color:var(--accent);font-weight:650}
+.collection-book-abandoned{color:var(--accent);font-size:12px}
 @media(max-width:380px){.collection-book-grid{gap:19px 10px}.collection-book-cover-wrap{height:138px}.collection-book-cover{height:132px}.collection-book-title{font-size:12px}}
 </style>
 </head>
@@ -2637,11 +2639,12 @@ function collectionShelfShortcutCard(label,status,items,icon){const recent=items
 function collectionBookTile(b){
  const p=progress(b);
  const cover=(b.coverData||b.cover)?'<img class="collection-book-cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="collection-book-cover collection-book-placeholder" aria-label="Capa indisponível">✧</div>';
- let indicator='';
+ let indicator='<div class="collection-book-indicator" aria-hidden="true"></div>';
  if(b.status==='Lido')indicator='<div class="collection-book-indicator collection-book-rating">'+(b.rating?'<span class="collection-book-stars" aria-label="Nota '+b.rating+'">'+Array.from({length:Math.max(0,Math.min(5,Math.round(Number(b.rating))))},()=>'<span>★</span>').join('')+'</span>':'')+(b.favorite?'<svg class="collection-book-heart" viewBox="0 0 24 24" aria-label="Favorito" role="img"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>':'')+'</div>';
- else if(b.status==='Lendo')indicator='<div class="collection-book-progress"><div class="collection-book-progress-track"><span style="width:'+p+'%"></span></div><span>'+p+'%</span></div>';
- else if(b.status==='Pausado')indicator='<div class="collection-book-status-icon" aria-label="Leitura pausada" title="Pausado">Ⅱ</div>';
- else if(b.status==='Abandonado')indicator='<div class="collection-book-status-icon collection-book-abandoned" aria-label="Leitura abandonada" title="Abandonado">×</div>';
+ else if(b.status==='Lendo')indicator='<div class="collection-book-progress collection-book-indicator"><div class="collection-book-progress-track"><span style="width:'+p+'%"></span></div><span>'+p+'%</span></div>';
+ else if(b.status==='Pausado')indicator='<div class="collection-book-status-icon collection-book-indicator"><span aria-hidden="true">Ⅱ</span><span>Pausado</span></div>';
+ else if(b.status==='Abandonado')indicator='<div class="collection-book-status-icon collection-book-abandoned collection-book-indicator"><span aria-hidden="true">×</span><span>Abandonado</span></div>';
+ else if(b.status==='Quero ler')indicator='<div class="collection-book-status-icon collection-book-indicator"><span aria-hidden="true">◷</span><span>Próxima leitura</span></div>';
  return '<article class="collection-book-tile"><div class="collection-book-cover-wrap">'+cover+'</div><div class="collection-book-title">'+esc(b.title)+'</div>'+indicator+'</article>';
 }
 function renderCollectionShelves(items){return '<section class="collection-shelves-internal"><div class="collection-shelf-total collection-shelf-total-only">'+items.length+' '+(items.length===1?'livro':'livros')+'</div>'+(items.length?'<div class="collection-book-grid">'+[...items].sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).map(collectionBookTile).join('')+'</div>':'<div class="shelf-carousel-empty">Esta coleção ainda não tem livros. Use “Adicionar livros” para incluir.</div>')+'</section>'}
