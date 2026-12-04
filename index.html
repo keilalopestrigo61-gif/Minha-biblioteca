@@ -2283,7 +2283,7 @@ body.month-book-open{overflow:hidden}
 .collection-book-indicator{height:26px;min-height:26px;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:var(--accent);white-space:nowrap}
 .collection-book-rating{font-weight:750}
 .collection-book-heart{width:15px;height:15px;fill:var(--accent);stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.collection-book-stars{display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--accent);font-size:17px;line-height:1;white-space:nowrap}
+.collection-book-stars{display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--accent);font-size:17px;line-height:1;white-space:nowrap}.collection-book-stars .is-empty{opacity:.28}
 .collection-book-rating{display:flex;align-items:center;justify-content:center;gap:7px}
 .collection-shelf-total-only{text-align:right;margin:0 0 8px;color:var(--muted);font-size:13px}
 .collection-book-progress{width:100%;display:flex;align-items:center;gap:7px;font-size:10px;color:var(--accent)}
@@ -3104,7 +3104,7 @@ function setShelfCategorySort(value){shelfCategorySort=['recent','alpha','progre
 function shelfBookTile(b){
  const p=progress(b),cover=(b.coverData||b.cover)?'<img class="collection-book-cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="collection-book-cover collection-book-placeholder">✧</div>';
  let indicator='<div class="collection-book-indicator"></div>';
- if(b.status==='Lido')indicator='<div class="collection-book-indicator collection-book-rating">'+(b.rating?'<span class="collection-book-stars">★ '+Number(b.rating).toFixed(1).replace('.',',')+'</span>':'')+(b.favorite?'<span aria-label="Favorito">♡</span>':'')+'</div>';
+ if(b.status==='Lido')indicator='<div class="collection-book-indicator collection-book-rating">'+(b.rating?'<span class="collection-book-stars" role="img" aria-label="Avaliação: '+Number(b.rating).toLocaleString('pt-BR')+' de 5 estrelas">'+Array.from({length:5},(_,i)=>'<span class="'+(i<Math.round(Number(b.rating))?'is-filled':'is-empty')+'">'+(i<Math.round(Number(b.rating))?'★':'☆')+'</span>').join('')+'</span>':'')+(b.favorite?'<span aria-label="Favorito">♡</span>':'')+'</div>';
  else if(b.status==='Lendo')indicator='<div class="collection-book-progress collection-book-indicator"><div class="collection-book-progress-track"><span style="width:'+p+'%"></span></div><span>'+p+'%</span></div>';
  else if(b.status==='Pausado'||b.status==='Abandonado'||b.status==='Quero ler')indicator='<div class="collection-book-status-icon collection-book-indicator">'+(b.status==='Pausado'?'Ⅱ':b.status==='Abandonado'?'×':'◷')+'<span>'+(b.status==='Quero ler'?'Próxima leitura':b.status)+'</span></div>';
  return '<button type="button" class="collection-book-tile shelf-book-action-tile" data-book-id="'+esc(b.id)+'" data-search="'+esc([b.title,b.author,b.genre,b.series].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR'))+'" onclick="openShelfBookActions(this.dataset.bookId)" aria-label="Ações para '+esc(b.title)+'"><span class="collection-book-cover-wrap">'+cover+'</span><span class="collection-book-title">'+esc(b.title)+'</span>'+indicator+'<span class="shelf-book-action-hint">Ver opções</span></button>';
