@@ -2639,7 +2639,7 @@ function deleteOffensiveProgress(bookId,entryKey,dateKey){
  const event=index>=0?book.progressHistory?.[index]:book.progressHistory?.find(item=>item.journalId===entryKey);
  if(!event||!confirm('Excluir este registro de progresso?'))return;
  const oldDate=event.date;
- if(event.journalId)book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId);
+ if(event.journalId){const linked=(book.readingJournal||[]).find(item=>item.id===event.journalId);if(linked&&(String(linked.note||'').trim())){linked.pagesRead=null;linked.chaptersRead=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
  book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);
  if(event.journalId)rebuildJournalProgressHistory(book);
  refreshOffensiveDate(oldDate,'');save();render();
