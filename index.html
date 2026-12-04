@@ -2323,6 +2323,41 @@ body.month-book-open{overflow:hidden}
  .collection-page .collection-art-frame{height:200px;max-height:200px}
 }
 
+
+/* Correção efetiva das dimensões no painel Estante */
+.collection-page.shelf-collections-section .collection-create-cta{
+ width:100%!important;max-width:100%!important;
+ height:46px!important;min-height:46px!important;
+ padding:0 16px!important;line-height:1!important;
+ box-sizing:border-box!important;
+}
+.collection-page.shelf-collections-section .collection-card-grid{grid-template-columns:1fr!important}
+.collection-page.shelf-collections-section .collection-card-pro{
+ width:100%!important;height:332px!important;min-height:332px!important;
+ max-height:332px!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+.collection-page.shelf-collections-section .collection-card-open{
+ display:grid!important;grid-template-columns:minmax(116px,34%) minmax(0,1fr)!important;
+ height:288px!important;min-height:288px!important;max-height:288px!important;
+ padding:10px 12px!important;gap:12px!important;box-sizing:border-box!important;
+ align-items:center!important;overflow:hidden!important;
+}
+.collection-page.shelf-collections-section .collection-art-frame,
+.collection-page.shelf-collections-section .collection-art-placeholder{
+ width:100%!important;height:220px!important;min-height:220px!important;max-height:220px!important;
+ box-sizing:border-box!important;
+}
+.collection-page.shelf-collections-section .collection-card-footer{
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ box-sizing:border-box!important;margin-top:0!important;
+}
+@media(max-width:370px){
+ .collection-page.shelf-collections-section .collection-card-pro{height:332px!important;min-height:332px!important;max-height:332px!important}
+ .collection-page.shelf-collections-section .collection-card-open{height:288px!important;min-height:288px!important;max-height:288px!important;grid-template-columns:100px minmax(0,1fr)!important}
+ .collection-page.shelf-collections-section .collection-art-frame,
+ .collection-page.shelf-collections-section .collection-art-placeholder{height:200px!important;min-height:200px!important;max-height:200px!important}
+}
+
 </style>
 </head>
 <body>
