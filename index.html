@@ -2441,6 +2441,7 @@ body.month-book-open{overflow:hidden}
  .collection-page.shelf-collections-section .collection-card-content>strong{font-size:14px}
 }
 
+.offensive-record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.offensive-record-actions button{font-size:10px;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -2583,15 +2584,68 @@ function formatOffensiveDate(dateKey){const [y,m,d]=dateKey.split('-').map(Numbe
 function closeOffensiveDay(){const modal=document.getElementById('offensiveDayModal');if(modal)modal.classList.remove('open')}
 function showOffensiveDay(dateKey){
  const modal=document.getElementById('offensiveDayModal'),panel=document.getElementById('offensiveDayContent');if(!modal||!panel)return;
- const records=[];books.forEach(book=>(book.progressHistory||[]).filter(entry=>entry.date===dateKey).forEach(entry=>records.push({title:book.title,author:book.author,cover:book.coverData||book.cover||'',pagesRead:entry.pagesRead,chaptersRead:entry.chaptersRead})));
- const totalPages=records.reduce((sum,item)=>sum+(Number(item.pagesRead)||0),0),totalChapters=records.reduce((sum,item)=>sum+(Number(item.chaptersRead)||0),0),uniqueBooks=[...new Set(records.map(item=>item.title))].length;
+ const records=[];books.forEach(book=>(book.progressHistory||[]).forEach((entry,index)=>{if(entry.date===dateKey)records.push({bookId:book.id,entryKey:entry.journalId||('legacy-'+index),title:book.title,author:book.author,cover:book.coverData||book.cover||'',pagesRead:entry.pagesRead,chaptersRead:entry.chaptersRead,journalId:entry.journalId||''})}));
+ const totalPages=records.reduce((sum,item)=>sum+(Number(item.pagesRead)||0),0),totalChapters=records.reduce((sum,item)=>sum+(Number(item.chaptersRead)||0),0),uniqueBooks=[...new Set(records.map(item=>item.bookId))].length;
  const title=document.getElementById('offensiveDayModalTitle');if(title)title.textContent=formatOffensiveDate(dateKey);
  const stats='<div class="offensive-day-stats"><div><strong>'+totalPages.toLocaleString('pt-BR')+'</strong><span>páginas lidas</span></div><div><strong>'+uniqueBooks+'</strong><span>livros atualizados</span></div><div><strong>'+totalChapters.toLocaleString('pt-BR')+'</strong><span>capítulos avançados</span></div></div>';
- const list=records.length?'<h3 class="offensive-day-section-title">Leituras registradas</h3><div class="offensive-record-list">'+records.map(item=>'<div class="offensive-record">'+(item.cover?'<img class="offensive-record-cover" src="'+esc(item.cover)+'" alt="Capa de '+esc(item.title)+'" loading="eager" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'')+'<div class="offensive-record-cover-placeholder" aria-hidden="true" style="display:'+(item.cover?'none':'grid')+'">♡</div>'+'<div class="offensive-record-info"><b>'+esc(item.title)+'</b><small>'+esc(item.author||'Autoria não informada')+'</small><span>'+(item.pagesRead===null?'Páginas não informadas':Number(item.pagesRead).toLocaleString('pt-BR')+' '+(Number(item.pagesRead)===1?'página':'páginas'))+(item.chaptersRead!==null&&item.chaptersRead!==undefined?' · '+Number(item.chaptersRead).toLocaleString('pt-BR')+' capítulos':'')+'</span></div></div>').join('')+'</div>':'<div class="offensive-day-empty"><strong>Nenhuma leitura detalhada registrada</strong><p>Este dia está marcado no calendário, mas não há informações de páginas salvas nele.</p></div>';
+ const list=records.length?'<h3 class="offensive-day-section-title">Leituras registradas</h3><div class="offensive-record-list">'+records.map(item=>'<div class="offensive-record">'+(item.cover?'<img class="offensive-record-cover" src="'+esc(item.cover)+'" alt="Capa de '+esc(item.title)+'" loading="eager" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'')+'<div class="offensive-record-cover-placeholder" aria-hidden="true" style="display:'+(item.cover?'none':'grid')+'">♡</div>'+'<div class="offensive-record-info"><b>'+esc(item.title)+'</b><small>'+esc(item.author||'Autoria não informada')+'</small><span>'+(item.pagesRead===null?'Páginas não informadas':Number(item.pagesRead).toLocaleString('pt-BR')+' '+(Number(item.pagesRead)===1?'página':'páginas'))+(item.chaptersRead!==null&&item.chaptersRead!==undefined?' · '+Number(item.chaptersRead).toLocaleString('pt-BR')+' capítulos':'')+'</span><div class="offensive-record-actions"><button type="button" class="quiet" onclick="editOffensiveProgress(\''+esc(item.bookId)+'\',\''+esc(item.entryKey)+'\',\''+dateKey+'\')">Editar</button><button type="button" class="quiet" onclick="deleteOffensiveProgress(\''+esc(item.bookId)+'\',\''+esc(item.entryKey)+'\',\''+dateKey+'\')">Excluir</button></div></div></div>').join('')+'</div>':'<div class="offensive-day-empty"><strong>Nenhuma leitura detalhada registrada</strong><p>Este dia está marcado no calendário, mas não há informações de páginas salvas nele.</p></div>';
  panel.innerHTML=stats+list+'<p class="offensive-day-footnote">Os totais consideram as páginas registradas nas atualizações salvas nesta data.</p>';
  modal.classList.add('open');
  const close=document.getElementById('offensiveDayClose');if(close)close.onclick=closeOffensiveDay;
  modal.onclick=event=>{if(event.target===modal)closeOffensiveDay()};
+}
+function rebuildJournalProgressHistory(book){
+ const legacy=(book.progressHistory||[]).filter(event=>!event.journalId);
+ let previousPages=0,previousChapters=0;
+ const linked=[...(book.readingJournal||[])].filter(item=>item&&(item.pagesRead!==null&&item.pagesRead!==undefined||item.chaptersRead!==null&&item.chaptersRead!==undefined)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0)).map(item=>{
+  const pages=item.pagesRead===null||item.pagesRead===undefined?null:Number(item.pagesRead),chapters=item.chaptersRead===null||item.chaptersRead===undefined?null:Number(item.chaptersRead);
+  const event={date:item.date,pagesRead:pages===null?null:Math.max(0,pages-previousPages),chaptersRead:chapters===null?null:Math.max(0,chapters-previousChapters),journalId:item.id,createdAt:Number(item.createdAt)||0,currentPages:pages,currentChapters:chapters};
+  if(pages!==null)previousPages=pages;if(chapters!==null)previousChapters=chapters;return event;
+ });
+ book.progressHistory=[...legacy,...linked].sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));
+ const latest=[...(book.readingJournal||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0))[0];
+ if(latest){if(latest.pagesRead!==null&&latest.pagesRead!==undefined){book.pagesRead=Math.max(0,Number(latest.pagesRead)||0);if(book.pages)book.progressPercent=Math.min(100,Math.round(book.pagesRead/book.pages*100))}if(latest.chaptersRead!==null&&latest.chaptersRead!==undefined)book.chaptersRead=Math.max(0,Number(latest.chaptersRead)||0);book.progressDate=latest.date}
+}
+function refreshOffensiveDate(oldDate,newDate){
+ const days=getOffensiveDays();
+ [oldDate,newDate].filter(Boolean).forEach(day=>{
+  const hasRecord=books.some(book=>(book.progressHistory||[]).some(entry=>entry.date===day)||(book.readingJournal||[]).some(entry=>entry.date===day&&(entry.pagesRead!==null&&entry.pagesRead!==undefined||entry.chaptersRead!==null&&entry.chaptersRead!==undefined)));
+  const index=days.indexOf(day);if(hasRecord&&index<0)days.push(day);else if(!hasRecord&&index>=0)days.splice(index,1);
+ });
+ localStorage.setItem(OFFENSIVE_KEY,JSON.stringify([...new Set(days)].sort()));
+}
+function editOffensiveProgress(bookId,entryKey,dateKey){
+ const book=books.find(item=>item.id===bookId);if(!book)return;
+ const entryIndex=entryKey.startsWith('legacy-')?Number(entryKey.slice(7)):-1;
+ const event=entryIndex>=0?book.progressHistory?.[entryIndex]:book.progressHistory?.find(item=>item.journalId===entryKey);
+ if(!event)return;
+ const journal=event.journalId?(book.readingJournal||[]).find(item=>item.id===event.journalId):null;
+ const date=prompt('Corrigir a data (AAAA-MM-DD):',event.date);if(date===null)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(new Date(date+'T12:00:00').getTime())){toast('Informe uma data válida no formato AAAA-MM-DD');return}
+ const pageLabel=journal?'Página atual (total acumulado)':'Páginas lidas neste registro';
+ const currentPages=journal?.pagesRead??event.pagesRead??'';
+ const pagesInput=prompt(pageLabel+' (deixe vazio se não quiser informar):',String(currentPages));if(pagesInput===null)return;
+ const chaptersInput=prompt('Capítulos avançados (deixe vazio se não quiser informar):',String(journal?.chaptersRead??event.chaptersRead??''));if(chaptersInput===null)return;
+ const parseOptional=value=>String(value).trim()===''?null:Math.max(0,Math.floor(Number(value)));
+ if((pagesInput.trim()!==''&&!Number.isFinite(Number(pagesInput)))||(chaptersInput.trim()!==''&&!Number.isFinite(Number(chaptersInput)))){toast('Informe apenas números válidos');return}
+ const pages=parseOptional(pagesInput),chapters=parseOptional(chaptersInput),oldDate=event.date;
+ if(journal){journal.date=date;journal.pagesRead=pages;journal.chaptersRead=chapters;rebuildJournalProgressHistory(book)}
+ else{event.date=date;event.pagesRead=pages;event.chaptersRead=chapters;event.currentPages=pages;event.currentChapters=chapters}
+ refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso corrigido e sincronizado');
+}
+function deleteOffensiveProgress(bookId,entryKey,dateKey){
+ const book=books.find(item=>item.id===bookId);if(!book)return;
+ const index=entryKey.startsWith('legacy-')?Number(entryKey.slice(7)):-1;
+ const event=index>=0?book.progressHistory?.[index]:book.progressHistory?.find(item=>item.journalId===entryKey);
+ if(!event||!confirm('Excluir este registro de progresso?'))return;
+ const oldDate=event.date;
+ if(event.journalId)book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId);
+ book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);
+ if(event.journalId)rebuildJournalProgressHistory(book);
+ refreshOffensiveDate(oldDate,'');save();render();
+ const remaining=(book.progressHistory||[]).some(item=>item.date===dateKey);
+ if(remaining)showOffensiveDay(dateKey);else closeOffensiveDay();
+ toast('Progresso excluído do Histórico e do calendário');
 }
 let offensiveSummaryMonth='';
 function shiftOffensiveMonth(monthKey,delta){const [year,month]=monthKey.split('-').map(Number);const date=new Date(year,month-1+delta,1);return localDateKey(date).slice(0,7)}
