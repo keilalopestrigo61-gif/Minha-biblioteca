@@ -1730,7 +1730,7 @@ body.month-book-open{overflow:hidden}
 .collection-library-heading,.collection-content-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 15px}
 .collection-library-heading h3,.collection-content-heading h3{font:500 25px/1.15 Georgia,serif;margin:5px 0 0;color:var(--text)}
 .collection-library-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.collection-library-heading-custom{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin:0 0 16px}.collection-library-heading-custom h2{display:flex;align-items:center;gap:10px;font:500 clamp(25px,5vw,34px)/1.15 Georgia,serif;margin:0;color:var(--text)}.collection-library-title-icon{width:27px;height:27px;flex:0 0 27px;color:var(--accent)}.collection-library-subtitle{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.2px;text-transform:none;margin-top:-6px}.collection-library-controls-custom{margin:0 0 15px}.collection-library-heading-custom .collection-create-cta{width:100%;max-width:100%;min-height:54px}
+.collection-library-heading-custom{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin:0 0 16px}.collection-library-heading-custom h2{display:flex;align-items:center;gap:10px;font:500 clamp(25px,5vw,34px)/1.15 Georgia,serif;margin:0;color:var(--text)}.collection-library-title-icon{width:27px;height:27px;flex:0 0 27px;color:var(--accent)}.collection-library-subtitle{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.2px;text-transform:none;margin-top:-6px}.collection-library-controls-custom{margin:0 0 15px}.collection-library-heading-custom .collection-create-cta{display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:max-content;min-height:34px;height:34px;padding:5px 11px;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));border-radius:10px;background:transparent;color:var(--accent);box-shadow:none;font-size:12px;font-weight:600;letter-spacing:.1px;line-height:1;transition:background .2s,border-color .2s}.collection-library-heading-custom .collection-create-cta:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:var(--accent)}.collection-library-heading-custom .collection-create-cta:active{transform:scale(.98)}
 .collection-search{display:flex;align-items:center;gap:7px;min-width:min(230px,100%);height:40px;padding:0 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .collection-search span{font-size:20px;color:var(--muted)}
 .collection-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
@@ -2297,7 +2297,7 @@ body.month-book-open{overflow:hidden}
 /* Ajustes do cartão de coleção na Estante.
    O cartão mantém a altura da prateleira, mas o conteúdo se adapta sem cortes. */
 .collection-library-heading-custom .collection-create-cta{
- width:100%;max-width:100%;min-height:46px;height:46px;padding:7px 16px;
+ display:inline-flex;width:auto;max-width:max-content;min-height:34px;height:34px;padding:5px 11px;
 }
 .shelf-shortcut-covers{
  border-bottom-color:var(--accent);
