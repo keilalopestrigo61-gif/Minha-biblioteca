@@ -2876,7 +2876,7 @@ function updateHomeSections(){
  const label=document.getElementById('yearSummaryLabel');if(label)label.textContent='Seu desempenho em '+year+'.';
  const homePurchases=document.getElementById('homePurchases'),homePurchaseCount=document.getElementById('homePurchaseCount'),wanted=purchases.filter(item=>item.status!=='Comprado').sort((a,b)=>b.updatedAt-a.updatedAt);
  if(homePurchaseCount)homePurchaseCount.textContent=wanted.length+' '+(wanted.length===1?'livro na lista':'livros na lista');
- if(homePurchases)homePurchases.innerHTML=wanted.length?wanted.slice(0,3).map(item=>'<div class="purchase-preview-item"><div><strong>'+esc(item.title)+'</strong><span>'+esc(item.author||'Autoria não informada')+'</span></div>'+(item.targetPrice?'<span>R$ '+item.targetPrice.toFixed(2).replace('.',',')+'</span>':'<span>Sem preço definido</span>')+'</div>').join(''):'<div class="purchase-preview-empty">Sua lista está vazia. Adicione os livros que deseja comprar.</div>';
+ if(homePurchases)homePurchases.innerHTML=wanted.length?wanted.slice(0,3).map(item=>'<div class="purchase-preview-item">'+((item.coverData||item.cover)?'<img class="purchase-preview-cover" src="'+esc(item.coverData||item.cover)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(item.title)+'</strong><span>'+esc(item.author||'Autoria não informada')+'</span></div>'+(item.targetPrice?'<span>R$ '+item.targetPrice.toFixed(2).replace('.',',')+'</span>':'<span>Sem preço definido</span>')+'</div>').join(''):'<div class="purchase-preview-empty">Sua lista está vazia. Adicione os livros que deseja comprar.</div>';
 }
 
 function renderPurchaseList(){
