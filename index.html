@@ -2688,10 +2688,14 @@ function readingMilestonePercent(book,record,runningPages){
  return null;
 }
 function readingStartRecordDate(book){
+ const savedDate=normalizeReadingDate(book.startDate);
+ if(savedDate)return savedDate;
  const records=readingMilestoneRecords(book);
  return records[0]?.date||'';
 }
 function readingFinishRecordDate(book){
+ const savedDate=normalizeReadingDate(book.finishDate);
+ if(savedDate)return savedDate;
  const records=readingMilestoneRecords(book);let runningPages=0,last='';
  records.forEach(record=>{
   if(record.source==='progress'&&record.currentPages==null)runningPages+=Math.max(0,Number(record.pagesRead)||0);
