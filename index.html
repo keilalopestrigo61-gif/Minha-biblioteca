@@ -2616,6 +2616,15 @@ body.month-book-open{overflow:hidden}
 .book-format-empty{display:grid;place-items:center;min-height:150px;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:560px){.book-format-chart-layout{grid-template-columns:1fr;gap:18px;padding:18px 2px 8px}.book-format-donut{width:min(64vw,190px)}.book-format-legend{width:100%}.book-format-panel .data-panel-heading h3{font-size:23px}.book-format-donut strong{font-size:38px}}
 @media(min-width:561px) and (max-width:760px){.book-format-chart-layout{grid-template-columns:155px minmax(0,1fr);gap:18px}.book-format-donut{width:155px}.book-format-donut strong{font-size:34px}}
+/* Cartão de leitura em largura total para evitar informações comprimidas na grade. */
+.collection-book-tile:has(.collection-reading-details){grid-column:1/-1;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;column-gap:14px;row-gap:7px;min-height:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;cursor:pointer}
+.collection-book-tile:has(.collection-reading-details) .collection-book-cover-wrap{grid-column:1;grid-row:1 / span 4;width:88px;height:124px}
+.collection-book-tile:has(.collection-reading-details) .collection-book-cover{max-width:100%;height:116px;max-height:116px}
+.collection-book-tile:has(.collection-reading-details) .collection-book-title{grid-column:2;width:100%;height:auto;min-height:0;justify-content:flex-start;text-align:left;font-size:16px;overflow:visible}
+.collection-book-tile:has(.collection-reading-details) .collection-book-indicator{grid-column:2;justify-content:flex-start}
+.collection-book-tile:has(.collection-reading-details) .collection-reading-details{grid-column:2;margin:0;padding:8px 10px;font-size:11px;line-height:1.45}
+.collection-book-tile:has(.collection-reading-details) .shelf-book-action-hint{grid-column:2;justify-self:start}
+@media(max-width:380px){.collection-book-tile:has(.collection-reading-details){grid-template-columns:76px minmax(0,1fr);column-gap:10px;padding:10px}.collection-book-tile:has(.collection-reading-details) .collection-book-cover-wrap{width:76px;height:110px}.collection-book-tile:has(.collection-reading-details) .collection-book-cover{height:102px;max-height:102px}.collection-book-tile:has(.collection-reading-details) .collection-book-title{font-size:14px}}
 .collection-reading-details{display:grid;gap:3px;width:100%;margin:5px 0 2px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:10px;line-height:1.4;text-align:left}.collection-reading-details b,.reading-completion-duration{color:var(--accent);font-weight:750}.reading-completion-duration{display:block;margin-top:2px;font-size:11px}</style>
 </head>
 <body>
