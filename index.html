@@ -2529,7 +2529,30 @@ body.month-book-open{overflow:hidden}
 .progress-dialog:has(#progressSlider) .progress-modal-actions{margin-top:12px}
 .progress-dialog:has(#progressSlider) .progress-modal-actions button{min-width:100px;padding:9px 12px}
 @media(max-width:420px){.progress-dialog:has(#progressSlider){padding:13px}.progress-dialog:has(#progressSlider) .progress-date-fields{grid-template-columns:1fr 1fr}.progress-dialog:has(#progressSlider) .progress-date-fields input{padding:7px 5px;font-size:10px}}
- .purchase-preview-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font-size:12px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s}.purchase-preview-all:hover{background:var(--surface2);border-color:var(--accent)}.purchase-preview-all span{color:var(--accent);font-size:15px}</style>
+ .purchase-preview-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font-size:12px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s}.purchase-preview-all:hover{background:var(--surface2);border-color:var(--accent)}.purchase-preview-all span{color:var(--accent);font-size:15px}
+/* Ajuste de proporção dos indicadores da ofensiva em telas de celular */
+@media(max-width:620px){
+ .offensive-card{padding:14px!important}
+ .offensive-top{gap:9px!important}
+ .offensive-top h2{font-size:25px!important;line-height:1.15!important}
+ .offensive-top p{font-size:11px!important;line-height:1.45!important;margin-top:5px!important}
+ .offensive-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:13px 0 15px!important;align-items:stretch!important}
+ .offensive-stats>.offensive-stat{height:auto!important;min-height:0!important;padding:11px!important;gap:3px!important;border-radius:13px!important;align-self:stretch!important}
+ .offensive-stat-icon{width:25px!important;height:25px!important;margin:0 0 2px!important}
+ .offensive-stat-icon svg{width:17px!important;height:17px!important}
+ .offensive-stats .offensive-stat strong{font-size:25px!important;line-height:1.05!important}
+ .offensive-stats .offensive-stat-label{font-size:10px!important;line-height:1.25!important}
+ .offensive-stats .offensive-stat small{font-size:9px!important;line-height:1.25!important}
+ .offensive-calendar-section{padding:12px!important}
+ .offensive-summary-action{margin:0 0 10px!important}
+ .offensive-calendar-head{margin:5px 0 9px!important}
+ .offensive-calendar-head strong{font-size:15px!important}
+ .offensive-weekdays,.offensive-calendar{gap:4px!important}
+ .offensive-day{border-radius:8px!important}
+ .offensive-note{margin:10px 2px 0!important}
+}
+
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
