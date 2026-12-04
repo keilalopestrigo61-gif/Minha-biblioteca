@@ -2296,19 +2296,21 @@ body.month-book-open{overflow:hidden}
 
 
 /* Botão minimalista de criação, sem herdar o preenchimento de .primary. */
-#books .shelf-collections-section .collection-create-minimal,
-.collection-page .mural-header .collection-create-minimal{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
+/* Botão Criar coleção neutro na Estante. A cor acompanha o tema claro/escuro. */
+#books .shelf-collections-section .collection-create-minimal{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;
  width:max-content!important;max-width:max-content!important;min-height:34px!important;height:34px!important;
- padding:5px 11px!important;border:1px solid var(--accent)!important;border-radius:10px!important;
+ padding:4px 0!important;border:0!important;border-radius:0!important;
  background:transparent!important;background-color:transparent!important;background-image:none!important;
- color:var(--accent)!important;box-shadow:none!important;text-shadow:none!important;
- font-size:12px!important;font-weight:600!important;line-height:1!important;
+ color:var(--text)!important;box-shadow:none!important;text-shadow:none!important;
+ font-size:13px!important;font-weight:500!important;line-height:1!important;
 }
 #books .shelf-collections-section .collection-create-minimal:hover,
-.collection-page .mural-header .collection-create-minimal:hover{
+#books .shelf-collections-section .collection-create-minimal:focus-visible{
  background:transparent!important;background-color:transparent!important;
+ color:var(--text)!important;opacity:.78;
 }
+#books .shelf-collections-section .collection-create-minimal:active{transform:scale(.98)}
 
 /* Ajustes do cartão de coleção na Estante.
    O cartão mantém a altura da prateleira, mas o conteúdo se adapta sem cortes. */
