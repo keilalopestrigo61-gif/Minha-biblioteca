@@ -2603,8 +2603,19 @@ function rebuildJournalProgressHistory(book){
   if(pages!==null)previousPages=pages;if(chapters!==null)previousChapters=chapters;return event;
  });
  book.progressHistory=[...legacy,...linked].sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));
- const latest=[...(book.readingJournal||[])].filter(item=>item&&(item.pagesRead!==null&&item.pagesRead!==undefined||item.chaptersRead!==null&&item.chaptersRead!==undefined)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0))[0];
- if(latest){if(latest.pagesRead!==null&&latest.pagesRead!==undefined){book.pagesRead=Math.max(0,Number(latest.pagesRead)||0);if(book.pages)book.progressPercent=Math.min(100,Math.round(book.pagesRead/book.pages*100))}if(latest.chaptersRead!==null&&latest.chaptersRead!==undefined)book.chaptersRead=Math.max(0,Number(latest.chaptersRead)||0);book.progressDate=latest.date}
+ const journal=[...(book.readingJournal||[])].filter(item=>item&&(item.pagesRead!==null&&item.pagesRead!==undefined||item.chaptersRead!==null&&item.chaptersRead!==undefined)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));
+ const latestPages=[...journal].reverse().find(item=>item.pagesRead!==null&&item.pagesRead!==undefined);
+ const latestChapters=[...journal].reverse().find(item=>item.chaptersRead!==null&&item.chaptersRead!==undefined);
+ if(latestPages)book.pagesRead=Math.max(0,Number(latestPages.pagesRead)||0);
+ else if(legacy.length)book.pagesRead=legacy.reduce((sum,event)=>sum+(Number(event.pagesRead)||0),0);
+ else book.pagesRead=0;
+ if(latestChapters)book.chaptersRead=Math.max(0,Number(latestChapters.chaptersRead)||0);
+ else if(legacy.length)book.chaptersRead=legacy.reduce((sum,event)=>sum+(Number(event.chaptersRead)||0),0);
+ else book.chaptersRead=0;
+ if(book.pages)book.progressPercent=Math.min(100,Math.round(book.pagesRead/Number(book.pages)*100));
+ else if(!latestPages&&!legacy.length)book.progressPercent=null;
+ const latest=journal[journal.length-1],legacyLatest=[...legacy].sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0)).pop();
+ book.progressDate=latest?.date||legacyLatest?.date||'';
 }
 function refreshOffensiveDate(oldDate,newDate){
  const days=getOffensiveDays();
@@ -2630,8 +2641,8 @@ function editOffensiveProgress(bookId,entryKey,dateKey){
  if((pagesInput.trim()!==''&&!Number.isFinite(Number(pagesInput)))||(chaptersInput.trim()!==''&&!Number.isFinite(Number(chaptersInput)))){toast('Informe apenas números válidos');return}
  const pages=parseOptional(pagesInput),chapters=parseOptional(chaptersInput),oldDate=event.date;
  if(journal){journal.date=date;journal.pagesRead=pages;journal.chaptersRead=chapters;rebuildJournalProgressHistory(book)}
- else{event.date=date;event.pagesRead=pages;event.chaptersRead=chapters;event.currentPages=pages;event.currentChapters=chapters}
- refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso corrigido e sincronizado');
+ else{event.date=date;event.pagesRead=pages;event.chaptersRead=chapters;event.currentPages=pages;event.currentChapters=chapters;rebuildJournalProgressHistory(book)}
+ refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso corrigido e sincronizado em toda a biblioteca');
 }
 function deleteOffensiveProgress(bookId,entryKey,dateKey){
  const book=books.find(item=>item.id===bookId);if(!book)return;
@@ -2641,7 +2652,7 @@ function deleteOffensiveProgress(bookId,entryKey,dateKey){
  const oldDate=event.date;
  if(event.journalId){const linked=(book.readingJournal||[]).find(item=>item.id===event.journalId);if(linked&&(String(linked.note||'').trim())){linked.pagesRead=null;linked.chaptersRead=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
  book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);
- if(event.journalId)rebuildJournalProgressHistory(book);
+ rebuildJournalProgressHistory(book);
  refreshOffensiveDate(oldDate,'');save();render();
  const remaining=(book.progressHistory||[]).some(item=>item.date===dateKey);
  if(remaining)showOffensiveDay(dateKey);else closeOffensiveDay();
