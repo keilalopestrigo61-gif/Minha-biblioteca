@@ -2603,7 +2603,7 @@ function rebuildJournalProgressHistory(book){
   if(pages!==null)previousPages=pages;if(chapters!==null)previousChapters=chapters;return event;
  });
  book.progressHistory=[...legacy,...linked].sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));
- const latest=[...(book.readingJournal||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0))[0];
+ const latest=[...(book.readingJournal||[])].filter(item=>item&&(item.pagesRead!==null&&item.pagesRead!==undefined||item.chaptersRead!==null&&item.chaptersRead!==undefined)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0))[0];
  if(latest){if(latest.pagesRead!==null&&latest.pagesRead!==undefined){book.pagesRead=Math.max(0,Number(latest.pagesRead)||0);if(book.pages)book.progressPercent=Math.min(100,Math.round(book.pagesRead/book.pages*100))}if(latest.chaptersRead!==null&&latest.chaptersRead!==undefined)book.chaptersRead=Math.max(0,Number(latest.chaptersRead)||0);book.progressDate=latest.date}
 }
 function refreshOffensiveDate(oldDate,newDate){
@@ -2621,7 +2621,7 @@ function editOffensiveProgress(bookId,entryKey,dateKey){
  if(!event)return;
  const journal=event.journalId?(book.readingJournal||[]).find(item=>item.id===event.journalId):null;
  const date=prompt('Corrigir a data (AAAA-MM-DD):',event.date);if(date===null)return;
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(new Date(date+'T12:00:00').getTime())){toast('Informe uma data válida no formato AAAA-MM-DD');return}
+ const parsedDate=new Date(date+'T12:00:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsedDate.getTime())||localDateKey(parsedDate)!==date){toast('Informe uma data válida no formato AAAA-MM-DD');return}
  const pageLabel=journal?'Página atual (total acumulado)':'Páginas lidas neste registro';
  const currentPages=journal?.pagesRead??event.pagesRead??'';
  const pagesInput=prompt(pageLabel+' (deixe vazio se não quiser informar):',String(currentPages));if(pagesInput===null)return;
