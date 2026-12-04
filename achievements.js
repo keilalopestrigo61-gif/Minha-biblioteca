@@ -430,7 +430,7 @@
     const unlocked = getAllUnlocked();
     const count = completedBooksCount();
     const items = unlocked.map(item => '<div class="home-achievement-item"><span aria-hidden="true">✦</span><div><strong>' + escapeHTML(item.title) + '</strong><small>' + (item.genreName ? escapeHTML(item.genreName) + ' · ' : '') + (item.secret ? 'Conquista secreta' : item.special ? 'Desafio especial' : item.count + ' ' + (item.count === 1 ? 'livro concluído' : 'livros concluídos')) + '</small></div><time>' + formatDate(item.unlockedAt) + '</time></div>').join('');
-    preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true">🏆</span></div>' +
+    preview.innerHTML = '<div class="home-achievements-heading"><div><span class="achievements-eyebrow">SUA JORNADA</span><h2>Últimas conquistas</h2><p>As honrarias mais recentes da sua biblioteca.</p></div><span class="home-achievements-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v3.5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4-.5V17m-4 3h8m-7-3h6v3H9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
       (unlocked.length ? '<div class="home-achievements-list">' + items + '</div>' : '<div class="home-achievements-empty">' + (count ? 'Sua primeira honraria está próxima.' : 'Sua primeira conquista está à sua espera.') + '</div>') +
       '<button type="button" class="secondary home-achievements-link" id="homeAchievementsLink">Ver todas as conquistas</button>';
     document.getElementById('homeAchievementsLink')?.addEventListener('click', openAchievements);
@@ -480,7 +480,7 @@
     '.home-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}',
     '.home-achievements-heading h2{font:22px Georgia,serif;margin:5px 0}',
     '.home-achievements-heading p{font-size:12px;color:var(--muted);margin:0}',
-    '.home-achievements-symbol{font-size:30px}',
+    '.home-achievements-symbol{display:grid;place-items:center;width:38px;height:38px;color:var(--accent)}','.home-achievements-symbol svg{width:32px;height:32px;display:block}',
     '.home-achievements-list{display:grid;gap:8px;margin:15px 0}',
     '.home-achievement-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}',
     '.home-achievement-item>span{color:var(--accent);font-size:19px}',
