@@ -2669,10 +2669,10 @@ function progress(b){return b.status==='Lido'?100:b.progressPercent!==null&&b.pr
 function readingMilestoneRecords(book){
  const records=[];
  (book.progressHistory||[]).forEach(event=>{
-  if(event&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(event.date||'')))records.push({...event,source:'progress'});
+  if(event&&/^\d{4}-\d{2}-\d{2}$/.test(String(event.date||'')))records.push({...event,source:'progress'});
  });
  (book.readingJournal||[]).forEach(entry=>{
-  if(entry&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(entry.date||''))&&(entry.pagesRead!==null&&entry.pagesRead!==undefined||entry.chaptersRead!==null&&entry.chaptersRead!==undefined||entry.progressPercent!==null&&entry.progressPercent!==undefined))records.push({...entry,source:'journal'});
+  if(entry&&/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))&&(entry.pagesRead!==null&&entry.pagesRead!==undefined||entry.chaptersRead!==null&&entry.chaptersRead!==undefined||entry.progressPercent!==null&&entry.progressPercent!==undefined))records.push({...entry,source:'journal'});
  });
  return records.sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));
 }
