@@ -2293,6 +2293,36 @@ body.month-book-open{overflow:hidden}
 .collection-sort-hint{font-size:10px;color:var(--muted);margin:0 0 10px}
 @media(max-width:380px){.collection-book-grid{gap:22px 10px}.collection-book-cover-wrap{height:138px}.collection-book-cover{height:132px}.collection-book-title{font-size:12px}}
 @media(max-width:380px){.collection-book-grid{gap:19px 10px}.collection-book-cover-wrap{height:138px}.collection-book-cover{height:132px}.collection-book-title{font-size:12px}}
+
+/* Ajustes visuais das coleções e prateleiras */
+.collection-library-heading-custom .collection-create-cta{
+ width:100%;max-width:100%;min-height:44px;height:46px;padding:7px 16px;
+}
+.collection-page .collection-card-grid{grid-template-columns:1fr;gap:12px}
+.collection-page .collection-card-pro{width:100%;min-height:330px;transform:none;border-radius:16px}
+.collection-page .collection-card-pro:nth-child(n){transform:none}
+.collection-page .collection-card-open{
+ grid-template-columns:minmax(116px,34%) minmax(0,1fr);
+ min-height:286px;gap:13px;padding:12px;align-items:center;
+}
+.collection-page .collection-art-frame{height:220px;max-height:220px}
+.collection-page .collection-card-footer{min-height:42px}
+.shelf-shortcut-covers{
+ border-bottom-color:var(--accent);
+ background:linear-gradient(180deg,transparent 75%,color-mix(in srgb,var(--accent) 18%,transparent) 75%);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.shelf-shortcut-covers::after{background:var(--accent)}
+@media(max-width:760px){
+ .collection-page .collection-card-pro{min-height:330px}
+ .collection-page .collection-card-open{grid-template-columns:minmax(116px,34%) minmax(0,1fr);min-height:286px}
+ .collection-page .collection-art-frame{height:220px;max-height:220px}
+}
+@media(max-width:370px){
+ .collection-page .collection-card-open{grid-template-columns:100px minmax(0,1fr);min-height:286px}
+ .collection-page .collection-art-frame{height:200px;max-height:200px}
+}
+
 </style>
 </head>
 <body>
