@@ -2552,6 +2552,13 @@ body.month-book-open{overflow:hidden}
  .offensive-note{margin:10px 2px 0!important}
 }
 
+
+/* Formulário de registro: manter o início visível em telas pequenas */
+@media(max-width:620px){
+ .modal{place-items:start center!important;align-items:start!important;overflow-y:auto!important;overscroll-behavior:contain;padding: max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))!important}
+ .dialog{width:100%!important;max-height:calc(100dvh - 28px)!important;margin:0 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;scroll-padding-top:12px}
+}
+
 </style>
 </head>
 <body>
@@ -2604,7 +2611,7 @@ body.month-book-open{overflow:hidden}
 <div id="isbnScanner" class="isbn-scanner hidden"><video id="isbnVideo" playsinline muted></video><p id="scannerStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopScannerBtn">Fechar câmera</button></div>
 </label>
 <label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
-<label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" maxlength="70" placeholder="Fantasia, romance..."></label>
+<label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" list="bookGenreOptions" maxlength="70" placeholder="Escolha ou digite um gênero..."><datalist id="bookGenreOptions"><option value="Romance"><option value="Fantasia"><option value="Ficção científica"><option value="Suspense"><option value="Terror"><option value="Distopia"><option value="Aventura"><option value="Biografia e autobiografia"><option value="Desenvolvimento pessoal"><option value="Autoajuda"><option value="Ensaios e crônicas"><option value="Livros técnicos e acadêmicos"><option value="Religioso e espiritualidade"></datalist></label>
 <label>Série / coleção<input name="series" maxlength="110" placeholder="Ex.: Os Bridgertons"></label><label>Ordem na série<input name="seriesOrder" type="number" min="0" max="999" placeholder="Ex.: 2"></label>
 <label>Status<select name="status"><option>Quero ler</option><option>Lendo</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select></label><label>Formato<select name="format"><option value="">Não informado</option><option>Físico</option><option>E-book</option><option>Audiolivro</option></select></label>
 <label>Total de páginas<input name="pages" type="number" min="0" max="100000" placeholder="Ex.: 320"></label><label>Páginas lidas<input name="pagesRead" type="number" min="0" max="100000" placeholder="Ex.: 85"></label>
