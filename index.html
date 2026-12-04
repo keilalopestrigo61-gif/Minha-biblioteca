@@ -2442,6 +2442,43 @@ body.month-book-open{overflow:hidden}
 }
 
 .offensive-record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.offensive-record-actions button{font-size:10px;padding:5px 10px}
+
+.offensive-editor-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:#080908c9;backdrop-filter:blur(9px);animation:offensiveEditorFade .18s ease}
+.offensive-editor-panel{width:min(460px,100%);max-height:min(88dvh,760px);overflow:auto;padding:23px;border:1px solid var(--line);border-radius:23px;background:var(--surface);color:var(--text);box-shadow:0 24px 70px #0008;animation:offensiveEditorRise .2s ease}
+.offensive-editor-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.offensive-editor-kicker{font-size:9px;font-weight:850;letter-spacing:1.6px;color:var(--accent)}
+.offensive-editor-head h2{margin:5px 0 4px;font:27px/1.15 Georgia,serif;letter-spacing:-.4px}
+.offensive-editor-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.offensive-editor-close{width:35px;height:35px;flex:0 0 35px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--text);font-size:23px;line-height:1}
+.offensive-editor-book{display:flex;align-items:center;gap:12px;min-width:0;margin:20px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.offensive-editor-book-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:11px;background:var(--surface);color:var(--accent);font-size:21px}
+.offensive-editor-book>div{min-width:0}
+.offensive-editor-book strong{display:block;font:17px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.offensive-editor-book small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.offensive-editor-form{display:grid;gap:13px}
+.offensive-editor-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.offensive-editor-field{display:grid;gap:6px;min-width:0}
+.offensive-editor-field>span{font-size:11px;font-weight:750;color:var(--muted)}
+.offensive-editor-field>input,.offensive-editor-input-wrap{width:100%;min-width:0;min-height:45px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text)}
+.offensive-editor-field>input{padding:10px 11px;color-scheme:dark}
+:root[data-theme="light"] .offensive-editor-field>input{color-scheme:light}
+.offensive-editor-input-wrap{display:flex;align-items:center;gap:7px;padding:0 10px}
+.offensive-editor-input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:600 16px system-ui;padding:10px 0}
+.offensive-editor-input-wrap small{flex:0 0 auto;color:var(--muted);font-size:10px}
+.offensive-editor-field input:focus,.offensive-editor-input-wrap:focus-within{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-color:var(--accent)}
+.offensive-editor-hint{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+.offensive-editor-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:7px}
+.offensive-editor-actions button{min-height:42px;padding:9px 14px;border-radius:11px;font-size:11px;font-weight:800}
+.offensive-editor-cancel{border:1px solid var(--line);background:transparent;color:var(--muted)}
+.offensive-editor-save{border:1px solid var(--accent);background:var(--accent);color:var(--accentText)}
+.offensive-delete-panel{max-width:410px}
+.offensive-delete-symbol{display:grid;place-items:center;width:46px;height:46px;margin-bottom:13px;border-radius:14px;background:color-mix(in srgb,var(--red) 14%,var(--surface2));color:var(--red);font-size:23px}
+.offensive-delete-panel .offensive-editor-head h2{font-size:26px}
+.offensive-editor-delete{border:1px solid #b86e65;background:#8e443d;color:#fff}
+@keyframes offensiveEditorFade{from{opacity:0}to{opacity:1}}
+@keyframes offensiveEditorRise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:430px){.offensive-editor-overlay{padding:13px}.offensive-editor-panel{padding:19px;border-radius:20px}.offensive-editor-fields-row{gap:8px}.offensive-editor-field>span{font-size:10px}.offensive-editor-actions{gap:7px}.offensive-editor-actions button{flex:1;padding:9px 8px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -2627,39 +2664,46 @@ function refreshOffensiveDate(oldDate,newDate){
  });
  localStorage.setItem(OFFENSIVE_KEY,JSON.stringify([...new Set(days)].sort()));
 }
+function closeOffensiveEditor(){document.getElementById('offensiveEditorOverlay')?.remove()}
+function openOffensiveEditor(markup,onSave){
+ closeOffensiveEditor();const overlay=document.createElement('div');overlay.id='offensiveEditorOverlay';overlay.className='offensive-editor-overlay';overlay.innerHTML=markup;document.body.appendChild(overlay);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)closeOffensiveEditor()});
+ overlay.querySelector('[data-editor-close]')?.addEventListener('click',closeOffensiveEditor);
+ overlay.querySelector('[data-editor-cancel]')?.addEventListener('click',closeOffensiveEditor);
+ overlay.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();onSave(new FormData(event.currentTarget),overlay)});
+ const escapeHandler=event=>{if(event.key==='Escape'){closeOffensiveEditor();document.removeEventListener('keydown',escapeHandler)}};
+ document.addEventListener('keydown',escapeHandler);
+}
 function editOffensiveProgress(bookId,entryKey,dateKey){
  const book=books.find(item=>item.id===bookId);if(!book)return;
  const entryIndex=entryKey.startsWith('legacy-')?Number(entryKey.slice(7)):-1;
- const event=entryIndex>=0?book.progressHistory?.[entryIndex]:book.progressHistory?.find(item=>item.journalId===entryKey);
- if(!event)return;
+ const event=entryIndex>=0?book.progressHistory?.[entryIndex]:book.progressHistory?.find(item=>item.journalId===entryKey);if(!event)return;
  const journal=event.journalId?(book.readingJournal||[]).find(item=>item.id===event.journalId):null;
- const date=prompt('Corrigir a data (AAAA-MM-DD):',event.date);if(date===null)return;
- const parsedDate=new Date(date+'T12:00:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsedDate.getTime())||localDateKey(parsedDate)!==date){toast('Informe uma data válida no formato AAAA-MM-DD');return}
+ const currentDate=event.date||dateKey,currentPages=journal?.pagesRead??event.pagesRead??'',currentChapters=journal?.chaptersRead??event.chaptersRead??'',currentPercent=journal?.progressPercent??event.progressPercent??book.progressPercent??0;
  const pageLabel=journal?'Página atual (total acumulado)':'Páginas lidas neste registro';
- const currentPages=journal?.pagesRead??event.pagesRead??'';
- const pagesInput=prompt(pageLabel+' (deixe vazio se não quiser informar):',String(currentPages));if(pagesInput===null)return;
- const chaptersInput=prompt('Capítulos avançados (deixe vazio se não quiser informar):',String(journal?.chaptersRead??event.chaptersRead??''));if(chaptersInput===null)return;
- const percentInput=!book.pages?prompt('Percentual concluído (0 a 100):',String(journal?.progressPercent??event.progressPercent??book.progressPercent??0)):null;if(percentInput===null&&!book.pages)return;
- const parseOptional=value=>String(value).trim()===''?null:Math.max(0,Math.floor(Number(value)));
- if((pagesInput.trim()!==''&&!Number.isFinite(Number(pagesInput)))||(chaptersInput.trim()!==''&&!Number.isFinite(Number(chaptersInput)))||(percentInput!==null&&(!Number.isFinite(Number(percentInput))||Number(percentInput)<0||Number(percentInput)>100))){toast('Informe números válidos. O percentual deve ficar entre 0 e 100.');return}
- const pages=parseOptional(pagesInput),chapters=parseOptional(chaptersInput),oldDate=event.date;
- if(journal){journal.date=date;journal.pagesRead=pages;journal.chaptersRead=chapters;if(percentInput!==null)journal.progressPercent=Math.max(0,Math.min(100,Number(percentInput)));rebuildJournalProgressHistory(book)}
- else{event.date=date;event.pagesRead=pages;event.chaptersRead=chapters;event.currentPages=pages;event.currentChapters=chapters;if(percentInput!==null)event.progressPercent=Math.max(0,Math.min(100,Number(percentInput)));rebuildJournalProgressHistory(book)}
- refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso corrigido e sincronizado em toda a biblioteca');
+ const percentField=book.pages?'':'<label class="offensive-editor-field"><span>Percentual concluído</span><div class="offensive-editor-input-wrap"><input name="percent" type="number" min="0" max="100" step="0.1" value="'+esc(currentPercent)+'" placeholder="0 a 100"><small>%</small></div></label>';
+ const markup='<section class="offensive-editor-panel" role="dialog" aria-modal="true" aria-labelledby="offensiveEditorTitle"><header class="offensive-editor-head"><div><span class="offensive-editor-kicker">OFENSIVA LITERÁRIA</span><h2 id="offensiveEditorTitle">Editar progresso</h2><p>Corrija as informações deste dia de leitura.</p></div><button type="button" class="offensive-editor-close" data-editor-close aria-label="Fechar">×</button></header><div class="offensive-editor-book"><span class="offensive-editor-book-icon">✧</span><div><strong>'+esc(book.title)+'</strong><small>'+esc(book.author||'Autoria não informada')+'</small></div></div><form class="offensive-editor-form"><label class="offensive-editor-field"><span>Data do registro</span><input name="date" type="date" required max="'+localDateKey()+'" value="'+esc(currentDate)+'"></label><div class="offensive-editor-fields-row"><label class="offensive-editor-field"><span>'+pageLabel+'</span><div class="offensive-editor-input-wrap"><input name="pages" type="number" min="0" step="1" value="'+esc(currentPages)+'" placeholder="Não informado"><small>pág.</small></div></label><label class="offensive-editor-field"><span>Capítulos avançados</span><div class="offensive-editor-input-wrap"><input name="chapters" type="number" min="0" step="1" value="'+esc(currentChapters)+'" placeholder="Não informado"><small>cap.</small></div></label></div>'+percentField+'<p class="offensive-editor-hint">As alterações serão refletidas no Histórico, no calendário e no progresso do livro.</p><footer class="offensive-editor-actions"><button type="button" class="offensive-editor-cancel" data-editor-cancel>Cancelar</button><button type="submit" class="offensive-editor-save">Salvar alterações</button></footer></form></section>';
+ openOffensiveEditor(markup,(form)=>{
+  const date=String(form.get('date')||''),pagesInput=String(form.get('pages')??'').trim(),chaptersInput=String(form.get('chapters')??'').trim(),percentInput=form.has('percent')?String(form.get('percent')??'').trim():null,parsedDate=new Date(date+'T12:00:00');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsedDate.getTime())||localDateKey(parsedDate)!==date||date>localDateKey()){toast('Escolha uma data válida, até hoje.');return}
+  if((pagesInput!==''&&(!Number.isFinite(Number(pagesInput))||Number(pagesInput)<0||!Number.isInteger(Number(pagesInput))))||(chaptersInput!==''&&(!Number.isFinite(Number(chaptersInput))||Number(chaptersInput)<0||!Number.isInteger(Number(chaptersInput))))||(percentInput!==null&&percentInput!==''&&(!Number.isFinite(Number(percentInput))||Number(percentInput)<0||Number(percentInput)>100))){toast('Confira os números informados. O percentual deve ficar entre 0 e 100.');return}
+  const pages=pagesInput===''?null:Number(pagesInput),chapters=chaptersInput===''?null:Number(chaptersInput),oldDate=event.date;
+  if(journal){journal.date=date;journal.pagesRead=pages;journal.chaptersRead=chapters;if(percentInput!==null)journal.progressPercent=percentInput===''?null:Math.max(0,Math.min(100,Number(percentInput)));rebuildJournalProgressHistory(book)}
+  else{event.date=date;event.pagesRead=pages;event.chaptersRead=chapters;event.currentPages=pages;event.currentChapters=chapters;if(percentInput!==null)event.progressPercent=percentInput===''?null:Math.max(0,Math.min(100,Number(percentInput)));rebuildJournalProgressHistory(book)}
+  closeOffensiveEditor();refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso corrigido e sincronizado em toda a biblioteca');
+ });
 }
 function deleteOffensiveProgress(bookId,entryKey,dateKey){
  const book=books.find(item=>item.id===bookId);if(!book)return;
- const index=entryKey.startsWith('legacy-')?Number(entryKey.slice(7)):-1;
- const event=index>=0?book.progressHistory?.[index]:book.progressHistory?.find(item=>item.journalId===entryKey);
- if(!event||!confirm('Excluir este registro de progresso?'))return;
- const oldDate=event.date;
- if(event.journalId){const linked=(book.readingJournal||[]).find(item=>item.id===event.journalId);if(linked&&(String(linked.note||'').trim())){linked.pagesRead=null;linked.chaptersRead=null;linked.progressPercent=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
- book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);
- rebuildJournalProgressHistory(book);
- refreshOffensiveDate(oldDate,'');save();render();
- const remaining=(book.progressHistory||[]).some(item=>item.date===dateKey);
- if(remaining)showOffensiveDay(dateKey);else closeOffensiveDay();
- toast('Progresso excluído do Histórico e do calendário');
+ const index=entryKey.startsWith('legacy-')?Number(entryKey.slice(7)):-1,event=index>=0?book.progressHistory?.[index]:book.progressHistory?.find(item=>item.journalId===entryKey);if(!event)return;
+ const markup='<section class="offensive-editor-panel offensive-delete-panel" role="alertdialog" aria-modal="true" aria-labelledby="offensiveDeleteTitle"><div class="offensive-delete-symbol">⌫</div><header class="offensive-editor-head"><div><span class="offensive-editor-kicker">REMOVER REGISTRO</span><h2 id="offensiveDeleteTitle">Excluir progresso?</h2><p>Esta ação também atualiza o Histórico e o progresso acumulado do livro.</p></div><button type="button" class="offensive-editor-close" data-editor-close aria-label="Fechar">×</button></header><div class="offensive-editor-book"><span class="offensive-editor-book-icon">✧</span><div><strong>'+esc(book.title)+'</strong><small>'+esc(formatOffensiveDate(event.date||dateKey))+'</small></div></div><div class="offensive-editor-actions"><button type="button" class="offensive-editor-cancel" data-editor-cancel>Manter registro</button><button type="button" class="offensive-editor-delete" data-confirm-delete>Excluir registro</button></div></section>';
+ openOffensiveEditor(markup,()=>{});
+ document.querySelector('#offensiveEditorOverlay [data-confirm-delete]')?.addEventListener('click',()=>{
+  const oldDate=event.date;
+  if(event.journalId){const linked=(book.readingJournal||[]).find(item=>item.id===event.journalId);if(linked&&(String(linked.note||'').trim())){linked.pagesRead=null;linked.chaptersRead=null;linked.progressPercent=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
+  book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);rebuildJournalProgressHistory(book);closeOffensiveEditor();refreshOffensiveDate(oldDate,'');save();render();
+  const remaining=(book.progressHistory||[]).some(item=>item.date===dateKey);if(remaining)showOffensiveDay(dateKey);else closeOffensiveDay();toast('Progresso excluído do Histórico e do calendário');
+ });
 }
 let offensiveSummaryMonth='';
 function shiftOffensiveMonth(monthKey,delta){const [year,month]=monthKey.split('-').map(Number);const date=new Date(year,month-1+delta,1);return localDateKey(date).slice(0,7)}
