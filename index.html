@@ -2358,6 +2358,25 @@ body.month-book-open{overflow:hidden}
  .collection-page.shelf-collections-section .collection-art-placeholder{height:200px!important;min-height:200px!important;max-height:200px!important}
 }
 
+
+/* O card da coleção acompanha a altura real das prateleiras */
+.collection-page.shelf-collections-section .collection-card-pro{
+ display:flex!important;flex-direction:column!important;
+ width:100%!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+.collection-page.shelf-collections-section .collection-card-open{
+ flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+.collection-page.shelf-collections-section .collection-card-footer{
+ flex:0 0 38px!important;height:38px!important;min-height:38px!important;
+ max-height:38px!important;box-sizing:border-box!important;
+}
+.collection-page.shelf-collections-section .collection-art-frame,
+.collection-page.shelf-collections-section .collection-art-placeholder{
+ height:112px!important;min-height:112px!important;max-height:112px!important;
+}
+
 </style>
 </head>
 <body>
@@ -2783,6 +2802,25 @@ function renderCollectionsInShelf(){
  matching.sort((a,b)=>collectionSort==='name'?a.name.localeCompare(b.name,'pt-BR'):collectionSort==='count'?b.bookIds.length-a.bookIds.length:b.createdAt-a.createdAt);
  return '<section class="collection-page shelf-collections-section"><div class="collection-library-heading collection-library-heading-custom"><h2><svg class="collection-library-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="1.8"></rect><path d="M8 3.5h10a2 2 0 0 1 2 2v12M7.5 9h6M7.5 12.5h6M7.5 16h4"></path></svg><span>Coleções</span></h2><span class="collection-library-subtitle">Crie espaços únicos para seus livros.</span><button class="primary collection-create-cta" type="button" onclick="showCollectionForm()">＋ Criar coleção</button></div>'+(collectionFormOpen?collectionFormMarkup(collectionEditingId?collections.find(c=>c.id===collectionEditingId):null):'')+'<div class="collection-library-controls collection-library-controls-custom"><label class="collection-search"><span>⌕</span><input type="search" placeholder="Buscar coleção..." value="'+esc(collectionSearch)+'" oninput="setCollectionSearch(this.value)"></label><select aria-label="Ordenar coleções" onchange="setCollectionSort(this.value)"><option value="recent" '+(collectionSort==='recent'?'selected':'')+'>Recentes</option><option value="name" '+(collectionSort==='name'?'selected':'')+'>Nome A a Z</option><option value="count" '+(collectionSort==='count'?'selected':'')+'>Mais livros</option></select></div>'+(matching.length?'<section class="collection-card-grid">'+matching.map(c=>{const linked=c.bookIds.map(id=>books.find(b=>b.id===id)).filter(Boolean),completed=linked.filter(b=>b.status==='Lido').length,reading=linked.filter(b=>b.status==='Lendo').length,pct=linked.length?Math.round(completed/linked.length*100):0;return '<article class="collection-card-pro"><button class="collection-card-open" data-id="'+esc(c.id)+'" type="button" aria-label="Abrir coleção '+esc(c.name)+'" onclick="openCollection(this.dataset.id)">'+collectionCoverMarkup(c,false)+'<span class="collection-card-content"><span class="collection-card-category">'+esc(c.category||'PERSONALIZADA')+'</span><strong>'+esc(c.name)+'</strong><span class="collection-card-description">'+(esc(c.description)||'Uma coleção feita por você.')+'</span><span class="collection-card-count"><span>'+linked.length+' '+(linked.length===1?'livro':'livros')+'</span><i aria-hidden="true">›</i></span><span class="collection-card-reading">'+completed+' concluídos · '+reading+' em andamento</span><span class="collection-card-progress"><i style="width:'+pct+'%"></i></span></span></button><div class="collection-card-footer"><span>Criada em '+new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(c.createdAt))+'</span><button type="button" data-id="'+esc(c.id)+'" onclick="showCollectionForm(this.dataset.id)">Editar</button></div></article>'}).join('')+'</section>':'<section class="collection-empty-library"><span>✧</span><h3>'+(collections.length?'Nenhuma coleção encontrada':'Sua primeira coleção espera por você')+'</h3><p>'+(collections.length?'Experimente outro termo de busca.':'Crie uma coleção para reunir os livros que tenham algo em comum.')+'</p>'+(collections.length?'':'<button class="primary" type="button" onclick="showCollectionForm()">Criar minha primeira coleção</button>')+'</section>')+'</section>';
 }
+function syncCollectionCardHeightToShelf(){
+ const reference=document.querySelector('#books .shelf-shortcut');
+ if(!reference)return;
+ const height=Math.round(reference.getBoundingClientRect().height);
+ if(!height)return;
+ document.querySelectorAll('#books .collection-card-pro').forEach(card=>{
+  card.style.setProperty('height',height+'px','important');
+  card.style.setProperty('min-height',height+'px','important');
+  card.style.setProperty('max-height',height+'px','important');
+  const open=card.querySelector('.collection-card-open');
+  const footer=card.querySelector('.collection-card-footer');
+  const footerHeight=footer?Math.ceil(footer.getBoundingClientRect().height):42;
+  if(open){
+   open.style.setProperty('height',(height-footerHeight)+'px','important');
+   open.style.setProperty('min-height',(height-footerHeight)+'px','important');
+   open.style.setProperty('max-height',(height-footerHeight)+'px','important');
+  }
+ });
+}
 function renderShelfCarousels(list){
  const statuses=['Lendo','Lido','Quero ler','Favoritos','Abandonado','Pausado'];
  const all=[...books],total=all.length,reading=all.filter(b=>b.status==='Lendo').length,finished=all.filter(b=>b.status==='Lido').length,tbr=all.filter(b=>b.status==='Quero ler').length;
@@ -2800,6 +2838,7 @@ function renderShelfCarousels(list){
    shelfShortcutCard('Pausado','Pausado',all.filter(b=>b.status==='Pausado'),'Ⅱ')
   ].join('');
   $('#books').innerHTML=overview+'<button type="button" class="secondary shelf-register-button" onclick="document.querySelector(\'#addBtn\').click()">＋ Registrar um livro</button><nav class="shelf-page-shortcuts" aria-label="Outras áreas da estante"><button type="button" onclick="document.querySelector(\'#shelfCategories [data-page=autores]\').click()">Autores</button><button type="button" onclick="document.querySelector(\'#shelfCategories [data-page=series]\').click()">Séries</button><button type="button" onclick="document.querySelector(\'#shelfCategories [data-page=generos]\').click()">Gêneros</button><button type="button" onclick="document.querySelector(\'#shelfCategories [data-page=compras]\').click()">Lista de compras</button></nav><section class="shelf-shortcuts-section"><div class="shelf-shortcuts-grid">'+cards+'</div></section>'+renderCollectionsInShelf();
+  syncCollectionCardHeightToShelf();
   return;
  }
  const isFavorite=shelfCategoryOpen==='Favoritos';
