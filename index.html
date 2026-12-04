@@ -2589,19 +2589,33 @@ body.month-book-open{overflow:hidden}
 .group-genre .group-icon svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .group-genre .group-icon svg path,.group-genre .group-icon svg circle,.group-genre .group-icon svg ellipse{vector-effect:non-scaling-stroke}
 
-.book-format-chart-layout{display:grid;grid-template-columns:minmax(140px,190px) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,34px);padding:14px 4px 4px}
-.book-format-donut{width:min(100%,184px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;margin:auto}
-.book-format-donut:before{content:"";position:absolute;inset:17%;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.book-format-donut>div{position:relative;z-index:1;text-align:center;display:grid;gap:2px}
-.book-format-donut strong{font:29px Georgia,serif;color:var(--text)}
-.book-format-donut span{font-size:10px;color:var(--muted)}
-.book-format-legend{display:grid;gap:2px;min-width:0}
-.book-format-legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.book-format-panel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 48%),var(--surface)}
+.book-format-panel:after{content:"✧";position:absolute;right:18px;top:7px;color:color-mix(in srgb,var(--accent) 13%,transparent);font:74px Georgia;pointer-events:none;z-index:-1}
+.book-format-panel .data-panel-heading{align-items:center}
+.book-format-panel .data-panel-heading h3{font:25px Georgia,serif;letter-spacing:-.35px}
+.book-format-chart-layout{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,42px);padding:22px 8px 14px}
+.book-format-donut-wrap{display:grid;justify-items:center;gap:11px}
+.book-format-donut{width:min(100%,210px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;margin:auto;filter:drop-shadow(0 9px 18px #0002);transform:rotate(-90deg)}
+.book-format-donut:before{content:"";position:absolute;inset:15%;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.book-format-donut:after{content:"";position:absolute;inset:3%;border:1px solid color-mix(in srgb,var(--text) 7%,transparent);border-radius:50%}
+.book-format-donut>div{position:relative;z-index:1;text-align:center;display:grid;gap:0;transform:rotate(90deg)}
+.book-format-donut strong{font:42px/.98 Georgia,serif;color:var(--text);font-variant-numeric:tabular-nums}
+.book-format-donut span{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.book-format-caption{font-size:10px;color:var(--muted);letter-spacing:.4px}
+.book-format-legend{display:grid;gap:0;min-width:0}
+.book-format-legend-row{display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);font-size:12px}
 .book-format-legend-row:last-child{border:0}
-.book-format-swatch{width:9px;height:9px;border-radius:50%;background:var(--format-color)}
-.book-format-legend-row strong{color:var(--text);font-weight:650}
-.book-format-legend-row small{color:var(--muted);font-size:10px;min-width:32px;text-align:right}
-@media(max-width:420px){.book-format-chart-layout{grid-template-columns:112px minmax(0,1fr);gap:14px}.book-format-legend-row{gap:6px;font-size:11px}.book-format-donut strong{font-size:24px}}
+.book-format-swatch{width:10px;height:10px;border-radius:4px;background:var(--format-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--format-color) 13%,transparent)}
+.book-format-legend-copy{display:grid;gap:6px;min-width:0}
+.book-format-legend-copy>span{overflow-wrap:anywhere;color:var(--text);font-weight:600}
+.book-format-track{height:4px;background:var(--surface3);border-radius:9px;overflow:hidden}
+.book-format-track i{display:block;height:100%;width:var(--format-share);background:var(--format-color);border-radius:9px}
+.book-format-value{display:grid;justify-items:end;gap:1px}
+.book-format-value strong{color:var(--text);font:19px Georgia,serif;font-variant-numeric:tabular-nums}
+.book-format-value small{color:var(--muted);font-size:10px}
+.book-format-empty{display:grid;place-items:center;min-height:150px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:560px){.book-format-chart-layout{grid-template-columns:1fr;gap:18px;padding:18px 2px 8px}.book-format-donut{width:min(64vw,190px)}.book-format-legend{width:100%}.book-format-panel .data-panel-heading h3{font-size:23px}.book-format-donut strong{font-size:38px}}
+@media(min-width:561px) and (max-width:760px){.book-format-chart-layout{grid-template-columns:155px minmax(0,1fr);gap:18px}.book-format-donut{width:155px}.book-format-donut strong{font-size:34px}}
 </style>
 </head>
 <body>
@@ -3225,10 +3239,10 @@ function renderDataOverview(){
  const wishlistPublishers=wishlistBreakdown('publisher'),wishlistFormats=wishlistBreakdown('format');
  const formatCounts=new Map();books.forEach(book=>{const value=String(book.format||'').trim()||'Não informado';formatCounts.set(value,(formatCounts.get(value)||0)+1)});
  const formatEntries=[...formatCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
- const formatColors=['#8b789d','#c49aa7','#78958c','#c6a66b','#8298b5','#b47f70'];
+ const formatColors=['#9aab8d','#c99da2','#8da9a0','#c4a66e','#8fa3bd','#bd8e79','#a69bb7','#9b9b8a'];
  let formatOffset=0;const formatStops=formatEntries.map(([name,count],index)=>{const start=formatOffset;formatOffset+=count/Math.max(1,total)*100;return formatColors[index%formatColors.length]+' '+start.toFixed(2)+'% '+formatOffset.toFixed(2)+'%'}).join(',');
- const formatLegend=formatEntries.length?formatEntries.map(([name,count],index)=>'<div class="book-format-legend-row"><span class="book-format-swatch" style="--format-color:'+formatColors[index%formatColors.length]+'"></span><span>'+esc(name)+'</span><strong>'+count+'</strong><small>'+Math.round(count/Math.max(1,total)*100)+'%</small></div>').join(''):'<p class="data-muted">Cadastre livros para visualizar os formatos.</p>';
- const formatHtml='<section class="data-panel book-format-panel"><div class="data-panel-heading"><div><span class="eyebrow">SEUS LIVROS REGISTRADOS</span><h3>Formatos do acervo</h3></div><span class="data-panel-total">'+total+' '+(total===1?'livro':'livros')+'</span></div><div class="book-format-chart-layout"><div class="book-format-donut" style="background:'+(formatEntries.length?'conic-gradient('+formatStops+')':'var(--surface3)')+'"><div><strong>'+total+'</strong><span>livros</span></div></div><div class="book-format-legend">'+formatLegend+'</div></div><p class="data-chart-note">Distribuição de todos os livros registrados, incluindo os que ainda não têm formato informado. O gráfico acompanha automaticamente os cadastros e as edições.</p></section>';
+ const formatLegend=formatEntries.length?formatEntries.map(([name,count],index)=>{const share=count/Math.max(1,total)*100;return '<div class="book-format-legend-row"><span class="book-format-swatch" style="--format-color:'+formatColors[index%formatColors.length]+'"></span><div class="book-format-legend-copy"><span>'+esc(name)+'</span><div class="book-format-track"><i style="--format-share:'+share.toFixed(2)+'%;--format-color:'+formatColors[index%formatColors.length]+'"></i></div></div><div class="book-format-value"><strong>'+count+'</strong><small>'+share.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%</small></div></div>'}).join(''):'<div class="book-format-empty">Sua distribuição de formatos aparecerá aqui<br>quando você cadastrar o primeiro livro.</div>';
+ const formatHtml='<section class="data-panel book-format-panel"><div class="data-panel-heading"><div><span class="eyebrow">SEUS LIVROS REGISTRADOS</span><h3>Formatos do acervo</h3></div><span class="data-panel-total">'+formatEntries.length+' '+(formatEntries.length===1?'formato':'formatos')+'</span></div><div class="book-format-chart-layout"><div class="book-format-donut-wrap"><div class="book-format-donut" role="img" aria-label="Gráfico de rosca com '+formatEntries.length+' formatos e '+total+' livros" style="background:'+(formatEntries.length?'conic-gradient('+formatStops+')':'var(--surface3)')+'"><div><strong>'+total+'</strong><span>livros</span></div></div><span class="book-format-caption">NO SEU ACERVO</span></div><div class="book-format-legend">'+formatLegend+'</div></div><p class="data-chart-note">Cada segmento representa a participação de um formato no acervo. Os livros sem formato informado também entram na contagem.</p></section>';
 
  const wishlistRows=entries=>entries.length?entries.map(([name,count])=>'<div class="data-ranking-row"><span>'+esc(name)+'</span><strong>'+count+'</strong></div>').join(''):'<p class="data-muted">Nenhuma informação cadastrada ainda.</p>';
  const wishlistHtml='<section class="data-panel wishlist-data-panel"><div class="data-panel-heading"><div><span class="eyebrow">LISTA DE DESEJOS</span><h3>Seus próximos livros</h3></div><span class="data-panel-total">'+wishlistTotal+' '+(wishlistTotal===1?'livro':'livros')+'</span></div><div class="data-stat-grid"><article class="data-stat"><span>Livros na lista</span><strong>'+wishlistTotal+'</strong><small>Total geral de desejos</small></article><article class="data-stat"><span>Livros comprados</span><strong>'+wishlistBought+'</strong><small>Já adquiridos</small></article><article class="data-stat"><span>A comprar</span><strong>'+wishlistPending+'</strong><small>Ainda na lista</small></article></div><div class="data-ranking-grid"><section><span class="eyebrow">EDITORAS</span><h3>Editoras dos livros desejados</h3>'+wishlistRows(wishlistPublishers)+'</section><section><span class="eyebrow">FORMATOS</span><h3>Formatos dos livros</h3>'+wishlistRows(wishlistFormats)+'</section></div><p class="data-chart-note">As editoras e os formatos são contabilizados conforme as informações preenchidas em cada livro da lista de desejos.</p></section>';
