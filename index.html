@@ -1654,7 +1654,7 @@ body.month-book-open{overflow:hidden}
 }
 #bookForm #formTitle{font:500 clamp(25px,4vw,32px)/1.15 Georgia,serif;letter-spacing:-.45px;margin:0 0 7px;color:var(--text)}
 #bookForm .dialog-intro{font-size:13px;line-height:1.55;margin:0 0 24px;color:var(--muted)}
-#bookForm .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+#bookForm .fields{display:flex;flex-direction:column;gap:0}
 #bookForm .fields>label{display:grid;align-content:start;gap:8px;min-width:0;color:var(--text);font-size:13px;font-weight:650;letter-spacing:.005em}
 #bookForm .fields>label.wide{grid-column:1/-1}
 #bookForm .fields input:not([type=file]):not([type=hidden]),
@@ -1670,9 +1670,20 @@ body.month-book-open{overflow:hidden}
 #bookForm .fields input:focus,#bookForm .fields select:focus,#bookForm .fields textarea:focus{
  border-color:var(--accent);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 19%,transparent)
 }
-#bookForm .fields>label:first-child>div:first-of-type{
- display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:9px!important;align-items:stretch
-}
+#bookForm .book-form-section{padding:19px 0;border-bottom:1px solid var(--line)}
+#bookForm .book-form-section:first-child{padding-top:0}
+#bookForm .book-form-section:last-child{border-bottom:0;padding-bottom:4px}
+#bookForm .book-form-section-title{margin:0 0 14px;color:var(--text);font:500 19px/1.25 Georgia,serif;letter-spacing:-.2px}
+#bookForm .book-form-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 13px;align-items:start}
+#bookForm .book-form-section-grid>label{display:grid;align-content:start;gap:7px;min-width:0;color:var(--text);font-size:12px;font-weight:650}
+#bookForm .book-form-section-grid>label.wide,#bookForm .book-form-section-note.wide{grid-column:1/-1}
+#bookForm .book-form-section-grid .hint{line-height:1.5}
+#bookForm .book-form-section-note{padding:4px 0 0}
+#bookForm .book-form-section-note .hint{margin:6px 0 0}
+#bookForm .isbn-lookup-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:stretch}
+#bookForm .isbn-lookup-row button{min-height:56px;padding:11px 16px;border-radius:15px;white-space:nowrap;font-size:13px}
+#bookForm .isbn-lookup-row input{min-width:0;min-height:56px}
+#bookForm .isbn-scanner{grid-column:1/-1}
 #bookForm #isbnLookup{min-width:0;min-height:56px}
 #bookForm #lookupBtn,#bookForm #scanISBNBtn{
  min-height:56px;padding:11px 17px;border-radius:15px;white-space:nowrap;font-size:13px
@@ -1698,12 +1709,19 @@ body.month-book-open{overflow:hidden}
  #bookForm.dialog{width:100%;max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:19px 16px;border-radius:21px}
  #bookForm #formTitle{font-size:26px}
  #bookForm .dialog-intro{font-size:12px;margin-bottom:20px}
- #bookForm .fields{gap:15px}
+ #bookForm .fields{gap:0}
+ #bookForm .book-form-section{padding:16px 0}
+ #bookForm .book-form-section-title{font-size:18px;margin-bottom:12px}
+ #bookForm .book-form-section-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ #bookForm .book-form-section-grid>label.wide,#bookForm .book-form-section-note.wide{grid-column:auto}
+ #bookForm .isbn-lookup-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #bookForm .isbn-lookup-row input{grid-column:1/-1}
+ #bookForm .isbn-lookup-row button{width:100%;min-width:0;min-height:49px;padding:10px 8px;font-size:12px}
  #bookForm .fields>label{font-size:12px;gap:7px}
  #bookForm .fields input:not([type=file]):not([type=hidden]),#bookForm .fields select,#bookForm .fields textarea{min-height:52px;padding:13px 14px;font-size:14px;border-radius:14px}
- #bookForm .fields>label:first-child>div:first-of-type{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px!important}
- #bookForm #isbnLookup{grid-column:1/-1}
- #bookForm #lookupBtn,#bookForm #scanISBNBtn{min-width:0;width:100%;min-height:50px;padding:10px 8px;font-size:12px}
+ #bookForm .isbn-lookup-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #bookForm .isbn-lookup-row input{grid-column:1/-1}
+ #bookForm .isbn-lookup-row button{min-width:0;width:100%;min-height:50px;padding:10px 8px;font-size:12px}
  #bookForm .cover-picker-actions{grid-template-columns:1fr}
  #bookForm .formfoot{margin:20px -16px -19px;padding:12px 16px max(12px,env(safe-area-inset-bottom));gap:8px}
  #bookForm .formfoot button{min-height:46px;padding:10px 13px;font-size:12px}
@@ -2749,21 +2767,58 @@ body.month-book-open{overflow:hidden}
  </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><form class="dialog" id="bookForm"><h2 id="formTitle">Adicionar à estante</h2><p class="dialog-intro">Preencha o que souber. Você pode completar os detalhes depois.</p><div class="fields">
+<section class="book-form-section" aria-labelledby="bookSectionIdentity">
+<h3 class="book-form-section-title" id="bookSectionIdentity">Identificação do livro</h3>
+<div class="book-form-section-grid">
 <label class="wide">Buscar pelo código de barras (ISBN-13 / EAN-13)
-<div style="display:flex;gap:7px;flex-wrap:wrap"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13" style="flex:1;min-width:0"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="primary" id="scanISBNBtn">▣ Ler com câmera</button></div>
+<div class="isbn-lookup-row"><input id="isbnLookup" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="Ex.: 9788530600000" aria-label="Código de barras ISBN-13"><button type="button" class="secondary" id="lookupBtn">Buscar</button><button type="button" class="primary" id="scanISBNBtn">▣ Ler com câmera</button></div>
 <div id="isbnScanner" class="isbn-scanner hidden"><video id="isbnVideo" playsinline muted></video><p id="scannerStatus" class="hint">Aponte a câmera para o código de barras na parte de trás do livro.</p><button type="button" class="quiet" id="stopScannerBtn">Fechar câmera</button></div>
 </label>
-<label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label><label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
-<label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label><label>Gênero literário<input name="genre" list="bookGenreOptions" maxlength="70" placeholder="Escolha ou digite um gênero..."><datalist id="bookGenreOptions"><option value="Romance"><option value="Fantasia"><option value="Ficção científica"><option value="Suspense"><option value="Terror"><option value="Distopia"><option value="Aventura"><option value="Biografia e autobiografia"><option value="Desenvolvimento pessoal"><option value="Autoajuda"><option value="Ensaios e crônicas"><option value="Livros técnicos e acadêmicos"><option value="Religioso e espiritualidade"></datalist></label>
-<label>Série / coleção<input name="series" maxlength="110" placeholder="Ex.: Os Bridgertons"></label><label>Ordem na série<input name="seriesOrder" type="number" min="0" max="999" placeholder="Ex.: 2"></label>
-<label>Status<select name="status"><option>Quero ler</option><option>Lendo</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select></label><label>Formato<select name="format"><option value="">Não informado</option><option>Físico</option><option>E-book</option><option>Audiolivro</option></select></label>
-<label>Total de páginas<input name="pages" type="number" min="0" max="100000" placeholder="Ex.: 320"></label><label>Páginas lidas<input name="pagesRead" type="number" min="0" max="100000" placeholder="Ex.: 85"></label>
-<label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,5"></label><label>Ano da leitura<input name="yearRead" type="number" min="1900" max="2100" placeholder="Preencha ao começar/concluir"></label>
-<div class="wide"><span class="eyebrow">DATAS DA LEITURA</span><p class="hint">Você pode informar as datas manualmente. Elas terão prioridade na linha do tempo. Se deixar algum campo vazio, o aplicativo tentará identificar a data pelos seus registros de leitura.</p></div><label>Data de início<input name="startDate" type="date"><small class="hint">Quando você começou a ler este livro.</small></label><label>Data de conclusão<input name="finishDate" type="date"><small class="hint">Quando terminou a leitura. Pode deixar em branco enquanto estiver lendo.</small></label>
-<label>Editora<input name="publisher" maxlength="90" placeholder="Editora"></label><label>Idioma<input name="language" maxlength="40" placeholder="Português, inglês..."></label><label>Data de publicação<input name="publishedDate" maxlength="30" placeholder="Ex.: 2024"></label><label class="wide">Sinopse<textarea name="description" rows="3" maxlength="3000" placeholder="Sinopse do livro..."></textarea></label>
-<label class="wide">Imagem da capa<div class="cover-picker-actions"><button type="button" class="secondary" id="chooseCoverGallery">▧ Escolher da galeria</button><button type="button" class="secondary" id="chooseCoverFiles">▤ Procurar em arquivos ou documentos</button></div><input id="coverFile" type="file" accept="image/*" hidden><input id="coverDocumentFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" hidden><small class="hint">Você pode selecionar uma imagem da galeria ou procurar a capa em Downloads, Arquivos e outros documentos do celular. A imagem será guardada junto ao livro.</small><img id="coverPreview" class="cover hidden" alt="Prévia da capa" style="width:112px;height:158px;object-fit:contain"><input name="coverData" type="hidden"></label><label class="wide">Link da capa (opcional)<input name="cover" type="url" placeholder="https://..."></label>
+<label class="wide">Título do livro *<input name="title" required maxlength="140" placeholder="Nome do livro"></label>
+<label class="wide">ISBN-13<input name="isbn" inputmode="numeric" maxlength="17" placeholder="Será preenchido pela busca"></label>
+<label>Autora / autor<input name="author" maxlength="110" placeholder="Quem escreveu?"></label>
+<label>Gênero literário<input name="genre" list="bookGenreOptions" maxlength="70" placeholder="Escolha ou digite um gênero..."><datalist id="bookGenreOptions"><option value="Romance"><option value="Fantasia"><option value="Ficção científica"><option value="Suspense"><option value="Terror"><option value="Distopia"><option value="Aventura"><option value="Biografia e autobiografia"><option value="Desenvolvimento pessoal"><option value="Autoajuda"><option value="Ensaios e crônicas"><option value="Livros técnicos e acadêmicos"><option value="Religioso e espiritualidade"></datalist></label>
+<label>Série / coleção<input name="series" maxlength="110" placeholder="Ex.: Os Bridgertons"></label>
+<label>Ordem na série<input name="seriesOrder" type="number" min="0" max="999" placeholder="Ex.: 2"></label>
+</div>
+</section>
+<section class="book-form-section" aria-labelledby="bookSectionReading">
+<h3 class="book-form-section-title" id="bookSectionReading">Informações da leitura</h3>
+<div class="book-form-section-grid">
+<label>Status<select name="status"><option>Quero ler</option><option>Lendo</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select></label>
+<label>Formato<select name="format"><option value="">Não informado</option><option>Físico</option><option>E-book</option><option>Audiolivro</option></select></label>
+<label>Total de páginas<input name="pages" type="number" min="0" max="100000" placeholder="Ex.: 320"></label>
+<label>Páginas lidas<input name="pagesRead" type="number" min="0" max="100000" placeholder="Ex.: 85"></label>
+<label>Avaliação (0 a 5)<input name="rating" type="number" min="0" max="5" step=".1" placeholder="Ex.: 4,5"></label>
+<label>Ano da leitura<input name="yearRead" type="number" min="1900" max="2100" placeholder="Preencha ao começar/concluir"></label>
+<div class="book-form-section-note wide"><span class="eyebrow">DATAS DA LEITURA</span><p class="hint">Você pode informar as datas manualmente. Elas terão prioridade na linha do tempo. Se deixar algum campo vazio, o aplicativo tentará identificar a data pelos seus registros de leitura.</p></div>
+<label>Data de início<input name="startDate" type="date"><small class="hint">Quando você começou a ler este livro.</small></label>
+<label>Data de conclusão<input name="finishDate" type="date"><small class="hint">Quando terminou a leitura. Pode deixar em branco enquanto estiver lendo.</small></label>
+</div>
+</section>
+<section class="book-form-section" aria-labelledby="bookSectionPublishing">
+<h3 class="book-form-section-title" id="bookSectionPublishing">Detalhes editoriais</h3>
+<div class="book-form-section-grid">
+<label>Editora<input name="publisher" maxlength="90" placeholder="Editora"></label>
+<label>Idioma<input name="language" maxlength="40" placeholder="Português, inglês..."></label>
+<label>Data de publicação<input name="publishedDate" maxlength="30" placeholder="Ex.: 2024"></label>
+<label class="wide">Sinopse<textarea name="description" rows="3" maxlength="3000" placeholder="Sinopse do livro..."></textarea></label>
+</div>
+</section>
+<section class="book-form-section" aria-labelledby="bookSectionCover">
+<h3 class="book-form-section-title" id="bookSectionCover">Capa do livro</h3>
+<div class="book-form-section-grid">
+<label class="wide">Imagem da capa<div class="cover-picker-actions"><button type="button" class="secondary" id="chooseCoverGallery">▧ Escolher da galeria</button><button type="button" class="secondary" id="chooseCoverFiles">▤ Procurar em arquivos ou documentos</button></div><input id="coverFile" type="file" accept="image/*" hidden><input id="coverDocumentFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" hidden><small class="hint">Você pode selecionar uma imagem da galeria ou procurar a capa em Downloads, Arquivos e outros documentos do celular. A imagem será guardada junto ao livro.</small><img id="coverPreview" class="cover hidden" alt="Prévia da capa" style="width:112px;height:158px;object-fit:contain"><input name="coverData" type="hidden"></label>
+<label class="wide">Link da capa (opcional)<input name="cover" type="url" placeholder="https://..."></label>
+</div>
+</section>
+<section class="book-form-section" aria-labelledby="bookSectionNotes">
+<h3 class="book-form-section-title" id="bookSectionNotes">Anotações pessoais</h3>
+<div class="book-form-section-grid">
 <label class="wide">Minha frase favorita<textarea name="quote" rows="2" maxlength="500" placeholder="Um trecho que quero guardar..."></textarea></label>
 <label class="wide">Minhas anotações<textarea name="notes" rows="3" maxlength="1800" placeholder="Impressões, personagens, comentários..."></textarea></label>
+</div>
+</section>
 </div><label class="checkrow"><input name="favorite" type="checkbox"> Guardar nos meus favoritos ♡</label><p class="hint">O progresso é calculado automaticamente pelas páginas lidas. Marcar como lido completa o progresso.</p><div class="formfoot"><button type="button" class="quiet" id="cancel">Cancelar</button><div><button type="button" class="dangerbtn hidden" id="deleteFromForm">Excluir</button><button type="submit" class="primary">Salvar livro</button></div></div></form></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js" crossorigin="anonymous"></script>
