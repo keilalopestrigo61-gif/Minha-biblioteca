@@ -2682,6 +2682,25 @@ body.month-book-open{overflow:hidden}
 #offensiveMonthSummaryBtn{min-height:32px!important;padding:6px 13px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;font-size:11px!important;font-weight:600!important;letter-spacing:.2px!important;}
 #offensiveMonthSummaryBtn:active{background:var(--surface2)!important;color:var(--text)!important;}
 </style>
+
+<style>
+/* Grade mensal realmente compacta em telas de celular */
+#offensiveCalendar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:70px!important;grid-auto-flow:row!important;align-content:start!important;align-items:stretch!important;gap:4px!important;height:auto!important;min-height:0!important;max-height:none!important;}
+#offensiveCalendar .offensive-day{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;width:100%!important;height:70px!important;min-height:70px!important;max-height:70px!important;aspect-ratio:auto!important;padding:3px 2px!important;overflow:hidden!important;}
+#offensiveCalendar .offensive-day-number{height:14px!important;min-height:14px!important;flex:0 0 14px!important;font-size:10px!important;line-height:14px!important;}
+#offensiveCalendar .offensive-day-covers{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 auto!important;width:100%!important;height:44px!important;min-height:0!important;overflow:hidden!important;}
+#offensiveCalendar .offensive-day-covers img{width:calc(50% - 2px)!important;max-width:22px!important;height:42px!important;max-height:42px!important;object-fit:contain!important;}
+#offensiveCalendar .offensive-day-covers img:only-child{width:32px!important;max-width:32px!important;height:44px!important;max-height:44px!important;}
+#offensiveCalendar .offensive-day-statuses{flex:0 0 4px!important;height:4px!important;margin-top:1px!important;}
+@media(max-width:520px){
+ #offensiveCalendar{grid-auto-rows:66px!important;gap:3px!important;}
+ #offensiveCalendar .offensive-day{height:66px!important;min-height:66px!important;max-height:66px!important;padding:2px 1px!important;gap:1px!important;}
+ #offensiveCalendar .offensive-day-number{height:13px!important;min-height:13px!important;flex-basis:13px!important;font-size:9px!important;line-height:13px!important;}
+ #offensiveCalendar .offensive-day-covers{height:43px!important;}
+ #offensiveCalendar .offensive-day-covers img{height:40px!important;max-height:40px!important;max-width:21px!important;}
+ #offensiveCalendar .offensive-day-covers img:only-child{width:30px!important;max-width:30px!important;height:42px!important;max-height:42px!important;}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
