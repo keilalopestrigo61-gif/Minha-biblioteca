@@ -2617,6 +2617,19 @@ body.month-book-open{overflow:hidden}
 @media(max-width:560px){.book-format-chart-layout{grid-template-columns:1fr;gap:18px;padding:18px 2px 8px}.book-format-donut{width:min(64vw,190px)}.book-format-legend{width:100%}.book-format-panel .data-panel-heading h3{font-size:23px}.book-format-donut strong{font-size:38px}}
 @media(min-width:561px) and (max-width:760px){.book-format-chart-layout{grid-template-columns:155px minmax(0,1fr);gap:18px}.book-format-donut{width:155px}.book-format-donut strong{font-size:34px}}
 .reading-completion-duration{color:var(--accent);font-weight:750}.reading-completion-duration{display:block;margin-top:2px;font-size:11px}</style>
+<style>
+/* Capas dos livros nos dias ativos da Ofensiva Literária */
+.offensive-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;overflow:hidden;padding:3px}
+.offensive-day-number{position:relative;z-index:1;display:grid;place-items:center;min-width:16px;height:15px;padding:0 3px;border-radius:5px;font-size:10px;line-height:1;color:inherit;background:transparent}
+.offensive-day-covers{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:calc(100% - 14px);min-height:0;overflow:hidden}
+.offensive-day-covers img{display:block;width:clamp(12px,38%,25px);height:100%;max-height:31px;object-fit:cover;border-radius:2px;box-shadow:0 1px 3px #0004}
+.offensive-day-more{font-size:8px;font-weight:800;line-height:1;color:var(--text)}
+.offensive-day.has-covers{background:var(--surface2);border-color:var(--line);color:var(--text)}
+.offensive-day.has-covers.done{background:var(--accent2);border-color:var(--accent);color:var(--accentText)}
+.offensive-day.has-covers .offensive-day-number{background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text)}
+.offensive-day.has-covers.done .offensive-day-number{background:var(--accent);color:var(--accentText)}
+@media(max-width:520px){.offensive-day{gap:1px;padding:2px}.offensive-day-covers img{max-height:27px}.offensive-day-number{height:14px;font-size:9px}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
@@ -3001,8 +3014,22 @@ function updateOffensiveCard(){
  if(prev)prev.onclick=()=>changeOffensiveCalendarMonth(-1);
  if(next){next.disabled=monthPrefix>=currentMonth;next.onclick=()=>changeOffensiveCalendarMonth(1)}
  if(todayButton){todayButton.hidden=monthPrefix===currentMonth;todayButton.onclick=()=>{offensiveCalendarMonth=currentMonth;updateOffensiveCard()}}
+ const dayBooks=new Map();
+ books.forEach(book=>(book.progressHistory||[]).forEach(entry=>{
+  if(!entry||!/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))||!entry.date.startsWith(monthPrefix))return;
+  if(!dayBooks.has(entry.date))dayBooks.set(entry.date,[]);
+  const list=dayBooks.get(entry.date);
+  if(!list.some(item=>item.id===book.id))list.push({id:book.id,title:book.title,cover:book.coverData||book.cover||''});
+ }));
  const cells=Array(offset).fill('<span class="offensive-day blank" aria-hidden="true"></span>');
- for(let day=1;day<=total;day++){const key=monthPrefix+'-'+String(day).padStart(2,'0'),classes=['offensive-day'];if(set.has(key))classes.push('done');if(key===todayKey)classes.push('today');cells.push('<button type="button" class="'+classes.join(' ')+'" data-offensive-date="'+key+'" aria-label="'+day+' de '+monthLabel+(set.has(key)?', com leitura registrada':'')+'">'+day+'</button>')}
+ for(let day=1;day<=total;day++){
+  const key=monthPrefix+'-'+String(day).padStart(2,'0'),classes=['offensive-day'],items=dayBooks.get(key)||[];
+  if(set.has(key))classes.push('done');if(key===todayKey)classes.push('today');if(items.some(item=>item.cover))classes.push('has-covers');
+  const covers=items.filter(item=>item.cover),visible=covers.slice(0,2);
+  const coverMarkup=visible.length?'<span class="offensive-day-covers">'+visible.map(item=>'<img src="'+esc(item.cover)+'" alt="" loading="lazy" decoding="async">').join('')+(covers.length>2?'<span class="offensive-day-more">+'+(covers.length-2)+'</span>':'')+'</span>':'';
+  const label=items.length?items.map(item=>item.title).join(', '):'';
+  cells.push('<button type="button" class="'+classes.join(' ')+'" data-offensive-date="'+key+'" aria-label="'+day+' de '+monthLabel+(set.has(key)?', com leitura registrada':'')+(label?', livros: '+esc(label):'')+'">'+coverMarkup+'<span class="offensive-day-number">'+day+'</span></button>');
+ }
  calendar.innerHTML=cells.join('');
  calendar.querySelectorAll('[data-offensive-date]').forEach(button=>button.addEventListener('click',()=>{calendar.querySelectorAll('.offensive-day.selected').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');showOffensiveDay(button.dataset.offensiveDate)}));
 }
