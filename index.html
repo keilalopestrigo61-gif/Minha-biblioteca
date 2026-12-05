@@ -2659,6 +2659,22 @@ body.month-book-open{overflow:hidden}
 .offensive-day.has-covers.done .offensive-day-number{background:var(--accent);color:var(--accentText)}
 @media(max-width:520px){.offensive-day{gap:1px;padding:2px}.offensive-day-covers img{max-height:27px}.offensive-day-number{height:14px;font-size:9px}}
 </style>
+
+<style>
+/* Ajustes finais do calendário da Ofensiva após validação em tela móvel */
+.offensive-calendar{align-content:start!important;grid-auto-rows:96px!important;height:auto!important;min-height:0!important;}
+.offensive-day{height:96px!important;min-height:96px!important;aspect-ratio:auto!important;}
+.offensive-day-covers{height:58px!important;flex:0 0 58px!important;min-height:58px!important;}
+.offensive-day-covers img{width:calc(50% - 2px)!important;max-width:46px!important;height:56px!important;max-height:56px!important;object-fit:contain!important;}
+.offensive-day-number{height:17px!important;min-height:17px!important;flex:0 0 17px!important;font-size:11px!important;}
+@media(max-width:520px){
+ .offensive-calendar{grid-auto-rows:82px!important;row-gap:5px!important;}
+ .offensive-day{height:82px!important;min-height:82px!important;padding:4px 2px!important;gap:3px!important;}
+ .offensive-day-covers{height:49px!important;flex:0 0 49px!important;min-height:49px!important;}
+ .offensive-day-covers img{width:calc(50% - 1px)!important;max-width:40px!important;height:47px!important;max-height:47px!important;}
+ .offensive-day-number{height:16px!important;min-height:16px!important;flex:0 0 16px!important;font-size:10px!important;}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
