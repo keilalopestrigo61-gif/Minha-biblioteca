@@ -3054,7 +3054,9 @@ function updateOffensiveCard(){
   const key=monthPrefix+'-'+String(day).padStart(2,'0'),classes=['offensive-day'],items=dayBooks.get(key)||[];
   if(set.has(key))classes.push('done');if(key===todayKey)classes.push('today');if(items.some(item=>item.cover))classes.push('has-covers');
   const covers=items.filter(item=>item.cover),visible=covers.slice(0,2);
-  const coverMarkup=visible.length?'<span class="offensive-day-covers">'+visible.map(item=>'<img src="'+esc(item.cover)+'" alt="" loading="lazy" decoding="async">').join('')+(covers.length>2?'<span class="offensive-day-more">+'+(covers.length-2)+'</span>':'')+'</span>':'';\n  const statusTypes=[...new Set(items.map(item=>item.status==='Lido'?'done':item.status==='Lendo'?'reading':'started'))];\n  const statusMarkup=statusTypes.length?'<span class="offensive-day-statuses">'+statusTypes.map(type=>'<i class="offensive-status-'+type+'"></i>').join('')+'</span>':'';
+  const coverMarkup=visible.length?'<span class="offensive-day-covers">'+visible.map(item=>'<img src="'+esc(item.cover)+'" alt="" loading="lazy" decoding="async">').join('')+(covers.length>2?'<span class="offensive-day-more">+'+(covers.length-2)+'</span>':'')+'</span>':'';
+  const statusTypes=[...new Set(items.map(item=>item.status==='Lido'?'done':item.status==='Lendo'?'reading':'started'))];
+  const statusMarkup=statusTypes.length?'<span class="offensive-day-statuses">'+statusTypes.map(type=>'<i class="offensive-status-'+type+'"></i>').join('')+'</span>':'';
   const label=items.length?items.map(item=>item.title).join(', '):'';
   cells.push('<button type="button" class="'+classes.join(' ')+'" data-offensive-date="'+key+'" aria-label="'+day+' de '+monthLabel+(set.has(key)?', com leitura registrada':'')+(label?', livros: '+esc(label):'')+'">'+'<span class="offensive-day-number">'+day+'</span>'+coverMarkup+statusMarkup+'</button>');
  }
