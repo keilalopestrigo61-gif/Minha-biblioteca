@@ -2702,6 +2702,50 @@ body.month-book-open{overflow:hidden}
  #offensiveCalendar .offensive-day-covers img{height:40px!important;max-height:40px!important;max-width:21px!important;}
  #offensiveCalendar .offensive-day-covers img:only-child{width:30px!important;max-width:30px!important;height:42px!important;max-height:42px!important;}
 }
+
+/* Correção estrutural do formulário em telas móveis. */
+#modal.open{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow-y:auto!important;
+}
+#bookForm.dialog{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:min(760px,100%)!important;
+ min-width:0!important;
+}
+#bookForm>.fields{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-flow:row!important;
+ width:100%!important;
+ min-width:0!important;
+}
+#bookForm>.fields>label,
+#bookForm>.fields>.wide,
+#bookForm>.checkrow,
+#bookForm>.hint,
+#bookForm>.formfoot{
+ box-sizing:border-box!important;
+ min-width:0!important;
+ width:100%!important;
+}
+#bookForm>.fields>label,
+#bookForm>.fields>.wide{
+ grid-column:1/-1!important;
+}
+#bookForm>.checkrow{display:flex!important;align-items:center!important;flex-wrap:wrap!important}
+#bookForm>.checkrow input{width:20px!important;min-width:20px!important}
+#bookForm>.formfoot{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important}
+@media(max-width:760px){
+ #modal.open{align-items:flex-start!important;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important}
+ #bookForm.dialog{max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto!important;padding:20px 16px!important}
+ #bookForm>.fields{grid-template-columns:minmax(0,1fr)!important}
+ #bookForm>.formfoot{position:sticky;bottom:-20px;background:var(--surface)!important;padding:12px 0 max(12px,env(safe-area-inset-bottom))!important;margin-top:18px!important}
+}
+
 </style>
 </head>
 <body>
