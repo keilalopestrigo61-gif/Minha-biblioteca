@@ -3346,7 +3346,45 @@ function updateHomeSections(){
  const normalizeGenreName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim();
  const genreGroups=new Map();genreCatalog.forEach(name=>genreGroups.set(name,[]));const selectedGenreBooks=homeGenreScope==='all'?books:books.filter(b=>Number(b.yearRead||String(b.finishDate||'').slice(0,4))===homeGenreYear);
  selectedGenreBooks.forEach(book=>String(book.genre||'').split(/[,;|/]+/).map(x=>x.trim()).filter(Boolean).forEach(raw=>{const key=normalizeGenreName(raw),canonical=genreCatalog.find(name=>normalizeGenreName(name)===key)||raw;if(!genreGroups.has(canonical))genreGroups.set(canonical,[]);if(!genreGroups.get(canonical).some(item=>item.id===book.id))genreGroups.get(canonical).push(book)}));
- const genreHost=document.getElementById('homeGenresPreview');if(genreHost){const rows=[...genreGroups.entries()].filter(([,items])=>items.length).sort((a,b)=>genreCatalog.indexOf(a[0])!==-1&&genreCatalog.indexOf(b[0])!==-1?genreCatalog.indexOf(a[0])-genreCatalog.indexOf(b[0]):genreCatalog.indexOf(a[0])!==-1?-1:genreCatalog.indexOf(b[0])!==-1?1:a[0].localeCompare(b[0],'pt-BR'));genreHost.innerHTML=rows.length?rows.map(([name,items])=>'<div class="home-genre-row"><div class="home-genre-row-head"><span class="home-genre-icon" aria-hidden="true"><svg viewBox="0 0 40 40">'+(genrePaths[name]||genrePaths['Fantasia'])+'</svg></span><strong class="home-genre-name">'+esc(name)+'</strong><span class="home-genre-count">'+items.length+' '+(items.length===1?'livro':'livros')+'</span></div><div class="home-genre-cover-grid">'+items.map(book=>'<button type="button" class="home-genre-cover-button" onclick="toggleHomeGenreBook(\''+esc(book.id)+'\')" aria-label="Opções para '+esc(book.title)+'">'+((book.coverData||book.cover)?'<img src="'+esc(book.coverData||book.cover)+'" alt="Capa de '+esc(book.title)+'" loading="lazy">':'<span class="home-genre-cover-placeholder">✧</span>')+'</button>').join('')+'</div>'+items.map(book=>selectedHomeGenreBook===book.id?'<div class="home-genre-book-actions"><button type="button" onclick="updateReadingProgress(\''+esc(book.id)+'\')">Registrar progresso</button><button type="button" onclick="editBook(\''+esc(book.id)+'\')">Detalhes / editar</button><button type="button" data-history-book="'+esc(book.id)+'">Histórico</button><button type="button" onclick="toggleFavorite(\''+esc(book.id)+'\')">'+(book.favorite?'Remover favorito':'Favoritar')+'</button></div>':'').join('')+'</div>').join(''):'<div class="home-genres-empty">Nenhum gênero com livros neste período.</div>'
+ const genreHost=document.getElementById('homeGenresPreview');
+ if(genreHost){
+  const rows=[...genreGroups.entries()].filter(([,items])=>items.length).sort((a,b)=>{
+   const ai=genreCatalog.indexOf(a[0]),bi=genreCatalog.indexOf(b[0]);
+   if(ai!==-1&&bi!==-1)return ai-bi;
+   if(ai!==-1)return -1;
+   if(bi!==-1)return 1;
+   return a[0].localeCompare(b[0],'pt-BR');
+  });
+  genreHost.innerHTML=rows.length?rows.map(([name,items])=>{
+   const covers=items.map(book=>{
+    const cover=book.coverData||book.cover;
+    const visual=cover?'<img src="'+esc(cover)+'" alt="Capa de '+esc(book.title)+'" loading="lazy">':'<span class="home-genre-cover-placeholder">✧</span>';
+    return '<button type="button" class="home-genre-cover-button" data-home-genre-book="'+esc(book.id)+'" aria-label="Opções para '+esc(book.title)+'">'+visual+'</button>';
+   }).join('');
+   const actions=items.map(book=>{
+    if(selectedHomeGenreBook!==book.id)return '';
+    const id=esc(book.id);
+    return '<div class="home-genre-book-actions">'+
+     '<button type="button" data-genre-action="progress" data-book-id="'+id+'">Registrar progresso</button>'+
+     '<button type="button" data-genre-action="edit" data-book-id="'+id+'">Detalhes / editar</button>'+
+     '<button type="button" data-history-book="'+id+'">Histórico</button>'+
+     '<button type="button" data-genre-action="favorite" data-book-id="'+id+'">'+(book.favorite?'Remover favorito':'Favoritar')+'</button>'+
+     '</div>';
+   }).join('');
+   return '<div class="home-genre-row"><div class="home-genre-row-head">'+
+    '<span class="home-genre-icon" aria-hidden="true"><svg viewBox="0 0 40 40">'+(genrePaths[name]||genrePaths['Fantasia'])+'</svg></span>'+
+    '<strong class="home-genre-name">'+esc(name)+'</strong>'+
+    '<span class="home-genre-count">'+items.length+' '+(items.length===1?'livro':'livros')+'</span>'+
+    '</div><div class="home-genre-cover-grid">'+covers+'</div>'+actions+'</div>';
+  }).join(''):'<div class="home-genres-empty">Nenhum gênero com livros neste período.</div>';
+  genreHost.querySelectorAll('[data-home-genre-book]').forEach(button=>button.addEventListener('click',()=>window.toggleHomeGenreBook(button.dataset.homeGenreBook)));
+  genreHost.querySelectorAll('[data-genre-action]').forEach(button=>button.addEventListener('click',()=>{
+   const id=button.dataset.bookId;
+   if(button.dataset.genreAction==='progress')updateReadingProgress(id);
+   else if(button.dataset.genreAction==='edit')editBook(id);
+   else if(button.dataset.genreAction==='favorite')toggleFavorite(id);
+  }));
+ }
  const genreYearButton=document.getElementById('homeGenreYear'),genreAllButton=document.getElementById('homeGenreAll');if(genreYearButton){genreYearButton.textContent=homeGenreYear;genreYearButton.classList.toggle('active',homeGenreScope==='year')}if(genreAllButton)genreAllButton.classList.toggle('active',homeGenreScope==='all');
  const goalCount=document.getElementById('yearReadCount'),average=document.getElementById('yearAverage');
  if(goalCount)goalCount.textContent=String(Number(yearBooks.length))+'/'+String(Number(goal));
