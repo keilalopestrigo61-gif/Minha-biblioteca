@@ -2665,6 +2665,46 @@ body.month-book-open{overflow:hidden}
 .offensive-legend-reading{background:#d9c99a!important;border:0!important}
 .offensive-legend-finished{background:#91b5a7!important;border:0!important}
 @media(max-width:520px){.offensive-calendar-section{padding:12px!important}.offensive-weekdays,.offensive-calendar{gap:3px!important}.offensive-day{height:94px!important;min-height:94px!important;padding:5px 1px 4px!important;border-radius:9px!important}.offensive-day-covers{height:55px!important}.offensive-day-covers img{max-height:54px!important;width:calc(50% - 1px)!important}.offensive-day-number{font-size:10px!important}.offensive-calendar-legend{gap:8px!important;font-size:9px!important}}
+
+/* Ajustes responsivos das capas e do cabeçalho interno das coleções */
+.collection-card-open{grid-template-columns:minmax(88px,.62fr) minmax(0,1.38fr);gap:12px;min-height:148px;padding:11px}
+.collection-art-frame{width:100%;height:128px;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--surface2);display:grid;place-items:center}
+.collection-art-frame .collection-art{width:100%;height:100%;padding:4px;object-fit:contain;background:transparent;border-radius:10px;box-shadow:none}
+.collection-art-frame.large{width:min(100%,112px);height:138px;margin:auto}
+.collection-art-frame.large .collection-art.large{width:100%;height:100%;max-width:none;object-fit:contain;padding:4px}
+.collection-detail-hero{grid-template-columns:minmax(96px,.42fr) minmax(0,1.58fr);gap:16px;padding:16px;border-radius:20px}
+.collection-art.large,.collection-art-placeholder.large{height:138px;min-height:138px;max-width:112px}
+.collection-detail-copy h2{font-size:clamp(23px,4vw,32px);margin:5px 0}
+.collection-detail-copy p{font-size:12px;line-height:1.5;margin:0 0 11px}
+.collection-detail-actions{gap:7px}
+.collection-detail-actions button{padding:8px 10px;font-size:11px}
+.collection-detail-stats{margin:10px 0 20px;gap:8px}
+.collection-detail-stats>div{padding:10px}
+.collection-detail-stats strong{font-size:22px}
+@media(max-width:760px){
+ .collection-card-open{grid-template-columns:92px minmax(0,1fr);gap:11px;min-height:132px;padding:9px}
+ .collection-art-frame{height:112px}
+ .collection-detail-hero{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px}
+ .collection-art-frame.large{width:84px;height:112px}
+ .collection-art.large,.collection-art-placeholder.large{height:112px;min-height:112px;max-width:84px}
+ .collection-detail-copy h2{font-size:23px}
+ .collection-detail-copy p{font-size:10px;line-height:1.45;margin-bottom:9px}
+ .collection-detail-actions{gap:6px}
+ .collection-detail-actions button{padding:7px 8px;font-size:10px}
+ .collection-detail-stats{margin:9px 0 16px;gap:7px}
+ .collection-detail-stats>div{padding:9px 7px}
+ .collection-detail-stats strong{font-size:20px}
+}
+@media(max-width:390px){
+ .collection-card-open{grid-template-columns:82px minmax(0,1fr);gap:9px}
+ .collection-art-frame{height:104px}
+ .collection-detail-hero{grid-template-columns:76px minmax(0,1fr);gap:10px;padding:10px}
+ .collection-art-frame.large{width:72px;height:98px}
+ .collection-art.large,.collection-art-placeholder.large{height:98px;min-height:98px;max-width:72px}
+ .collection-detail-copy h2{font-size:21px}
+ .collection-detail-actions button{padding:6px 7px;font-size:9px}
+}
+
 </style>
 <style>
 /* Capas dos livros nos dias ativos da Ofensiva Literária */
