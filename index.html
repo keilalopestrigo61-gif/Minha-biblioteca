@@ -2721,6 +2721,36 @@ body.month-book-open{overflow:hidden}
  #offensiveCalendar .offensive-day-covers img:only-child{width:30px!important;max-width:30px!important;height:42px!important;max-height:42px!important;}
 }
 </style>
+
+<style id="magic-animations">
+/* Animações mágicas da Minha Biblioteca */
+@keyframes magicRise{from{opacity:0;transform:translate3d(0,13px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes magicPageEnter{from{opacity:.72;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes magicModalEnter{from{opacity:0;transform:translate3d(0,9px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes magicMarkGlow{0%,100%{filter:drop-shadow(0 0 0 transparent);transform:rotate(0deg)}50%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 45%,transparent));transform:rotate(4deg)}}
+@keyframes magicTwinkle{0%,100%{opacity:.35;transform:rotate(0deg) scale(.96)}50%{opacity:.78;transform:rotate(8deg) scale(1.04)}}
+@keyframes magicIconPop{0%{transform:scale(.88)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
+@keyframes magicToastEnter{0%{filter:brightness(.92)}55%{filter:brightness(1.12)}100%{filter:brightness(1)}}
+@keyframes magicParticle{0%{opacity:0;transform:translate3d(0,0,0) scale(.35) rotate(0deg)}18%{opacity:1}100%{opacity:0;transform:translate3d(var(--magic-x),var(--magic-y),0) scale(1.05) rotate(100deg)}}
+.magic-rise{animation:magicRise .42s cubic-bezier(.2,.7,.25,1) both}
+.magic-page-enter{animation:magicPageEnter .32s ease both}
+.magic-particle-layer{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none}
+.magic-particle{position:absolute;left:var(--magic-left);top:var(--magic-top);color:var(--accent);font:18px/1 Georgia,serif;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent);animation:magicParticle .9s ease-out forwards}
+.mark{animation:magicMarkGlow 6s ease-in-out infinite}
+.hero:after{animation:magicTwinkle 5.5s ease-in-out infinite}
+.bottom-nav button.active .nav-icon{animation:magicIconPop .28s ease-out}
+.modal.open>*{animation:magicModalEnter .3s cubic-bezier(.2,.7,.25,1) both}
+.toast.show{animation:magicToastEnter .32s ease-out}
+.reading-emotion-option:has(input:checked) span{animation:magicIconPop .3s ease-out}
+button:active:not(:disabled){transform:scale(.985)}
+.bar span,.goalbar span,.hero-current-progress i,.progress-preview-track span{transition:width .55s cubic-bezier(.2,.7,.25,1)}
+@media(prefers-reduced-motion:reduce){
+ .magic-rise,.magic-page-enter,.mark,.hero:after,.bottom-nav button.active .nav-icon,.modal.open>*,.toast.show,.reading-emotion-option:has(input:checked) span,.magic-particle{animation:none!important}
+ button:active:not(:disabled){transform:none}
+ .bar span,.goalbar span,.hero-current-progress i,.progress-preview-track span{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
@@ -3687,4 +3717,4 @@ applyAppearance();
 
 function migrateReadingJournalToCalendar(){let changed=false;books.forEach(book=>{book.progressHistory=Array.isArray(book.progressHistory)?book.progressHistory:[];book.progressHistory.forEach(event=>{if(event&&/^\d{4}-\d{2}-\d{2}$/.test(String(event.date||'')))recordOffensiveProgress(event.date)});const entries=[...(book.readingJournal||[])].filter(entry=>entry&&/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));let previousPages=0,previousChapters=0;entries.forEach(entry=>{recordOffensiveProgress(entry.date);const pages=entry.pagesRead==null?null:Number(entry.pagesRead),chapters=entry.chaptersRead==null?null:Number(entry.chaptersRead);const linked=book.progressHistory.some(event=>event.journalId===entry.id),sameDay=book.progressHistory.some(event=>event.date===entry.date);if(!linked&&!sameDay&&(pages!==null||chapters!==null)){book.progressHistory.push({date:entry.date,pagesRead:pages===null?null:Math.max(0,pages-previousPages),chaptersRead:chapters===null?null:Math.max(0,chapters-previousChapters),journalId:entry.id||'',createdAt:Number(entry.createdAt)||0,currentPages:pages,currentChapters:chapters});changed=true}if(pages!==null)previousPages=Math.max(previousPages,pages);if(chapters!==null)previousChapters=Math.max(previousChapters,chapters)});});if(changed)save()}
 load();loadCollections();loadPurchases();try{migrateReadingJournalToCalendar()}catch(error){console.error('Falha ao sincronizar calendário. A biblioteca continuará disponível.',error)}try{render()}catch(error){console.error('Falha ao desenhar a tela inicial',error)}loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
-</script><script src="./achievements.js"></script></body></html>
+</script><script src="./achievements.js"></script><script src="./animations.js"></script></body></html>
