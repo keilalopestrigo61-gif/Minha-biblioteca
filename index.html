@@ -3297,7 +3297,7 @@ function updateOffensiveCard(){
  calendar.querySelectorAll('[data-offensive-date]').forEach(button=>button.addEventListener('click',()=>{calendar.querySelectorAll('.offensive-day.selected').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');showOffensiveDay(button.dataset.offensiveDate)}));
 }
 let homeSummaryYear=new Date().getFullYear();
-function editHomeQuote(){const current=safeStorageGet('minhaBibliotecaHomeQuote','Entre páginas, encontro novos mundos.');const next=prompt('Escreva sua frase para a página Início:',current);if(next===null)return;const value=next.trim().slice(0,180);safeStorageSet('minhaBibliotecaHomeQuote',value);const el=document.getElementById('homeQuoteText');if(el)el.textContent=value||'Entre páginas, encontro novos mundos.'}
+function editHomeQuote(){const current=safeStorageGet('minhaBibliotecaHomeQuote','Entre páginas, encontro novos mundos.');const next=prompt('Escreva sua frase para a página Início:',current);if(next===null)return;const value=next.trim().slice(0,180);try{localStorage.setItem('minhaBibliotecaHomeQuote',value)}catch(error){console.warn('Não foi possível salvar a frase',error)}const el=document.getElementById('homeQuoteText');if(el)el.textContent=value||'Entre páginas, encontro novos mundos.'}
 function scrollToHomeSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function updateHomeSections(){
  updateOffensiveCard();
