@@ -71,12 +71,6 @@
       main.classList.add('magic-page-enter');
       main.addEventListener('animationend', () => main.classList.remove('magic-page-enter'), { once: true });
     }
-
-    const completeAction = target.closest('#bookForm button[type="submit"]');
-    if (completeAction) {
-      const status = document.querySelector('#bookForm [name="status"]');
-      if (status && status.value === 'Lido') window.setTimeout(playSparkles, 180);
-    }
   });
 
   document.addEventListener('submit', event => {
