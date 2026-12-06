@@ -2720,6 +2720,46 @@ body.month-book-open{overflow:hidden}
 .reading-history-section>.eyebrow{color:#fff!important}
 button.progress-close,button.offensive-editor-close,button.month-open-close,button.shelf-book-actions-close,button[aria-label="Fechar"],[aria-label="Fechar livro"]{align-self:flex-start;flex:0 0 38px;width:38px;min-width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:20px;line-height:1}
 @media(max-width:480px){.reading-history-book-cover{width:54px;height:78px;flex-basis:54px}.reading-history-book-heading{gap:11px}.reading-history-book-copy h2{font-size:23px}}
+
+/* Painel inicial literário */
+.home-redesign{display:grid;gap:18px;margin:8px 0 26px}
+.home-quote-card,.home-redesign-section{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:17px}
+.home-quote-card{background:linear-gradient(135deg,var(--surface2),var(--surface));}
+.home-quote-top,.home-redesign-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-quote-edit{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);padding:0}
+.home-quote-card>p{font:clamp(21px,5vw,28px) Georgia,serif;line-height:1.35;margin:13px 0 2px;overflow-wrap:anywhere}
+.home-shortcuts h2,.home-redesign-heading h2{font:22px Georgia;margin:3px 0 0}
+.home-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.home-shortcut-grid button{display:grid;justify-items:center;gap:8px;padding:14px 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-size:12px}
+.home-shortcut-grid button span{font-size:20px;color:var(--accent)}
+.home-redesign-section{min-width:0}
+.home-text-link,.home-other-years{border:0;background:transparent;color:var(--accent);padding:6px 0;font-size:11px}
+.home-reading-preview{display:grid;gap:9px;margin-top:13px}
+.home-reading-preview .bookgrid,.home-reading-preview .book-card{min-width:0}
+.home-year-switch{display:flex;align-items:center;gap:10px}
+.home-year-switch button{width:29px;height:29px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);padding:0;font-size:18px}
+.home-year-switch button:disabled{opacity:.3}
+.home-year-switch strong{font-size:12px}
+.home-goal{margin-top:17px}
+.home-goal>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.home-goal>div:first-child span{color:var(--muted)}
+.home-goal-track{height:7px;background:var(--surface3);border-radius:20px;overflow:hidden;margin-top:9px}
+.home-goal-track i{display:block;height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .25s}
+.home-year-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
+.home-year-metrics article{display:grid;gap:5px;padding:12px 8px;background:var(--surface2);border-radius:12px;min-width:0}
+.home-year-metrics article>span{color:var(--accent);font-size:16px}
+.home-year-metrics strong{font-size:19px;overflow-wrap:anywhere}
+.home-year-metrics small{font-size:10px;color:var(--muted)}
+.home-other-years{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.home-achievement-count{font-size:10px;color:var(--muted)}
+.home-achievement-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 5px}
+.home-achievement-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:30px;background:var(--surface2);font-size:11px}
+.home-achievement-chip span{color:var(--accent)}
+.home-genres-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.home-genre-chip{padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:var(--surface2);font-size:11px}
+.home-genre-chip b{color:var(--accent);margin-left:5px}
+.welcome,.dashboard,.year-summary,.home-metrics,.purchase-preview,.home-extras{display:none!important}
+@media(max-width:430px){.home-redesign{gap:14px}.home-quote-card,.home-redesign-section{padding:14px}.home-year-metrics{gap:6px}.home-year-metrics article{padding:10px 7px}.home-year-metrics strong{font-size:17px}}
 </style>
 <style>
 /* Capas dos livros nos dias ativos da Ofensiva Literária */
@@ -2811,6 +2851,14 @@ button:active:not(:disabled){transform:scale(.985)}
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Alterar tema e cores">◐ Tema</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel"><strong>Tema</strong><div class="theme-mode"><button type="button" data-theme-choice="dark">☾ Escuro</button><button type="button" data-theme-choice="light">☀ Claro</button></div><div class="accent-heading">Cor de destaque</div><div class="accent-options" role="group" aria-label="Escolha a cor de destaque"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></div></div></header>
 <main class="shell main">
 <section class="welcome"><div><h2 id="greeting">Sua estante, suas histórias.</h2></div><span class="date-label" id="today"></span></section>
+<section class="home-redesign" id="homeRedesign">
+  <section class="home-quote-card"><div class="home-quote-top"><span class="eyebrow">SEU CANTINHO LITERÁRIO</span><button type="button" class="home-quote-edit" onclick="editHomeQuote()" aria-label="Editar frase">✎</button></div><p id="homeQuoteText">Entre páginas, encontro novos mundos.</p></section>
+  <section class="home-shortcuts"><h2>Atalhos</h2><div class="home-shortcut-grid"><button type="button" onclick="navigateMainMenu('estante')"><span>▤</span>Estante</button><button type="button" onclick="scrollToHomeSection('homeAchievementsPreview')"><span>✧</span>Conquistas</button><button type="button" onclick="navigateMainMenu('compras')"><span>♡</span>Compras</button></div></section>
+  <section class="home-redesign-section"><div class="home-redesign-heading"><div><span class="eyebrow">AGORA</span><h2>Leituras atuais</h2></div><button type="button" class="home-text-link" onclick="navigateMainMenu('estante')">Ver estante ›</button></div><div id="homeReadingPreview" class="home-reading-preview"></div></section>
+  <section class="home-redesign-section home-year-card"><div class="home-redesign-heading"><div><span class="eyebrow">SUA RETROSPECTIVA</span><h2>Resumo do ano</h2></div><div class="home-year-switch"><button type="button" id="homeYearPrev" aria-label="Ano anterior">‹</button><strong id="homeYearLabel"></strong><button type="button" id="homeYearNext" aria-label="Próximo ano">›</button></div></div><div class="home-goal"><div><span>Meta</span><strong id="homeYearGoal">0 / 0 livros</strong></div><div class="home-goal-track"><i id="homeYearGoalBar"></i></div></div><div class="home-year-metrics"><article><span>◷</span><strong id="homeYearPages">0</strong><small>Páginas</small></article><article><span>♡</span><strong id="homeYearFavorites">0</strong><small>Favoritos</small></article><article><span>☆</span><strong id="homeYearAverage">0,00</strong><small>Média de nota</small></article></div><button type="button" class="home-other-years" onclick="navigateMainMenu('metas')">Ver outros anos <span>›</span></button></section>
+  <section class="home-redesign-section home-achievements-preview" id="homeAchievementsPreview"><div class="home-redesign-heading"><div><span class="eyebrow">SUAS CONQUISTAS</span><h2>Conquistas</h2></div><span id="homeAchievementCount" class="home-achievement-count">0 desbloqueadas</span></div><div id="homeAchievementHighlights" class="home-achievement-highlights"></div><button type="button" class="home-text-link" onclick="scrollToHomeSection('offensiveCard')">Ver conquistas ›</button></section>
+  <section class="home-redesign-section home-genres-preview"><div class="home-redesign-heading"><div><span class="eyebrow">SEUS GOSTOS LITERÁRIOS</span><h2>Gêneros</h2></div><button type="button" class="home-text-link" onclick="navigateMainMenu('generos')">Ver todos ›</button></div><div id="homeGenresPreview" class="home-genres-list"></div></section>
+</section>
 <section class="dashboard">
 <div class="hero"><h3 class="hero-brand-title"><span class="hero-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 26" width="25" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 6.5C12.8 3.8 8.2 3.1 2.5 4.2V21c5.7-1.1 10.3-.4 13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5c3.2-2.7 7.8-3.4 13.5-2.3V21c-5.7-1.1-10.3-.4-13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5v17.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Uma página de cada vez</span></h3><p id="heroText">Registre suas leituras, acompanhe seu ritmo e deixe suas próximas histórias esperando por você.</p><div id="heroCurrentReads" class="hero-current-reads"></div><button class="primary" id="heroAction">Adicionar meu primeiro livro</button></div>
 
