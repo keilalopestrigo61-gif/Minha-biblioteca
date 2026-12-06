@@ -2755,9 +2755,19 @@ button.progress-close,button.offensive-editor-close,button.month-open-close,butt
 .home-achievement-highlights{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 5px}
 .home-achievement-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:30px;background:var(--surface2);font-size:11px}
 .home-achievement-chip span{color:var(--accent)}
-.home-genres-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.home-genre-chip{padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:var(--surface2);font-size:11px}
-.home-genre-chip b{color:var(--accent);margin-left:5px}
+.home-genres-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.home-genre-card{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:76px;padding:11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--surface2),var(--surface));color:var(--text);text-align:left;overflow:hidden;transition:transform .18s,border-color .18s}
+.home-genre-card:active{transform:scale(.98)}
+.home-genre-card:hover{border-color:var(--accent)}
+.home-genre-art{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2px;flex:0 0 37px;height:45px;padding:0 4px 3px;border-radius:10px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.home-genre-art i{display:block;width:7px;border:1px solid currentColor;border-radius:2px 2px 1px 1px;background:color-mix(in srgb,var(--accent) 18%,var(--surface));}
+.home-genre-art i:nth-child(1){height:24px}.home-genre-art i:nth-child(2){height:34px}.home-genre-art i:nth-child(3){height:28px}
+.home-genre-copy{display:grid;gap:5px;min-width:0}
+.home-genre-copy strong{font:15px Georgia,serif;line-height:1.15;overflow-wrap:anywhere}
+.home-genre-copy small{font-size:10px;color:var(--muted)}
+.home-genre-arrow{margin-left:auto;align-self:flex-start;color:var(--soft);font-size:15px}
+.home-genres-empty{grid-column:1/-1;padding:14px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:360px){.home-genres-list{grid-template-columns:1fr}.home-genre-card{min-height:68px}}
 .welcome,.dashboard,.year-summary,.home-metrics,.purchase-preview,.home-extras{display:none!important}
 @media(max-width:430px){.home-redesign{gap:14px}.home-quote-card,.home-redesign-section{padding:14px}.home-year-metrics{gap:6px}.home-year-metrics article{padding:10px 7px}.home-year-metrics strong{font-size:17px}}
 </style>
@@ -3316,7 +3326,7 @@ function updateHomeSections(){
  const unlocked=milestones.filter(m=>days.length>=m.days);set('homeAchievementCount',unlocked.length+' de '+milestones.length+' desbloqueadas');
  const achievementHost=document.getElementById('homeAchievementHighlights');if(achievementHost)achievementHost.innerHTML=unlocked.length?unlocked.slice(-3).map(m=>'<span class="home-achievement-chip"><span>'+m.icon+'</span>'+m.name+'</span>').join(''):'<span class="home-achievement-chip"><span>✧</span>Sua primeira conquista está esperando</span>';
  const genreCounts=new Map();books.forEach(b=>String(b.genre||'').split(/[,;/]/).map(x=>x.trim()).filter(Boolean).forEach(g=>genreCounts.set(g,(genreCounts.get(g)||0)+1)));
- const genreHost=document.getElementById('homeGenresPreview');if(genreHost){const top=[...genreCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);genreHost.innerHTML=top.length?top.map(([name,n])=>'<span class="home-genre-chip">'+esc(name)+' <b>'+n+'</b></span>').join(''):'<span class="home-genre-chip">Seus gêneros aparecerão aqui</span>'}
+ const genreHost=document.getElementById('homeGenresPreview');if(genreHost){const top=[...genreCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,6);const genreSymbols=[['romance','♡'],['fantasia','✧'],['suspense','◉'],['mistério','⌕'],['terror','☾'],['ficção científica','⌘'],['ficcao cientifica','⌘'],['drama','❀'],['poesia','❋'],['aventura','➶'],['história','⌂'],['historico','⌂'],['young adult','✦'],['distopia','◇']];const symbolForGenre=name=>{const key=name.toLocaleLowerCase('pt-BR');const found=genreSymbols.find(([term])=>key.includes(term));return found?found[1]:'✧'};genreHost.innerHTML=top.length?top.map(([name,n])=>'<button type="button" class="home-genre-card" onclick="navigateMainMenu(\'generos\')" aria-label="Abrir gênero '+esc(name)+'"><span class="home-genre-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="home-genre-copy"><strong>'+esc(name)+'</strong><small>'+n+' '+(n===1?'livro':'livros')+'</small></span><span class="home-genre-arrow" aria-hidden="true">›</span></button>').join(''):'<div class="home-genres-empty">Seus próximos gêneros favoritos começam com uma nova leitura.</div>'}
  const goalCount=document.getElementById('yearReadCount'),average=document.getElementById('yearAverage');
  if(goalCount)goalCount.textContent=String(Number(yearBooks.length))+'/'+String(Number(goal));
  if(average)average.textContent=rated.length?(rated.reduce((sum,b)=>sum+Number(b.rating),0)/rated.length).toFixed(1).replace('.',',')+' ★':'Ainda sem avaliações';
