@@ -1,6 +1,6 @@
 /* Ambientações literárias: identidade visual por símbolos, texturas e movimento. */
 :root[data-literary-theme],main[data-literary-theme]{--lit-motif:rgba(255,255,255,.08);--lit-glow:rgba(255,255,255,.09)}
-body:has(:root[data-literary-theme]){background-color:var(--bg)}
+
 :root[data-literary-theme] body{position:relative;isolation:isolate;background-image:radial-gradient(ellipse at 12% 8%,var(--lit-glow),transparent 35%),radial-gradient(ellipse at 92% 76%,var(--lit-motif),transparent 32%)!important}
 :root[data-literary-theme] body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;background-image:var(--lit-pattern);background-size:var(--lit-pattern-size,180px 180px);mask-image:linear-gradient(to bottom,black,transparent 92%)}
 :root[data-literary-theme] .mark{position:relative;overflow:visible}
@@ -33,3 +33,13 @@ main[data-literary-theme="minimalista"]{--lit-symbol:"◌";--lit-hero-symbol:"�
 @keyframes litFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
 @keyframes litSweep{0%,72%,100%{left:-35%;opacity:0}78%{opacity:.8}92%{left:120%;opacity:0}}
 @media(prefers-reduced-motion:reduce){:root[data-literary-theme] *,main[data-literary-theme] *{animation:none!important;transition:none!important}}
+
+/* A mesma ambientação pode ser aplicada apenas à área principal escolhida. */
+main[data-literary-theme]{position:relative;isolation:isolate}
+main[data-literary-theme]:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:var(--lit-pattern);background-size:var(--lit-pattern-size,180px 180px);mask-image:linear-gradient(to bottom,black,transparent 90%)}
+main[data-literary-theme] .hero:after{content:var(--lit-hero-symbol)!important;right:17px;top:5px;font:108px Georgia,serif;opacity:.16;color:var(--accent)!important;z-index:-1;animation:litFloat 7s ease-in-out infinite}
+main[data-literary-theme] .sectionhead h2:before{content:var(--lit-heading-symbol);display:inline-block;margin-right:9px;color:var(--accent);font:.78em Georgia,serif;opacity:.82}
+main[data-literary-theme] .primary{position:relative;overflow:hidden}
+main[data-literary-theme] .primary:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:24%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,var(--lit-glow),transparent);animation:litSweep 6s ease-in-out infinite;pointer-events:none}
+main[data-literary-theme] .book:hover,main[data-literary-theme] .group:hover{box-shadow:0 12px 30px var(--lit-glow),0 0 0 1px var(--lit-motif)}
+@media(prefers-reduced-motion:reduce){main[data-literary-theme] *{animation:none!important;transition:none!important}}
