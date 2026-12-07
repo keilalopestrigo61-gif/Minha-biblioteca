@@ -4043,6 +4043,8 @@ function applyAppearance(){
  const color=custom||accentPresets[accent]||accentPresets.sage;$('#customAccentColor').value=color;$('#customAccentHex').value=color.toUpperCase();$('#textureIntensity').value=String(intensity);$('#textureIntensityValue').textContent=intensity+'%';
 }
 function closeCustomization(){const p=$('#themePanel');p.classList.add('hidden');$('#themeBtn').setAttribute('aria-expanded','false')}
+// Mantém o diálogo fora do cabeçalho, cujo backdrop-filter cria um contexto de posicionamento e pode recortá-lo em celulares.
+document.body.appendChild($('#themePanel'));
 $('#themeBtn').addEventListener('click',()=>{const p=$('#themePanel'),open=p.classList.toggle('hidden')===false;$('#themeBtn').setAttribute('aria-expanded',String(open))});
 $('#closeCustomization').addEventListener('click',closeCustomization);$('#closeCustomizationDone').addEventListener('click',closeCustomization);
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(THEME_KEY,b.dataset.themeChoice);applyAppearance()}));
