@@ -2819,7 +2819,75 @@ body{isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;
 body[data-texture="grain"]:before{background-image:radial-gradient(#888 .45px,transparent .6px);background-size:4px 4px}body[data-texture="dots"]:before{background-image:radial-gradient(color-mix(in srgb,var(--text) 42%,transparent) .7px,transparent .9px);background-size:13px 13px}body[data-texture="grid"]:before{background-image:linear-gradient(to right,color-mix(in srgb,var(--text) 24%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--text) 24%,transparent) 1px,transparent 1px);background-size:22px 22px}body[data-texture="lines"]:before{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--text) 22%,transparent) 0 1px,transparent 1px 7px)}
 :root[data-card-style="square"] .hero,:root[data-card-style="square"] .goal,:root[data-card-style="square"] .stat,:root[data-card-style="square"] .book,:root[data-card-style="square"] .group,:root[data-card-style="square"] .backup,:root[data-card-style="square"] .detailbar{border-radius:5px!important}:root[data-font-style="editorial"] body{font-family:Georgia,'Times New Roman',serif!important}
 @media(max-width:520px){.customization-dialog{padding:17px;border-radius:18px}.customization-head h2{font-size:22px}.customization-footer{position:sticky;bottom:-17px;padding:12px 0 2px;background:var(--surface)}.custom-color-row{gap:6px}.custom-color-row .control{flex:1;min-width:0}}
-.literary-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.literary-theme-grid button{display:grid;grid-template-columns:20px 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 8px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text)}.literary-theme-grid button i{grid-row:1/3;width:17px;height:17px;border-radius:50%;background:var(--dot)}.literary-theme-grid button strong{font-size:11px}.literary-theme-grid button small{grid-column:2;color:var(--muted);font-size:9px}.literary-theme-grid button.selected{border-color:var(--accent);background:var(--accent2)}.literary-theme-controls{display:grid;gap:8px;margin-top:12px}.literary-theme-controls label{display:grid;gap:5px;color:var(--muted);font-size:10px}.literary-theme-preview{display:flex;align-items:center;gap:11px;margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.literary-preview-cover{width:43px;height:59px;display:grid;place-items:center;border-radius:5px;background:var(--preview-accent,#82918f);color:white;font:20px Georgia}.literary-theme-preview>div:last-child{flex:1}.literary-theme-preview strong,.literary-theme-preview small{display:block}.literary-theme-preview strong{font:15px Georgia}.literary-theme-preview small{font-size:10px;color:var(--muted)}.literary-theme-preview i{display:block;height:4px;margin-top:8px;border-radius:8px;background:var(--line)}.literary-theme-preview i b{display:block;width:68%;height:100%;background:var(--preview-accent,#82918f)}#applyLiteraryTheme{width:100%;margin-top:10px}#applyLiteraryTheme:disabled{opacity:.45}:root[data-font-style="classic"] body{font-family:Georgia,'Times New Roman',serif!important}:root[data-font-style="handwritten"] body{font-family:'Segoe Print','Bradley Hand',cursive!important}:root[data-font-style="fantasy"] body{font-family:Georgia,'Palatino Linotype',serif!important;letter-spacing:.025em}:root[data-motion="off"] *,:root[data-motion="off"] *:before,:root[data-motion="off"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}main[data-literary-theme]{--accent:var(--section-accent);--accent2:var(--section-accent-soft);--pink:var(--section-accent)}@media(max-width:520px){.literary-theme-grid{gap:6px}.literary-theme-grid button{padding:9px 7px}}:root[data-motion="on"][data-motion-intensity="1"] .magic-rise,:root[data-motion="on"][data-motion-intensity="1"] .magic-page-enter{animation-duration:.22s!important}:root[data-motion="on"][data-motion-intensity="2"] .magic-rise,:root[data-motion="on"][data-motion-intensity="2"] .magic-page-enter{animation-duration:.42s!important}:root[data-motion="on"][data-motion-intensity="3"] .magic-rise,:root[data-motion="on"][data-motion-intensity="3"] .magic-page-enter{animation-duration:.72s!important}</style>
+.literary-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.literary-theme-grid button{display:grid;grid-template-columns:20px 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 8px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text)}.literary-theme-grid button i{grid-row:1/3;width:17px;height:17px;border-radius:50%;background:var(--dot)}.literary-theme-grid button strong{font-size:11px}.literary-theme-grid button small{grid-column:2;color:var(--muted);font-size:9px}.literary-theme-grid button.selected{border-color:var(--accent);background:var(--accent2)}.literary-theme-controls{display:grid;gap:8px;margin-top:12px}.literary-theme-controls label{display:grid;gap:5px;color:var(--muted);font-size:10px}.literary-theme-preview{display:flex;align-items:center;gap:11px;margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.literary-preview-cover{width:43px;height:59px;display:grid;place-items:center;border-radius:5px;background:var(--preview-accent,#82918f);color:white;font:20px Georgia}.literary-theme-preview>div:last-child{flex:1}.literary-theme-preview strong,.literary-theme-preview small{display:block}.literary-theme-preview strong{font:15px Georgia}.literary-theme-preview small{font-size:10px;color:var(--muted)}.literary-theme-preview i{display:block;height:4px;margin-top:8px;border-radius:8px;background:var(--line)}.literary-theme-preview i b{display:block;width:68%;height:100%;background:var(--preview-accent,#82918f)}#applyLiteraryTheme{width:100%;margin-top:10px}#applyLiteraryTheme:disabled{opacity:.45}:root[data-font-style="classic"] body{font-family:Georgia,'Times New Roman',serif!important}:root[data-font-style="handwritten"] body{font-family:'Segoe Print','Bradley Hand',cursive!important}:root[data-font-style="fantasy"] body{font-family:Georgia,'Palatino Linotype',serif!important;letter-spacing:.025em}:root[data-motion="off"] *,:root[data-motion="off"] *:before,:root[data-motion="off"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}main[data-literary-theme]{--accent:var(--section-accent);--accent2:var(--section-accent-soft);--pink:var(--section-accent)}
+/* Temas literários: aplicar a paleta às superfícies reais do aplicativo. */
+:root[data-literary-theme] body,
+:root[data-literary-theme] .shell,
+:root[data-literary-theme] .main{background:var(--bg)!important;color:var(--text)!important}
+:root[data-literary-theme] .topbar,
+:root[data-literary-theme] .bottom-nav{background:var(--surface)!important;border-color:var(--line)!important;color:var(--text)!important}
+:root[data-literary-theme] .hero,
+:root[data-literary-theme] .goal,
+:root[data-literary-theme] .stat,
+:root[data-literary-theme] .book,
+:root[data-literary-theme] .group,
+:root[data-literary-theme] .empty,
+:root[data-literary-theme] .backup,
+:root[data-literary-theme] .detailbar,
+:root[data-literary-theme] .year-summary,
+:root[data-literary-theme] .collection-card,
+:root[data-literary-theme] .dialog,
+:root[data-literary-theme] .theme-panel,
+:root[data-literary-theme] .control,
+:root[data-literary-theme] .fields input,
+:root[data-literary-theme] .fields select,
+:root[data-literary-theme] .fields textarea,
+:root[data-literary-theme] .nav button,
+:root[data-literary-theme] .bottom-nav button{background:var(--surface)!important;border-color:var(--line)!important;color:var(--text)!important}
+:root[data-literary-theme] .book,
+:root[data-literary-theme] .group,
+:root[data-literary-theme] .hero,
+:root[data-literary-theme] .goal,
+:root[data-literary-theme] .stat,
+:root[data-literary-theme] .collection-card{background:linear-gradient(145deg,var(--surface2),var(--surface))!important}
+:root[data-literary-theme] .primary,
+:root[data-literary-theme] .nav button.active,
+:root[data-literary-theme] .bottom-nav button.active{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accentText)!important}
+:root[data-literary-theme] .status,
+:root[data-literary-theme] .group em,
+:root[data-literary-theme] .eyebrow,
+:root[data-literary-theme] .stat strong,
+:root[data-literary-theme] .goal-number{color:var(--accent)!important}
+main[data-literary-theme]{background:var(--bg)!important;color:var(--text)!important}
+main[data-literary-theme] .hero,
+main[data-literary-theme] .goal,
+main[data-literary-theme] .stat,
+main[data-literary-theme] .book,
+main[data-literary-theme] .group,
+main[data-literary-theme] .empty,
+main[data-literary-theme] .backup,
+main[data-literary-theme] .detailbar,
+main[data-literary-theme] .year-summary,
+main[data-literary-theme] .collection-card,
+main[data-literary-theme] .dialog,
+main[data-literary-theme] .control,
+main[data-literary-theme] .nav button,
+main[data-literary-theme] .bottom-nav{background:var(--surface)!important;border-color:var(--line)!important;color:var(--text)!important}
+main[data-literary-theme] .book,
+main[data-literary-theme] .group,
+main[data-literary-theme] .hero,
+main[data-literary-theme] .goal,
+main[data-literary-theme] .stat,
+main[data-literary-theme] .collection-card{background:linear-gradient(145deg,var(--surface2),var(--surface))!important}
+main[data-literary-theme] .primary,
+main[data-literary-theme] .nav button.active,
+main[data-literary-theme] .bottom-nav button.active{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accentText)!important}
+main[data-literary-theme] .status,
+main[data-literary-theme] .group em,
+main[data-literary-theme] .eyebrow,
+main[data-literary-theme] .stat strong,
+main[data-literary-theme] .goal-number{color:var(--accent)!important}
+@media(max-width:520px){.literary-theme-grid{gap:6px}.literary-theme-grid button{padding:9px 7px}}:root[data-motion="on"][data-motion-intensity="1"] .magic-rise,:root[data-motion="on"][data-motion-intensity="1"] .magic-page-enter{animation-duration:.22s!important}:root[data-motion="on"][data-motion-intensity="2"] .magic-rise,:root[data-motion="on"][data-motion-intensity="2"] .magic-page-enter{animation-duration:.42s!important}:root[data-motion="on"][data-motion-intensity="3"] .magic-rise,:root[data-motion="on"][data-motion-intensity="3"] .magic-page-enter{animation-duration:.72s!important}</style>
 <style>
 /* Capas dos livros nos dias ativos da Ofensiva Literária */
 .offensive-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;overflow:hidden;padding:3px}
