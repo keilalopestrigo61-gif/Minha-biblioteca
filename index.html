@@ -2991,6 +2991,53 @@ button:active:not(:disabled){transform:scale(.985)}
  #homeRedesign .home-shortcut-grid button{transition:none}
 }
 </style>
+<style id="customization-editorial-refresh">
+/* Refinamento editorial da Central de Personalização */
+#themePanel{padding:clamp(10px,3vw,24px)!important;align-items:center!important}
+.customization-dialog{width:min(680px,100%);max-height:min( min(88dvh, 820px), calc(100dvh - 20px));padding:clamp(17px,3.5vw,28px);border-radius:24px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface2) 35%,var(--surface)),var(--surface) 34%);border-color:color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 28px 90px #0007;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.customization-head{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.customization-head .eyebrow{display:inline-block;font-size:9px;letter-spacing:1.7px;color:var(--accent);font-weight:800}
+.customization-head h2{font-size:clamp(23px,4vw,29px);line-height:1.15;letter-spacing:-.5px}
+.customization-head p{font-size:12px;line-height:1.5;max-width:38ch}
+.customization-section{padding:17px 0;border-top:0;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.customization-section h3{font-size:18px;letter-spacing:-.2px}
+.customization-section>p{font-size:12px;line-height:1.45}
+.customization-section .theme-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.customization-dialog .theme-mode button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font-size:12px;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+.customization-dialog .theme-mode button.selected{background:var(--accent2);border-color:var(--accent);color:var(--accentText)}
+.custom-color-row{gap:10px;flex-wrap:wrap}
+.custom-color-row input[type=color]{width:48px;height:44px;border-radius:12px;cursor:pointer}
+.custom-color-row .control{height:42px;flex:1;min-width:100px;max-width:180px;border-radius:11px}
+.custom-color-row button{min-height:40px;border-radius:11px}
+.accent-heading{margin-top:16px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.accent-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
+.accent-swatch{width:100%;height:40px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--surface2)!important;display:grid;place-items:center;padding:5px!important}
+.accent-swatch span{width:23px;height:23px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 1px 4px #0002}
+.accent-swatch.selected{outline:2px solid var(--accent);outline-offset:2px}
+.texture-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.texture-options button{min-height:40px;border-radius:11px;font-size:12px}
+.customization-range{font-size:12px}
+.customization-preview{margin-top:17px;padding:17px;border-radius:17px;background:linear-gradient(135deg,var(--surface2),color-mix(in srgb,var(--accent2) 18%,var(--surface2)))}
+.customization-preview>span{letter-spacing:1.7px}
+.custom-preview-card{border-radius:14px}
+.customization-footer{position:sticky;bottom:-28px;padding:14px 0 2px;margin-top:14px;background:linear-gradient(to bottom,transparent,var(--surface) 22%);z-index:2}
+.customization-footer button{min-height:42px;border-radius:12px;padding-inline:15px}
+@media(max-width:520px){
+ #themePanel{padding:8px!important;place-items:center!important}
+ .customization-dialog{width:100%;max-height:calc(100dvh - 16px);padding:17px 16px 12px;border-radius:20px}
+ .customization-head{gap:8px;padding-bottom:14px}
+ .customization-head h2{font-size:23px}
+ .customization-section{padding:14px 0}
+ .accent-options{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ .accent-swatch{height:36px!important}
+ .accent-swatch span{width:21px;height:21px}
+ .texture-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .customization-footer{bottom:-12px;gap:8px;padding:12px 0 4px}
+ .customization-footer button{flex:1;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.customization-dialog *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark">✧</div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn settings-icon-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Personalizar aplicativo" title="Personalizar aplicativo">⚙</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel" role="dialog" aria-modal="true" aria-labelledby="customizationTitle"><div class="customization-dialog"><div class="customization-head"><div><span class="eyebrow">APARÊNCIA DO APLICATIVO</span><h2 id="customizationTitle">Personalizar aplicativo</h2><p>Configure o visual e acompanhe as mudanças na prévia.</p></div><button type="button" class="customization-close" id="closeCustomization" aria-label="Fechar">×</button></div><section class="customization-section"><h3>Tema</h3><div class="theme-mode"><button type="button" data-theme-choice="light">☀ Claro</button><button type="button" data-theme-choice="dark">☾ Escuro</button></div></section><section class="customization-section"><h3>Cor de destaque</h3><p>Escolha qualquer cor ou informe um código.</p><div class="custom-color-row"><input id="customAccentColor" type="color" value="#9eae8c" aria-label="Selecionar cor de destaque"><input id="customAccentHex" class="control" type="text" value="#9EAE8C" maxlength="7" aria-label="Código hexadecimal da cor"><button type="button" class="quiet" id="resetAccent">Padrão</button></div><div class="accent-heading">Cores sugeridas</div><div class="accent-options" role="group" aria-label="Cores sugeridas"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></section><section class="customization-section"><h3>Textura do fundo</h3><p>Adicione um padrão sutil ao fundo das páginas.</p><div class="texture-options"><button type="button" data-texture-choice="none">Liso</button><button type="button" data-texture-choice="grain">Granulado</button><button type="button" data-texture-choice="dots">Pontos</button><button type="button" data-texture-choice="grid">Grade</button><button type="button" data-texture-choice="lines">Linhas</button></div><label class="customization-range">Intensidade <input id="textureIntensity" type="range" min="5" max="40" value="14"><output id="textureIntensityValue">14%</output></label></section><section class="customization-section"><h3>Estilo dos cartões</h3><div class="theme-mode"><button type="button" data-card-choice="rounded">Arredondados</button><button type="button" data-card-choice="square">Retos</button></div></section><section class="customization-section"><h3>Tipografia</h3><div class="theme-mode"><button type="button" data-font-choice="system">Moderna</button><button type="button" data-font-choice="editorial">Editorial</button></div></section><section class="customization-preview"><span>PRÉVIA</span><div class="custom-preview-card"><div class="custom-preview-mark">Aa</div><div><strong>Minha Biblioteca</strong><small>Uma aparência com a sua identidade.</small></div><button type="button">Destaque</button></div></section><div class="customization-footer"><button type="button" class="quiet" id="resetCustomization">Restaurar padrão</button><button type="button" class="primary" id="closeCustomizationDone">Concluir</button></div></div></div></div></header>
