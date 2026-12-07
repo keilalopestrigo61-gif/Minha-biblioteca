@@ -4128,7 +4128,7 @@ const LITERARY_GLOBAL_KEY='minha-biblioteca-literary-theme-v1',LITERARY_SECTIONS
  };
  const globalTheme=palettes[globalKey]?globalKey:'';
  if(globalTheme){root.dataset.literaryTheme=globalTheme;applyPalette(root,globalTheme)}
- else{delete root.dataset.literaryTheme;applyPalette(root,'')}
+ else{delete root.dataset.literaryTheme}
  if(main){
   if(palettes[sectionKey]){main.dataset.literaryTheme=sectionKey;applyPalette(main,sectionKey)}
   else{delete main.dataset.literaryTheme;applyPalette(main,'')}
