@@ -104,3 +104,5 @@ main[data-literary-theme="distopia"] .hero{background-image:linear-gradient(var(
 main[data-literary-theme="classico"] .hero{background-image:repeating-linear-gradient(0deg,transparent 0 25px,var(--lit-motif) 26px 27px),radial-gradient(ellipse at 90% 10%,var(--lit-glow),transparent 48%),linear-gradient(130deg,var(--surface3),var(--surface))!important}
 main[data-literary-theme="minimalista"] .hero{background-image:radial-gradient(circle at 85% 25%,transparent 0 32px,var(--lit-motif) 33px 34px,transparent 35px),linear-gradient(130deg,var(--surface3),var(--surface))!important}
 main[data-literary-theme] .hero:after{animation-duration:6s!important}
+
+:root[data-literary-theme],main[data-literary-theme]{--lit-glow:color-mix(in srgb,var(--accent) 23%,transparent)!important;--lit-motif:color-mix(in srgb,var(--accent) 17%,transparent)!important}
