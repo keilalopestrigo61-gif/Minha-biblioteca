@@ -43,3 +43,23 @@ main[data-literary-theme] .primary{position:relative;overflow:hidden}
 main[data-literary-theme] .primary:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:24%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,var(--lit-glow),transparent);animation:litSweep 6s ease-in-out infinite;pointer-events:none}
 main[data-literary-theme] .book:hover,main[data-literary-theme] .group:hover{box-shadow:0 12px 30px var(--lit-glow),0 0 0 1px var(--lit-motif)}
 @media(prefers-reduced-motion:reduce){main[data-literary-theme] *{animation:none!important;transition:none!important}}
+
+:root[data-literary-theme],main[data-literary-theme]{--lit-glow:color-mix(in srgb,var(--accent) 23%,transparent);--lit-motif:color-mix(in srgb,var(--accent) 17%,transparent)}
+:root[data-literary-theme] .mark:after{filter:drop-shadow(0 0 7px var(--accent))}
+:root[data-literary-theme="romance"] .hero:after{animation:litPetalDrift 12s ease-in-out infinite}
+:root[data-literary-theme="fantasia"] .hero:after{animation:litMagicPulse 5s ease-in-out infinite}
+:root[data-literary-theme="ficcao"] .hero:after{animation:litOrbit 14s linear infinite}
+:root[data-literary-theme="suspense"] .hero:after{animation:litShadow 8s ease-in-out infinite}
+:root[data-literary-theme="terror"] .hero:after{animation:litEerie 9s ease-in-out infinite}
+:root[data-literary-theme="distopia"] .hero:after{animation:litSignal 4s steps(2,end) infinite}
+:root[data-literary-theme="classico"] .hero:after{animation:litPageTurn 8s ease-in-out infinite}
+:root[data-literary-theme="minimalista"] .hero:after{animation:litMinimal 7s ease-in-out infinite}
+@keyframes litPetalDrift{0%,100%{transform:translate(0,0) rotate(-7deg)}50%{transform:translate(-10px,12px) rotate(8deg)}}
+@keyframes litMagicPulse{0%,100%{transform:scale(.94) rotate(-5deg);filter:drop-shadow(0 0 0 var(--accent))}50%{transform:scale(1.06) rotate(6deg);filter:drop-shadow(0 0 16px var(--accent))}}
+@keyframes litOrbit{from{transform:rotate(0) scale(.96)}to{transform:rotate(360deg) scale(.96)}}
+@keyframes litShadow{0%,100%{opacity:.08;transform:translateX(0)}50%{opacity:.25;transform:translateX(-8px)}}
+@keyframes litEerie{0%,100%{transform:translateY(0) rotate(-3deg);opacity:.13}50%{transform:translateY(-9px) rotate(3deg);opacity:.24}}
+@keyframes litSignal{0%,100%{opacity:.1;filter:none}48%{opacity:.22;filter:drop-shadow(0 0 8px var(--accent))}50%{opacity:.08}52%{opacity:.2}}
+@keyframes litPageTurn{0%,100%{transform:perspective(500px) rotateY(0)}50%{transform:perspective(500px) rotateY(-9deg)}}
+@keyframes litMinimal{0%,100%{transform:scale(.96);opacity:.12}50%{transform:scale(1.03);opacity:.2}}
+@media(prefers-reduced-motion:reduce){:root[data-literary-theme] .hero:after{animation:none!important}}
