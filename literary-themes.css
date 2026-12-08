@@ -106,3 +106,60 @@ main[data-literary-theme="minimalista"] .hero{background-image:radial-gradient(c
 main[data-literary-theme] .hero:after{animation-duration:6s!important}
 
 :root[data-literary-theme],main[data-literary-theme]{--lit-glow:color-mix(in srgb,var(--accent) 23%,transparent)!important;--lit-motif:color-mix(in srgb,var(--accent) 17%,transparent)!important}
+
+
+/* Refinamento responsivo da página Início */
+#homeRedesign{gap:20px;margin:10px 0 28px}
+#homeRedesign .home-quote-card{padding:21px 22px;border-radius:23px;border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:radial-gradient(ellipse at 92% 12%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 48%),linear-gradient(135deg,var(--surface2),var(--surface) 76%);box-shadow:0 12px 28px #00000020}
+#homeRedesign .home-quote-top{min-height:30px}
+#homeRedesign .home-quote-edit{width:35px;height:35px;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));background:color-mix(in srgb,var(--surface) 72%,transparent)}
+#homeRedesign .home-quote-card>p{max-width:24ch;margin:13px 0 1px;font-size:clamp(24px,5.1vw,34px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+#homeRedesign .home-shortcuts{min-width:0}
+#homeRedesign .home-shortcuts-heading{margin-bottom:2px}
+#homeRedesign .home-shortcuts h2{font-size:23px;letter-spacing:-.02em}
+#homeRedesign .home-shortcut-grid{gap:10px;margin-top:13px}
+#homeRedesign .home-shortcut-grid button{position:relative;min-width:0;min-height:136px;align-content:start;justify-items:center;gap:7px;padding:15px 7px 13px;border-radius:18px;background:linear-gradient(155deg,var(--surface2),var(--surface));transition:transform .18s,border-color .18s,background .18s}
+#homeRedesign .home-shortcut-grid button:active{transform:scale(.98)}
+#homeRedesign .home-shortcut-grid .shortcut-symbol{width:47px;height:47px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-size:22px;color:var(--accent)}
+#homeRedesign .home-shortcut-grid button strong{max-width:100%;font:600 14px/1.2 Georgia,serif;text-align:center;overflow-wrap:anywhere}
+#homeRedesign .home-shortcut-grid button small{max-width:100%;font-size:10px;line-height:1.35;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+#homeRedesign .home-shortcut-grid button i{position:absolute;top:10px;right:11px;color:var(--soft);font:normal 14px/1 Arial,sans-serif}
+#homeRedesign .home-redesign-section{padding:18px;border-radius:21px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface2) 42%,var(--surface)))}
+#homeRedesign .home-redesign-heading h2{font-size:25px;letter-spacing:-.025em}
+#homeRedesign .home-text-link{font-weight:750;font-size:11px;white-space:nowrap}
+#homeRedesign .home-reading-preview{gap:10px;margin-top:15px}
+#homeRedesign .home-reading-preview .book{align-items:center;gap:14px;min-height:0;padding:13px;border-radius:17px;background:linear-gradient(135deg,var(--surface2),var(--surface))}
+#homeRedesign .home-reading-preview .cover{width:86px;height:124px;flex-basis:86px;object-fit:cover;border-radius:7px}
+#homeRedesign .home-reading-preview .bookinfo{padding-right:18px}
+#homeRedesign .home-reading-preview .book h3{font-size:19px;line-height:1.2}
+#homeRedesign .home-reading-preview .author{font-size:11px}
+#homeRedesign .home-reading-preview .metadata{font-size:10px}
+#homeRedesign .home-reading-preview .fav{right:9px;top:9px}
+#homeRedesign .home-reading-preview .empty{padding:23px 16px;border-radius:15px}
+#homeRedesign .home-year-card,#homeRedesign .home-achievements-preview{padding:18px}
+#homeRedesign .home-year-metrics article{border:1px solid var(--line)}
+#homeRedesign .home-achievement-chip{background:color-mix(in srgb,var(--accent) 7%,var(--surface2))}
+main[data-literary-theme]:before{opacity:.2!important}
+:root[data-literary-theme] body:after{opacity:.025}
+@media(max-width:520px){
+ #homeRedesign{gap:16px;margin:7px 0 24px}
+ #homeRedesign .home-quote-card{padding:17px 18px;border-radius:20px}
+ #homeRedesign .home-quote-card>p{font-size:clamp(23px,6vw,29px);line-height:1.19;margin-top:10px}
+ #homeRedesign .home-shortcut-grid{gap:7px;margin-top:10px}
+ #homeRedesign .home-shortcut-grid button{min-height:127px;padding:12px 5px 11px;border-radius:16px;gap:6px}
+ #homeRedesign .home-shortcut-grid .shortcut-symbol{width:43px;height:43px;border-radius:14px;font-size:20px}
+ #homeRedesign .home-shortcut-grid button strong{font-size:13px}
+ #homeRedesign .home-shortcut-grid button small{font-size:9px}
+ #homeRedesign .home-shortcut-grid button i{top:8px;right:8px;font-size:12px}
+ #homeRedesign .home-redesign-section{padding:15px;border-radius:19px}
+ #homeRedesign .home-redesign-heading h2{font-size:23px}
+ #homeRedesign .home-reading-preview .book{gap:12px;padding:11px}
+ #homeRedesign .home-reading-preview .cover{width:78px;height:114px;flex-basis:78px}
+ #homeRedesign .home-reading-preview .book h3{font-size:17px}
+ #homeRedesign .home-year-card,#homeRedesign .home-achievements-preview{padding:15px}
+}
+@media(max-width:360px){
+ #homeRedesign .home-shortcut-grid button strong{font-size:12px}
+ #homeRedesign .home-shortcut-grid button small{font-size:8px}
+ #homeRedesign .home-reading-preview .cover{width:70px;height:104px;flex-basis:70px}
+}
