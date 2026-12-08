@@ -4344,4 +4344,9 @@ function applyMotionSettings(){const mode=localStorage.getItem(MOTION_KEY)||'on'
 load();loadCollections();loadPurchases();try{migrateReadingJournalToCalendar()}catch(error){console.error('Falha ao sincronizar calendário. A biblioteca continuará disponível.',error)}try{render()}catch(error){console.error('Falha ao desenhar a tela inicial',error)}loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
 </script><script src="./achievements.js"></script><script src="./animations.js"></script><link rel="stylesheet" href="./literary-themes.css"><script src="./literary-themes.js"></script>
 
+<style id="uniform-screen-background">
+/* Fundo uniforme em todas as telas, inclusive quando o tema está aplicado por seção. */
+html,body{background:#000!important;background-image:none!important}
+body::before,body::after,main.main::before,main.main::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
+</style>
 </body></html>
