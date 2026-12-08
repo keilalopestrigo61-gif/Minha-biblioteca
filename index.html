@@ -4361,4 +4361,11 @@ html,body{background:#000!important;background-color:#000!important}
 .topbar,.topbar>.shell,.topbar>.shell.toprow{background:#000!important;background-color:#000!important;background-image:none!important;box-shadow:none!important}
 :root[data-literary-theme] .topbar>.shell,:root[data-literary-theme] .topbar>.shell.toprow{background:#000!important;background-color:#000!important;background-image:none!important}
 </style>
+
+<style id="header-continuous-black">
+/* Mantém o cabeçalho como uma única faixa preta. O espaçamento vertical fica dentro do shell, não nas bordas externas do header. */
+body>header.topbar{background:#000!important;background-color:#000!important;background-image:none!important;padding-top:0!important;padding-bottom:0!important;margin:0!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body>header.topbar>.shell.toprow{background:#000!important;background-color:#000!important;background-image:none!important;padding-top:16px!important;padding-bottom:16px!important;margin:0!important;min-height:86px}
+body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::before,body>header.topbar>.shell::after{content:none!important;display:none!important}
+</style>
 </body></html>
