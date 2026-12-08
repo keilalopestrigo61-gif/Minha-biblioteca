@@ -163,3 +163,12 @@ main[data-literary-theme]:before{opacity:.2!important}
  #homeRedesign .home-shortcut-grid button small{font-size:8px}
  #homeRedesign .home-reading-preview .cover{width:70px;height:104px;flex-basis:70px}
 }
+
+
+/* Fundo limpo: impede que brilhos e ornamentos dos temas vazem pelas bordas da tela. */
+:root[data-literary-theme],main[data-literary-theme]{--lit-glow:transparent!important;--lit-motif:transparent!important}
+:root[data-literary-theme] body{background-color:var(--background,#000)!important;background-image:none!important}
+:root[data-literary-theme] body::before,
+:root[data-literary-theme] body::after,
+main[data-literary-theme]::before{content:none!important;display:none!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+:root[data-literary-theme] .topbar::after{content:none!important;display:none!important}
