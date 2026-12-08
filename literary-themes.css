@@ -63,3 +63,24 @@ main[data-literary-theme] .book:hover,main[data-literary-theme] .group:hover{box
 @keyframes litPageTurn{0%,100%{transform:perspective(500px) rotateY(0)}50%{transform:perspective(500px) rotateY(-9deg)}}
 @keyframes litMinimal{0%,100%{transform:scale(.96);opacity:.12}50%{transform:scale(1.03);opacity:.2}}
 @media(prefers-reduced-motion:reduce){:root[data-literary-theme] .hero:after{animation:none!important}}
+
+/* Ornamentos mais presentes, sem competir com capas e textos. */
+:root[data-literary-theme] body:after{content:var(--lit-symbol);position:fixed;right:-24px;bottom:10vh;z-index:-1;pointer-events:none;font:clamp(150px,28vw,320px)/1 Georgia,serif;color:var(--accent);opacity:.055;transform:rotate(-12deg);text-shadow:0 0 36px var(--lit-glow)}
+:root[data-literary-theme] body:before,main[data-literary-theme]:before{opacity:.52}
+:root[data-literary-theme="romance"] body:before,main[data-literary-theme="romance"]:before{background-image:radial-gradient(ellipse at 16% 24%,transparent 0 24px,var(--lit-motif) 25px 26px,transparent 27px),radial-gradient(ellipse at 82% 72%,transparent 0 32px,var(--lit-motif) 33px 34px,transparent 35px),radial-gradient(circle at 65% 18%,var(--lit-motif) 0 3px,transparent 4px)}
+:root[data-literary-theme="fantasia"] body:before,main[data-literary-theme="fantasia"]:before{background-image:radial-gradient(circle,var(--lit-motif) 0 1.5px,transparent 2.5px),radial-gradient(circle,var(--lit-glow) 0 2px,transparent 3px),linear-gradient(115deg,transparent 48%,var(--lit-motif) 49%,transparent 50%);background-size:57px 63px,113px 127px,190px 190px}
+:root[data-literary-theme="ficcao"] body:before,main[data-literary-theme="ficcao"]:before{background-image:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 24px,var(--lit-motif) 25px 26px,transparent 27px 48px),linear-gradient(90deg,transparent 49.5%,var(--lit-motif) 50%,transparent 50.5%);background-size:180px 180px,100% 100%}
+:root[data-literary-theme="suspense"] body:before,main[data-literary-theme="suspense"]:before{background-image:linear-gradient(135deg,transparent 47%,var(--lit-motif) 48%,transparent 49%),linear-gradient(45deg,transparent 47%,var(--lit-motif) 48%,transparent 49%),radial-gradient(ellipse at 50% 50%,var(--lit-glow),transparent 65%);background-size:90px 90px,90px 90px,100% 100%}
+:root[data-literary-theme="terror"] body:before,main[data-literary-theme="terror"]:before{background-image:radial-gradient(ellipse at 50% 0%,transparent 0 38px,var(--lit-motif) 39px 40px,transparent 41px),linear-gradient(90deg,transparent 49%,var(--lit-motif) 50%,transparent 51%),radial-gradient(ellipse at 50% 100%,var(--lit-glow),transparent 62%);background-size:135px 170px,100% 100%,100% 100%}
+:root[data-literary-theme="distopia"] body:before,main[data-literary-theme="distopia"]:before{background-image:linear-gradient(var(--lit-motif) 1px,transparent 1px),linear-gradient(90deg,var(--lit-motif) 1px,transparent 1px),linear-gradient(135deg,transparent 48%,var(--lit-glow) 49%,transparent 50%);background-size:38px 38px,38px 38px,150px 150px}
+:root[data-literary-theme="classico"] body:before,main[data-literary-theme="classico"]:before{background-image:repeating-linear-gradient(0deg,transparent 0 25px,var(--lit-motif) 26px 27px),linear-gradient(90deg,transparent 0 20px,var(--lit-motif) 21px,transparent 22px),radial-gradient(ellipse at 50% 0%,var(--lit-glow),transparent 70%);background-size:130px 130px,130px 130px,100% 100%}
+:root[data-literary-theme="minimalista"] body:before,main[data-literary-theme="minimalista"]:before{background-image:radial-gradient(circle at center,transparent 0 30px,var(--lit-motif) 31px 32px,transparent 33px),linear-gradient(135deg,transparent 49.5%,var(--lit-motif) 50%,transparent 50.5%);background-size:115px 115px,190px 190px}
+main[data-literary-theme="romance"] .hero:after{animation:litPetalDrift 12s ease-in-out infinite}
+main[data-literary-theme="fantasia"] .hero:after{animation:litMagicPulse 5s ease-in-out infinite}
+main[data-literary-theme="ficcao"] .hero:after{animation:litOrbit 14s linear infinite}
+main[data-literary-theme="suspense"] .hero:after{animation:litShadow 8s ease-in-out infinite}
+main[data-literary-theme="terror"] .hero:after{animation:litEerie 9s ease-in-out infinite}
+main[data-literary-theme="distopia"] .hero:after{animation:litSignal 4s steps(2,end) infinite}
+main[data-literary-theme="classico"] .hero:after{animation:litPageTurn 8s ease-in-out infinite}
+main[data-literary-theme="minimalista"] .hero:after{animation:litMinimal 7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){main[data-literary-theme] .hero:after{animation:none!important}}
