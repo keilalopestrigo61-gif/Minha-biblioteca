@@ -84,3 +84,23 @@ main[data-literary-theme="distopia"] .hero:after{animation:litSignal 4s steps(2,
 main[data-literary-theme="classico"] .hero:after{animation:litPageTurn 8s ease-in-out infinite}
 main[data-literary-theme="minimalista"] .hero:after{animation:litMinimal 7s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){main[data-literary-theme] .hero:after{animation:none!important}}
+
+/* Ajuste real das cores personalizadas: toda a ambientação deriva da cor escolhida. */
+:root[data-literary-theme],main[data-literary-theme]{--lit-glow:color-mix(in srgb,var(--lit-theme-color,var(--accent)) 30%,transparent)!important;--lit-motif:color-mix(in srgb,var(--lit-theme-color,var(--accent)) 23%,transparent)!important}
+:root[data-literary-theme] body,main[data-literary-theme]{--lit-theme-color:var(--accent)}
+:root[data-literary-theme] .hero,main[data-literary-theme] .hero{background-image:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 48%),linear-gradient(128deg,var(--surface3),var(--surface) 76%)!important}
+:root[data-literary-theme] .hero:after,main[data-literary-theme] .hero:after{color:var(--accent)!important;text-shadow:0 0 28px var(--lit-glow);opacity:.22!important}
+:root[data-literary-theme] .sectionhead h2:before,main[data-literary-theme] .sectionhead h2:before{color:var(--accent)!important;text-shadow:0 0 12px var(--lit-glow)}
+:root[data-literary-theme] .topbar:after{color:var(--accent)!important;text-shadow:0 0 12px var(--lit-glow)}
+:root[data-literary-theme] .nav button.active,:root[data-literary-theme] .bottom-nav button.active{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent),0 0 20px var(--lit-glow)!important}
+main[data-literary-theme] .primary{box-shadow:0 5px 20px var(--lit-glow)}
+main[data-literary-theme] .book .status,main[data-literary-theme] .group em{color:var(--accent)!important}
+main[data-literary-theme="romance"] .hero{background-image:radial-gradient(ellipse at 85% 10%,var(--lit-glow),transparent 42%),radial-gradient(ellipse at 15% 100%,var(--lit-motif),transparent 50%),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme="fantasia"] .hero{background-image:radial-gradient(circle at 80% 22%,var(--lit-glow) 0 2px,transparent 3px),radial-gradient(circle at 68% 60%,var(--lit-motif) 0 3px,transparent 4px),radial-gradient(ellipse at 80% 10%,var(--lit-glow),transparent 48%),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme="ficcao"] .hero{background-image:repeating-radial-gradient(circle at 88% 45%,transparent 0 18px,var(--lit-motif) 19px 20px,transparent 21px 34px),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme="suspense"] .hero{background-image:linear-gradient(115deg,transparent 35%,var(--lit-motif),transparent 72%),radial-gradient(ellipse at 90% 10%,var(--lit-glow),transparent 50%),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme="terror"] .hero{background-image:radial-gradient(ellipse at 90% 0%,var(--lit-glow),transparent 55%),linear-gradient(180deg,var(--surface3),var(--surface)),repeating-linear-gradient(90deg,transparent 0 35px,var(--lit-motif) 36px 37px,transparent 38px 70px)!important}
+main[data-literary-theme="distopia"] .hero{background-image:linear-gradient(var(--lit-motif) 1px,transparent 1px),linear-gradient(90deg,var(--lit-motif) 1px,transparent 1px),linear-gradient(130deg,var(--surface3),var(--surface))!important;background-size:24px 24px,24px 24px,auto!important}
+main[data-literary-theme="classico"] .hero{background-image:repeating-linear-gradient(0deg,transparent 0 25px,var(--lit-motif) 26px 27px),radial-gradient(ellipse at 90% 10%,var(--lit-glow),transparent 48%),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme="minimalista"] .hero{background-image:radial-gradient(circle at 85% 25%,transparent 0 32px,var(--lit-motif) 33px 34px,transparent 35px),linear-gradient(130deg,var(--surface3),var(--surface))!important}
+main[data-literary-theme] .hero:after{animation-duration:6s!important}
