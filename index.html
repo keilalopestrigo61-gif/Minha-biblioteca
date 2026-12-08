@@ -2721,6 +2721,15 @@ body.month-book-open{overflow:hidden}
 button.progress-close,button.offensive-editor-close,button.month-open-close,button.shelf-book-actions-close,button[aria-label="Fechar"],[aria-label="Fechar livro"]{align-self:flex-start;flex:0 0 38px;width:38px;min-width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:20px;line-height:1}
 @media(max-width:480px){.reading-history-book-cover{width:54px;height:78px;flex-basis:54px}.reading-history-book-heading{gap:11px}.reading-history-book-copy h2{font-size:23px}}
 
+/* Cartões de livro com ações por toque */
+.book-action-card{cursor:pointer;position:relative;transition:border-color .18s,transform .18s}
+.book-action-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.book-action-card:hover{border-color:var(--accent)}
+.book-action-hint{display:inline-block;margin-top:8px;color:var(--accent);font-size:10px;letter-spacing:.02em}
+.home-gallery-book{display:block;width:100%;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
+.home-gallery-book:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.home-gallery-book:hover img,.home-gallery-book:hover .home-gallery-placeholder{transform:translateY(-2px);border-color:var(--accent)}
+.home-gallery-book img,.home-gallery-placeholder{transition:transform .18s,border-color .18s}
 /* Painel inicial literário */
 .home-redesign{display:grid;gap:18px;margin:8px 0 26px}
 .home-quote-card,.home-redesign-section{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:17px}
@@ -3245,38 +3254,15 @@ body>.toast{z-index:40}
 <main class="shell main">
 <section class="welcome"><div><h2 id="greeting">Sua estante, suas histórias.</h2></div><span class="date-label" id="today"></span></section>
 <section class="home-redesign home-literary-diary" id="homeRedesign">
-  <section class="home-diary-opening">
-    <div class="home-diary-opening-copy">
-      <span class="eyebrow">MEU UNIVERSO LITERÁRIO</span>
-      <p id="homeQuoteText">Entre páginas, encontro novos mundos.</p>
-      <button type="button" class="home-quote-edit" onclick="editHomeQuote()" aria-label="Editar frase de abertura">Editar frase <span aria-hidden="true">✎</span></button>
-    </div>
-    <div class="home-diary-opening-mark" aria-hidden="true">❧</div>
-  </section>
 
   <section class="home-diary-section home-current-section">
-    <div class="home-diary-heading"><div><span class="eyebrow">ENTRE AS PÁGINAS</span><h2>Leituras atuais</h2><p>Histórias que estão com você agora.</p></div><button type="button" class="home-text-link" onclick="navigateMainMenu('estante')">Ver estante ›</button></div>
+    <div class="home-diary-heading"><div><span class="eyebrow">ENTRE AS PÁGINAS</span><h2>Leituras atuais</h2><p>Histórias que estão com você agora.</p></div><button type="button" class="home-text-link" onclick="shelfCategoryOpen='Lendo';navigateMainMenu('estante')">Ver estante ›</button></div>
     <div id="homeReadingPreview" class="home-reading-preview"></div>
   </section>
 
   <section class="home-diary-section">
-    <div class="home-diary-heading"><div><span class="eyebrow">CAPÍTULOS VIVIDOS</span><h2>Galeria de leituras</h2><p>Algumas das histórias que já chegaram ao fim.</p></div></div>
+    <div class="home-diary-heading"><div><span class="eyebrow">CAPÍTULOS VIVIDOS</span><h2>Capítulos vividos</h2></div></div>
     <div id="homeRecentGallery" class="home-recent-gallery"></div>
-  </section>
-
-  <section class="home-diary-section home-personal-diary">
-    <div class="home-diary-heading"><div><span class="eyebrow">PÁGINAS DO MEU DIÁRIO</span><h2>Meu diário</h2><p>Registros automáticos e lembranças escritas por você.</p></div><span class="home-diary-ornament" aria-hidden="true">✧</span></div>
-    <form id="homeDiaryForm" class="home-diary-form">
-      <label for="homeDiaryNoteInput">O que você gostaria de guardar desta leitura?</label>
-      <textarea id="homeDiaryNoteInput" maxlength="600" rows="3" placeholder="Uma frase, um sentimento ou uma lembrança..."></textarea>
-      <div class="home-diary-form-footer"><small>Suas anotações ficam salvas neste aparelho.</small><button type="submit" class="primary">Guardar lembrança</button></div>
-    </form>
-    <div id="homeDiaryNotes" class="home-diary-notes"></div>
-  </section>
-
-  <section class="home-diary-section">
-    <div class="home-diary-heading"><div><span class="eyebrow">A HISTÓRIA CONTINUA</span><h2>Linha do tempo</h2><p>Os momentos que marcaram sua jornada literária.</p></div></div>
-    <div id="homeJournalTimeline" class="home-journal-timeline"></div>
   </section>
 
   <section class="home-diary-section home-achievements-preview" id="homeAchievementsPreview">
@@ -3285,11 +3271,7 @@ body>.toast{z-index:40}
     <button type="button" class="home-text-link" onclick="scrollToHomeSection('offensiveCard')">Ver calendário literário ›</button>
   </section>
 
-  <div class="home-diary-compatibility" aria-hidden="true">
-    <span id="homeYearLabel"></span><span id="homeYearGoal"></span><span id="homeYearPages"></span><span id="homeYearFavorites"></span><span id="homeYearAverage"></span>
-    <i id="homeYearGoalBar"></i><button id="homeYearPrev" type="button"></button><button id="homeYearNext" type="button"></button>
-  </div>
-</section>
+/section>
 
 <section class="dashboard">
 <div class="hero"><h3 class="hero-brand-title"><span class="hero-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 26" width="25" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 6.5C12.8 3.8 8.2 3.1 2.5 4.2V21c5.7-1.1 10.3-.4 13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5c3.2-2.7 7.8-3.4 13.5-2.3V21c-5.7-1.1-10.3-.4-13.5 2.8V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6.5v17.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Uma página de cada vez</span></h3><p id="heroText">Registre suas leituras, acompanhe seu ritmo e deixe suas próximas histórias esperando por você.</p><div id="heroCurrentReads" class="hero-current-reads"></div><button class="primary" id="heroAction">Adicionar meu primeiro livro</button></div>
@@ -3457,7 +3439,7 @@ function readingCompletedDurationDays(book){const start=normalizeReadingDate(boo
 function doneThisYear(){const y=new Date().getFullYear();return books.filter(b=>b.status==='Lido'&&(Number(b.yearRead)===y||(b.finishDate&&b.finishDate.slice(0,4)===String(y)))).length}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 function updateDashboard(){const y=new Date().getFullYear(),read=books.filter(b=>b.status==='Lido').length,readingBooks=books.filter(b=>b.status==='Lendo'),reading=readingBooks.length,pages=books.reduce((n,b)=>n+(b.status==='Lido'?(b.pages||b.pagesRead):Math.min(b.pages||b.pagesRead,b.pagesRead)),0),done=doneThisYear(),pct=Math.min(100,Math.round(done/goal*100));$('#today').textContent=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());$('#total').textContent=books.length;$('#read').textContent=read;$('#reading').textContent=reading;$('#pages').textContent=pages.toLocaleString('pt-BR');$('#goalNumber').textContent=String(Number(done))+'/'+String(Number(goal));$('#goalCaption').textContent=done>=goal?'Meta alcançada! Que venham novas histórias.':(goal-done)+' livro(s) para alcançar sua meta de '+y+'.';$('#goalBar').style.width=pct+'%';$('#heroText').textContent=reading?reading+' leitura(s) em andamento. Continue de onde sua imaginação parou.':books.length?'Sua estante está crescendo. Que tal começar uma nova leitura?':'Monte sua estante, registre suas descobertas e acompanhe cada página lida.';$('#heroAction').textContent=books.length?'Adicionar livro':'Adicionar meu primeiro livro';const current=document.getElementById('heroCurrentReads');if(current){current.innerHTML=reading?'<span class="hero-current-title">Suas leituras atuais</span><div class="hero-current-carousel">'+readingBooks.map(b=>{const p=progress(b),cover=(b.coverData||b.cover)?'<img class="hero-current-cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'">':'<div class="hero-current-cover" aria-hidden="true"></div>';return '<button type="button" class="book hero-current-item" aria-label="Atualizar páginas lidas de '+esc(b.title)+'" onclick="updateReadingProgress(decodeURIComponent(\''+encodeURIComponent(b.id)+'\'))">'+((b.coverData||b.cover)?'<img class="cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="cover placeholder" aria-hidden="true">✧</div>')+'<div class="bookinfo"><span class="status">Lendo</span><h3>'+esc(b.title)+'</h3><p class="author">'+esc(b.author||'Autoria não informada')+'</p><div class="metadata">'+(b.pages?b.pages+' páginas':'Páginas não informadas')+' · '+p+'% concluído</div><div class="hero-reading-details"><span><b>Lendo:</b> '+(readingDurationDays(b)!==null?readingDurationDays(b)+' '+(readingDurationDays(b)===1?'dia':'dias'):'data não registrada')+'</span><span><b>Previsão:</b> '+esc(readingForecast(b))+'</span></div><div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p+'%"></span></div><div class="metadata hero-progress-hint">Toque para atualizar as páginas lidas</div></div></button>'}).join('')+'<button type="button" class="hero-current-add" onclick="openForm()"><span class="hero-current-add-icon">＋</span><strong>Adicionar livro</strong><small>Incluir uma nova leitura na sua estante</small></button></div>'+(reading>1?'<div class="hero-carousel-hint"><span>Arraste para o lado para ver mais</span><div class="hero-carousel-dots">'+Array.from({length:reading+1},(_,i)=>'<i class="'+(i===0?'active':'')+'"></i>').join('')+'</div></div>':''):'';$('#heroAction').style.display=reading?'none':'';const carousel=current.querySelector('.hero-current-carousel');if(carousel){const dots=current.querySelectorAll('.hero-carousel-dots i');carousel.addEventListener('scroll',()=>{if(!dots.length)return;const active=Math.min(dots.length-1,Math.round(carousel.scrollLeft/carousel.clientWidth));dots.forEach((dot,index)=>dot.classList.toggle('active',index===active))},{passive:true})}}}
-function bookCard(b){const p=progress(b),cover=(b.coverData||b.cover)?'<img class="cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="cover placeholder" aria-hidden="true">✧</div>';return '<article class="book"><div class="book-cover-wrap">'+cover+'</div><div class="bookinfo"><span class="status">'+esc(b.status)+'</span><h3>'+esc(b.title)+'</h3><p class="author">'+esc(b.author||'Autoria não informada')+'</p><div class="metadata">'+(b.rating?'<span class="rating">★ '+b.rating.toFixed(1).replace('.',',')+'</span>':'')+(b.favorite?'<svg class="book-favorite-mark" viewBox="0 0 24 24" aria-label="Livro favorito" role="img"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>':'')+(b.rating&&b.format?' · ':'')+(b.format?esc(b.format)+' · ':'')+(b.pages?b.pages+' pág.':'Páginas não informadas')+'</div>'+(b.status==='Lendo'||b.pagesRead?'<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p+'%"></span></div><div class="metadata">'+p+'% concluído · '+b.pagesRead+' páginas</div>':'')+'<div class="bookactions"><button class="secondary" onclick="updateReadingProgress(\''+esc(b.id)+'\')">Registrar progresso</button><button class="secondary" onclick="editBook(\''+esc(b.id)+'\')">Detalhes / editar</button><button class="secondary history-book-button" data-history-book="'+esc(b.id)+'">◷ Histórico</button></div></div></article>'}
+function bookCard(b){const p=progress(b),cover=(b.coverData||b.cover)?'<img class="cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="cover placeholder" aria-hidden="true">✧</div>';return '<article class="book book-action-card" data-book-id="'+esc(b.id)+'" role="button" tabindex="0" aria-label="Ver opções para '+esc(b.title)+'" onclick="openShelfBookActions(this.dataset.bookId)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openShelfBookActions(this.dataset.bookId)}"><div class="book-cover-wrap">'+cover+'</div><div class="bookinfo"><span class="status">'+esc(b.status)+'</span><h3>'+esc(b.title)+'</h3><p class="author">'+esc(b.author||'Autoria não informada')+'</p><div class="metadata">'+(b.rating?'<span class="rating">★ '+b.rating.toFixed(1).replace('.',',')+'</span>':'')+(b.favorite?'<svg class="book-favorite-mark" viewBox="0 0 24 24" aria-label="Livro favorito" role="img"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>':'')+(b.rating&&b.format?' · ':'')+(b.format?esc(b.format)+' · ':'')+(b.pages?b.pages+' pág.':'Páginas não informadas')+'</div>'+(b.status==='Lendo'||b.pagesRead?'<div class="bar" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p+'%"></span></div><div class="metadata">'+p+'% concluído · '+b.pagesRead+' páginas</div>':'')+'<span class="book-action-hint">Toque para ver opções</span></div></article>'}
 function imageExists(url){
  return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=url});
 }
@@ -3732,14 +3714,13 @@ function updateOffensiveCard(){
 let homeSummaryYear=new Date().getFullYear();
 let homeGenreYear=2026,homeGenreScope='year',homeGenreFilterActive=false;
 function bookHasReadingYear(book,year){const target=String(year);if(Number(book.yearRead)===Number(year)||String(book.finishDate||'').slice(0,4)===target||String(book.startDate||'').slice(0,4)===target)return true;return [...(book.progressHistory||[]),...(book.readingJournal||[])].some(entry=>String(entry?.date||'').slice(0,4)===target)}
-function editHomeQuote(){const current=safeStorageGet('minhaBibliotecaHomeQuote','Entre páginas, encontro novos mundos.');const next=prompt('Escreva sua frase para a página Início:',current);if(next===null)return;const value=next.trim().slice(0,180);try{localStorage.setItem('minhaBibliotecaHomeQuote',value)}catch(error){console.warn('Não foi possível salvar a frase',error)}const el=document.getElementById('homeQuoteText');if(el)el.textContent=value||'Entre páginas, encontro novos mundos.'}
 function scrollToHomeSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function updateHomeSections(){
  updateOffensiveCard();
  const yearBooksFor=(year)=>books.filter(b=>b.status==='Lido'&&(Number(b.yearRead)===year||(b.finishDate&&b.finishDate.slice(0,4)===String(year))));
  const yearBooks=yearBooksFor(homeSummaryYear),readingBooks=books.filter(b=>b.status==='Lendo');
- const quote=document.getElementById('homeQuoteText');if(quote)quote.textContent=safeStorageGet('minhaBibliotecaHomeQuote','Entre páginas, encontro novos mundos.')||'Entre páginas, encontro novos mundos.';
  const readingHost=document.getElementById('homeReadingPreview');if(readingHost)readingHost.innerHTML=readingBooks.length?readingBooks.slice(0,3).map(bookCard).join(''):'<div class="empty"><b>Nenhuma leitura em andamento.</b><span>Quando começar um livro, ele aparecerá aqui.</span></div>';
+ const galleryHost=document.getElementById('homeRecentGallery');if(galleryHost){const finishedBooks=books.filter(b=>b&&b.status==='Lido').sort((a,b)=>String(b.finishDate||'').localeCompare(String(a.finishDate||''))||Number(b.updatedAt||0)-Number(a.updatedAt||0)).slice(0,6);galleryHost.innerHTML=finishedBooks.length?finishedBooks.map(b=>'<button type="button" class="home-gallery-book" data-book-id="'+esc(b.id)+'" onclick="openShelfBookActions(this.dataset.bookId)" aria-label="Ver opções para '+esc(b.title)+'">'+(b.coverData||b.cover?'<img src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="home-gallery-placeholder" aria-hidden="true">❧</span>')+'<strong>'+esc(b.title||'Livro sem título')+'</strong><small>'+esc(b.author||'Autoria não informada')+'</small></button>').join(''):'<div class="home-gallery-empty">Seus livros concluídos aparecerão aqui.</div>'}
  const yearLabel=document.getElementById('homeYearLabel');if(yearLabel)yearLabel.textContent=homeSummaryYear;
  const yearNext=document.getElementById('homeYearNext'),yearPrev=document.getElementById('homeYearPrev');if(yearNext){yearNext.disabled=homeSummaryYear>=new Date().getFullYear();yearNext.onclick=()=>{homeSummaryYear=Math.min(new Date().getFullYear(),homeSummaryYear+1);updateHomeSections()}}if(yearPrev)yearPrev.onclick=()=>{homeSummaryYear--;updateHomeSections()};
  const count=document.getElementById('homeYearGoal'),bar=document.getElementById('homeYearGoalBar');if(count)count.textContent=yearBooks.length+' / '+Number(goal||0)+' livros';if(bar)bar.style.width=Math.min(100,Number(goal)>0?yearBooks.length/Number(goal)*100:0)+'%';
@@ -4362,50 +4343,5 @@ $('#applyLiteraryTheme').addEventListener('click',()=>{if(!literaryThemes[staged
 function applyMotionSettings(){const mode=localStorage.getItem(MOTION_KEY)||'on',n=localStorage.getItem(MOTION_INTENSITY_KEY)||'2';document.documentElement.dataset.motion=mode;document.documentElement.dataset.motionIntensity=n;document.querySelectorAll('[data-motion-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.motionChoice===mode));$('#motionIntensity').value=n;$('#motionIntensityValue').textContent=({'1':'Discreta','2':'Suave','3':'Expressiva'})[n]}document.querySelectorAll('[data-motion-choice]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(MOTION_KEY,b.dataset.motionChoice);applyMotionSettings()}));$('#motionIntensity').addEventListener('input',e=>{localStorage.setItem(MOTION_INTENSITY_KEY,e.target.value);applyMotionSettings()});$('#resetCustomization').addEventListener('click',()=>{[LITERARY_GLOBAL_KEY,LITERARY_SECTIONS_KEY,LITERARY_COLORS_KEY,MOTION_KEY,MOTION_INTENSITY_KEY].forEach(k=>localStorage.removeItem(k));applyLiteraryThemeState();applyMotionSettings()});applyMotionSettings();applyLiteraryThemeState();updateLiteraryPreview();function migrateReadingJournalToCalendar(){let changed=false;books.forEach(book=>{book.progressHistory=Array.isArray(book.progressHistory)?book.progressHistory:[];book.progressHistory.forEach(event=>{if(event&&/^\d{4}-\d{2}-\d{2}$/.test(String(event.date||'')))recordOffensiveProgress(event.date)});const entries=[...(book.readingJournal||[])].filter(entry=>entry&&/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));let previousPages=0,previousChapters=0;entries.forEach(entry=>{recordOffensiveProgress(entry.date);const pages=entry.pagesRead==null?null:Number(entry.pagesRead),chapters=entry.chaptersRead==null?null:Number(entry.chaptersRead);const linked=book.progressHistory.some(event=>event.journalId===entry.id),sameDay=book.progressHistory.some(event=>event.date===entry.date);if(!linked&&!sameDay&&(pages!==null||chapters!==null)){book.progressHistory.push({date:entry.date,pagesRead:pages===null?null:Math.max(0,pages-previousPages),chaptersRead:chapters===null?null:Math.max(0,chapters-previousChapters),journalId:entry.id||'',createdAt:Number(entry.createdAt)||0,currentPages:pages,currentChapters:chapters});changed=true}if(pages!==null)previousPages=Math.max(previousPages,pages);if(chapters!==null)previousChapters=Math.max(previousChapters,chapters)});});if(changed)save()}
 load();loadCollections();loadPurchases();try{migrateReadingJournalToCalendar()}catch(error){console.error('Falha ao sincronizar calendário. A biblioteca continuará disponível.',error)}try{render()}catch(error){console.error('Falha ao desenhar a tela inicial',error)}loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
 </script><script src="./achievements.js"></script><script src="./animations.js"></script><link rel="stylesheet" href="./literary-themes.css"><script src="./literary-themes.js"></script>
-<script id="home-literary-diary-script">
-(()=>{'use strict';
-const STORE='minhaBibliotecaLiteraryDiaryEntriesV1';
-const $=id=>document.getElementById(id);
-const safe=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const dateKey=()=>typeof localDateKey==='function'?localDateKey():new Date().toISOString().slice(0,10);
-const dateLabel=value=>{if(!value)return '';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';return new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(m[1]),Number(m[2])-1,Number(m[3]))).replace('.','')};
-const notes=()=>{try{const data=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(data)?data.filter(x=>x&&typeof x.text==='string'):[]}catch(_){return []}};
-const saveNotes=data=>{try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(_){if(typeof toast==='function')toast('Não foi possível guardar a lembrança neste aparelho.');return false}};
-function renderGallery(){
- const host=$('homeRecentGallery');if(!host)return;
- const recent=(Array.isArray(books)?books:[]).filter(b=>b&&b.status==='Lido').sort((a,b)=>String(b.finishDate||'').localeCompare(String(a.finishDate||''))||Number(b.updatedAt||0)-Number(a.updatedAt||0)).slice(0,9);
- host.innerHTML=recent.length?recent.map(b=>'<article class="home-gallery-book">'+(b.coverData||b.cover?'<img src="'+safe(b.coverData||b.cover)+'" alt="Capa de '+safe(b.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="home-gallery-placeholder" aria-hidden="true">❧</div>')+'<strong>'+safe(b.title||'Livro sem título')+'</strong><small>'+safe(b.author||'Autoria não informada')+'</small></article>').join(''):'<div class="home-gallery-empty">Suas próximas leituras concluídas aparecerão aqui, formando uma galeria das histórias vividas.</div>';
-}
-function collectEvents(){
- const events=[];const all=Array.isArray(books)?books:[];
- all.forEach(book=>{
-  if(!book)return;const title=String(book.title||'Livro sem título');
-  const start=String(book.startDate||'').slice(0,10),finish=String(book.finishDate||'').slice(0,10);
-  if(/^\d{4}-\d{2}-\d{2}$/.test(start))events.push({date:start,title:'Começou a leitura',detail:title,kind:'start'});
-  if(/^\d{4}-\d{2}-\d{2}$/.test(finish))events.push({date:finish,title:'Concluiu uma história',detail:title,kind:'finish'});
-  (Array.isArray(book.progressHistory)?book.progressHistory:[]).forEach(entry=>{
-   const date=String(entry?.date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
-   const pages=Number(entry.pagesRead)||0,percent=Number(entry.progressPercent);
-   events.push({date,title:'Registrou uma leitura',detail:title+(pages>0?' · '+pages+' páginas lidas':Number.isFinite(percent)&&percent>0?' · '+Math.round(percent)+'% concluídos':''),kind:'progress'});
-  });
- });
- const seen=new Set();return events.filter(e=>{const key=[e.date,e.kind,e.detail].join('|');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
-}
-function renderNotes(){
- const host=$('homeDiaryNotes');if(!host)return;const data=notes().sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0));
- host.innerHTML=data.length?data.slice(0,6).map(item=>'<article class="home-diary-note"><p>'+safe(item.text)+'</p><footer><time>'+safe(dateLabel(item.date))+'</time><button type="button" data-diary-delete="'+safe(item.id)+'">Excluir</button></footer></article>').join(''):'<div class="home-journal-empty">Suas lembranças escritas aparecerão aqui.</div>';
-}
-function renderTimeline(){
- const host=$('homeJournalTimeline');if(!host)return;
- const automatic=collectEvents(),manual=notes().map(n=>({date:n.date,title:'Uma lembrança do diário',detail:n.text,kind:'note'}));
- const events=[...automatic,...manual].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,12);
- host.innerHTML=events.length?events.map(e=>'<article class="home-journal-event"><time class="home-journal-date">'+safe(dateLabel(e.date))+'</time><span class="home-journal-dot" aria-hidden="true"></span><div class="home-journal-copy"><strong>'+safe(e.title)+'</strong><small>'+safe(e.detail)+'</small></div></article>').join(''):'<div class="home-journal-empty">Quando você iniciar uma leitura ou registrar seu progresso, os momentos aparecerão nesta linha do tempo.</div>';
-}
-function refresh(){renderGallery();renderNotes();renderTimeline()}
-const form=$('homeDiaryForm');if(form)form.addEventListener('submit',event=>{event.preventDefault();const input=$('homeDiaryNoteInput'),value=String(input?.value||'').trim();if(!value)return;const data=notes();data.push({id:'note-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:dateKey(),createdAt:Date.now(),text:value.slice(0,600)});if(saveNotes(data)){input.value='';refresh();if(typeof toast==='function')toast('Lembrança guardada no diário.')}});
-document.addEventListener('click',event=>{const button=event.target.closest('[data-diary-delete]');if(!button)return;const id=button.getAttribute('data-diary-delete');if(!id||!confirm('Excluir esta lembrança do diário?'))return;saveNotes(notes().filter(x=>x.id!==id));refresh()});
-const oldRender=window.render;if(typeof oldRender==='function'){window.render=function(){oldRender.apply(this,arguments);const isHome=typeof page!=='undefined'&&page==='inicio';if(isHome){['.dashboard','.year-summary','.home-metrics','.purchase-preview','.home-extras','.backup','.home-genres-preview'].forEach(selector=>{document.querySelectorAll(selector).forEach(el=>{el.hidden=true;el.style.setProperty('display','none','important')})});refresh()}}}
-window.renderLiteraryDiaryHome=refresh;if(typeof window.render==='function')window.render();else refresh();
-})();
-</script>
+
 </body></html>
