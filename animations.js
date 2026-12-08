@@ -29,7 +29,7 @@
     const layer=document.createElement('div');
     layer.className='magic-particle-layer';
     layer.setAttribute('aria-hidden','true');
-    const symbols=['✦','✧','⋆','·','✧','✦','⋆','✧','·','✦','✧','⋆'];
+    const theme=root.dataset.literaryTheme||(main&&main.dataset.literaryTheme)||'';const themeSymbols={romance:['❀','✿','❦','·','❀','✿','❦','·'],fantasia:['✦','✧','⋆','✴','✧','✦','⋆','✧'],ficcao:['⌬','◎','◉','·','⌬','◎','◉','·'],suspense:['◈','⌕','◆','·','◈','⌕','◆','·'],terror:['☾','✧','♜','·','☽','✧','♜','·'],distopia:['▥','⌁','▦','·','▥','⌁','▦','·'],classico:['❧','✧','❦','·','❧','✧','❦','·'],minimalista:['○','◌','·','○','◌','·']};const symbols=themeSymbols[theme]||['✦','✧','⋆','·','✧','✦','⋆','✧'];layer.dataset.theme=theme;
     for(let i=0;i<count;i++){
       const particle=document.createElement('span');
       particle.className='magic-particle';
