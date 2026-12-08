@@ -4355,4 +4355,10 @@ html,body{background:#000!important;background-color:#000!important}
 .topbar,.topbar:focus-within{background:#000!important;background-color:#000!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:#000!important}
 .topbar::before,.topbar::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
 </style>
+
+<style id="uniform-top-shell-background">
+/* O tema literário também colore o .shell interno do cabeçalho. Neutraliza apenas esse contêiner para eliminar as faixas acima e abaixo do topo. */
+.topbar,.topbar>.shell,.topbar>.shell.toprow{background:#000!important;background-color:#000!important;background-image:none!important;box-shadow:none!important}
+:root[data-literary-theme] .topbar>.shell,:root[data-literary-theme] .topbar>.shell.toprow{background:#000!important;background-color:#000!important;background-image:none!important}
+</style>
 </body></html>
