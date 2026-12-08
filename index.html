@@ -3182,18 +3182,113 @@ body>.toast{z-index:40}
 .home-shortcut-grid button>i{position:absolute;right:10px;top:12px;color:var(--soft);font-size:12px;font-style:normal}
 @media(max-width:380px){.home-shortcut-grid{gap:7px}.home-shortcut-grid button{padding:12px 8px;min-height:126px}.home-shortcut-grid button small{font-size:8px}}
 :root[data-literary-theme],main[data-literary-theme]{--lit-glow:color-mix(in srgb,var(--accent) 23%,transparent)!important;--lit-motif:color-mix(in srgb,var(--accent) 17%,transparent)!important}
-</style></head>
+</style>
+<style id="home-literary-diary">
+#homeRedesign.home-literary-diary{display:grid;grid-template-columns:minmax(0,1fr);gap:19px;margin:9px 0 26px}
+.home-diary-opening{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:210px;padding:clamp(23px,5vw,42px);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:25px;background:radial-gradient(ellipse at 86% 16%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 45%),linear-gradient(130deg,var(--surface2),var(--surface));}
+.home-diary-opening-copy{position:relative;z-index:1;max-width:720px}.home-diary-opening .eyebrow{color:var(--accent);letter-spacing:2.2px}
+.home-diary-opening-copy>p{margin:17px 0 14px;font:clamp(30px,5.6vw,49px)/1.12 Georgia,serif;letter-spacing:-.8px;text-wrap:balance}
+.home-diary-opening-mark{position:absolute;right:5%;bottom:-65px;color:color-mix(in srgb,var(--accent) 16%,transparent);font:clamp(150px,25vw,250px)/1 Georgia,serif;transform:rotate(-15deg);pointer-events:none}
+.home-quote-edit{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted);font-size:10px}
+.home-quote-edit span{color:var(--accent);font-size:14px}
+.home-diary-section{min-width:0;padding:clamp(17px,3vw,24px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface2) 48%,var(--surface)))}
+.home-diary-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.home-diary-heading .eyebrow{font-size:9px;letter-spacing:1.8px;color:var(--accent)}
+.home-diary-heading h2{margin:5px 0 3px;font:clamp(23px,4vw,29px)/1.1 Georgia,serif;letter-spacing:-.3px}
+.home-diary-heading p{margin:0;color:var(--muted);font-size:11px}
+.home-diary-heading .home-text-link{white-space:nowrap}
+.home-reading-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:11px;margin-top:13px}
+.home-reading-preview .book{height:100%;min-height:148px;padding:11px;border-radius:15px;background:var(--surface2);border-color:var(--line)}
+.home-reading-preview .cover{width:78px;height:116px;flex-basis:78px}
+.home-reading-preview .book h3{font-size:16px}
+.home-reading-preview .empty{padding:22px 14px}
+.home-recent-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.home-gallery-book{min-width:0;text-align:center}
+.home-gallery-book img,.home-gallery-placeholder{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--surface2);box-shadow:0 8px 20px #0002}
+.home-gallery-placeholder{display:grid;place-items:center;color:var(--accent);font:36px Georgia}
+.home-gallery-book strong{display:block;margin:8px 2px 2px;font:14px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.home-gallery-book small{display:block;color:var(--muted);font-size:10px}
+.home-gallery-empty{grid-column:1/-1;padding:22px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:12px;text-align:center}
+.home-diary-ornament{color:var(--accent);font:28px Georgia}
+.home-diary-form{display:grid;gap:9px;padding:15px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--surface2) 60%,var(--surface))}
+.home-diary-form label{font:15px Georgia,serif}
+.home-diary-form textarea{width:100%;resize:vertical;min-height:76px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font:13px/1.5 inherit}
+.home-diary-form textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.home-diary-form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-diary-form-footer small{color:var(--muted);font-size:9px}
+.home-diary-form-footer button{padding:8px 12px;font-size:10px}
+.home-diary-notes{display:grid;gap:9px;margin-top:13px}
+.home-diary-note{padding:13px 14px;border-left:2px solid var(--accent);border-radius:0 12px 12px 0;background:var(--surface2)}
+.home-diary-note p{margin:0;font:15px/1.5 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.home-diary-note footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:0;text-align:left}
+.home-diary-note time{color:var(--muted);font-size:9px}
+.home-diary-note button{padding:3px 7px;border:0;background:transparent;color:var(--muted);font-size:10px}
+.home-journal-timeline{display:grid;gap:0}
+.home-journal-event{position:relative;display:grid;grid-template-columns:76px 18px minmax(0,1fr);gap:10px;min-height:65px}
+.home-journal-event:not(:last-child):before{content:"";position:absolute;left:94px;top:19px;bottom:-1px;width:1px;background:var(--line)}
+.home-journal-date{padding-top:2px;color:var(--muted);font-size:10px;text-align:right}
+.home-journal-dot{position:relative;z-index:1;width:10px;height:10px;margin:5px auto 0;border:2px solid var(--accent);border-radius:50%;background:var(--surface)}
+.home-journal-copy{padding:0 0 16px;min-width:0}
+.home-journal-copy strong{display:block;font:15px Georgia,serif;overflow-wrap:anywhere}
+.home-journal-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.home-journal-empty{padding:17px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:11px}
+.home-literary-diary .home-achievements-preview{background:linear-gradient(145deg,var(--surface2),var(--surface))}
+.home-literary-diary .home-achievements-preview .home-diary-heading{margin-bottom:8px}
+.home-literary-diary .home-achievements-preview .home-text-link{margin-top:12px}
+.home-diary-compatibility{display:none!important}
+@media(max-width:520px){#homeRedesign.home-literary-diary{gap:13px}.home-diary-opening{min-height:175px;padding:22px 19px;border-radius:20px}.home-diary-opening-copy>p{font-size:31px;max-width:14ch}.home-diary-section{padding:16px;border-radius:19px}.home-recent-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.home-gallery-book strong{font-size:12px}.home-journal-event{grid-template-columns:61px 16px minmax(0,1fr);gap:8px}.home-journal-event:not(:last-child):before{left:81px}.home-diary-form-footer{align-items:flex-start;flex-direction:column}.home-diary-form-footer button{align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){.home-literary-diary *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
 <body>
 <header class="topbar"><div class="shell toprow"><div class="identity"><div class="mark" aria-hidden="true"><svg viewBox="0 0 48 42" width="32" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 12C18.5 7.8 10.8 7 3.5 9.1v25.2c8-2.1 15.2-.8 20.5 4.2V12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12c5.5-4.2 13.2-5 20.5-2.9v25.2c-8-2.1-15.2-.8-20.5 4.2V12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12v26.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m36 2 1.8 4.2L42 8l-4.2 1.8L36 14l-1.8-4.2L30 8l4.2-1.8L36 2Z" fill="currentColor"/></svg></div><div><div class="brandname">Seu universo<br>literário</div></div></div><div class="head-actions"><button class="install-btn settings-icon-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Personalizar aplicativo" title="Personalizar aplicativo">⚙</button><button class="primary" id="addBtn">＋ Adicionar livro</button><div class="theme-panel hidden" id="themePanel" role="dialog" aria-modal="true" aria-labelledby="customizationTitle"><div class="customization-dialog"><div class="customization-head"><div><span class="eyebrow">APARÊNCIA DO APLICATIVO</span><h2 id="customizationTitle">Personalizar aplicativo</h2><p>Configure o visual e acompanhe as mudanças na prévia.</p></div><button type="button" class="customization-close" id="closeCustomization" aria-label="Fechar">×</button></div><section class="customization-section"><h3>Tema</h3><div class="theme-mode"><button type="button" data-theme-choice="light">☀ Claro</button><button type="button" data-theme-choice="dark">☾ Escuro</button></div></section><section class="customization-section"><h3>Cor de destaque</h3><p>Escolha qualquer cor ou informe um código.</p><div class="custom-color-row"><input id="customAccentColor" type="color" value="#9eae8c" aria-label="Selecionar cor de destaque"><input id="customAccentHex" class="control" type="text" value="#9EAE8C" maxlength="7" aria-label="Código hexadecimal da cor"><button type="button" class="quiet" id="resetAccent">Padrão</button></div><div class="accent-heading">Cores sugeridas</div><div class="accent-options" role="group" aria-label="Cores sugeridas"><button type="button" class="accent-swatch" data-accent-choice="sage" aria-label="Verde sálvia" title="Verde sálvia"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="terracotta" aria-label="Terracota" title="Terracota"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="rose" aria-label="Rosa antigo" title="Rosa antigo"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="blue" aria-label="Azul acinzentado" title="Azul acinzentado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="gold" aria-label="Dourado" title="Dourado"><span></span></button><button type="button" class="accent-swatch" data-accent-choice="purple" aria-label="Roxo" title="Roxo"><span></span></button></div></section><section class="customization-section"><h3>Tipografia</h3><p>As opções anteriores voltaram, com uma nova variação contemporânea.</p><p>Visualize cada família tipográfica antes de escolher.</p><div class="font-choice-grid"><button type="button" data-font-choice="modern"><strong>Moderna</strong><small style="font-family:'Nunito Sans',sans-serif">Aa Bb 0123</small><em>Nunito Sans</em></button><button type="button" data-font-choice="editorial"><strong>Editorial</strong><small style="font-family:'Lora',serif">Aa Bb 0123</small><em>Lora</em></button><button type="button" data-font-choice="classic"><strong>Clássica</strong><small style="font-family:'Cormorant Garamond',serif">Aa Bb 0123</small><em>Cormorant Garamond</em></button><button type="button" data-font-choice="handwritten"><strong>Manuscrita</strong><small style="font-family:'Caveat',cursive">Aa Bb 0123</small><em>Caveat</em></button><button type="button" data-font-choice="fantasy"><strong>Fantasia</strong><small style="font-family:'Cinzel Decorative',serif">Aa Bb 0123</small><em>Cinzel Decorative</em></button><button type="button" data-font-choice="geometric"><strong>Geométrica</strong><small style="font-family:'Montserrat',sans-serif">Aa Bb 0123</small><em>Montserrat</em></button></div></section><section class="customization-section"><h3>Temas literários</h3><p>Escolha uma atmosfera inspirada nos gêneros.</p><div class="literary-theme-grid"><button type="button" data-literary-theme="romance"><i data-symbol="❦"></i><strong>Romance</strong><small>Pétalas, cartas e ornamentos delicados</small></button><button type="button" data-literary-theme="fantasia"><i data-symbol="✧"></i><strong>Fantasia</strong><small>Estrelas, constelações e magia</small></button><button type="button" data-literary-theme="ficcao"><i data-symbol="◎"></i><strong>Ficção científica</strong><small>Órbitas, circuitos e geometria</small></button><button type="button" data-literary-theme="suspense"><i data-symbol="⌕"></i><strong>Suspense</strong><small>Sombras, pistas e linhas diagonais</small></button><button type="button" data-literary-theme="terror"><i data-symbol="☾"></i><strong>Terror</strong><small>Lua, arquitetura gótica e névoa</small></button><button type="button" data-literary-theme="distopia"><i data-symbol="⌁"></i><strong>Distopia</strong><small>Estruturas urbanas e traços industriais</small></button><button type="button" data-literary-theme="classico"><i data-symbol="❧"></i><strong>Clássico</strong><small>Gravuras, ornamentos e páginas antigas</small></button><button type="button" data-literary-theme="minimalista"><i data-symbol="◌"></i><strong>Minimalista</strong><small>Espaço, formas simples e equilíbrio</small></button></div><div class="literary-theme-controls"><label>Aplicar em<select id="literaryThemeScope" class="control"><option value="global">Todo o aplicativo</option><option value="section">Uma seção específica</option></select></label><label id="literarySectionWrap" class="hidden">Seção<select id="literaryThemeSection" class="control"><option value="inicio">Início</option><option value="estante">Estante</option><option value="colecoes">Coleções</option><option value="metas">Dados e conquistas</option><option value="buscar">Buscar livros</option><option value="compras">Lista de compras</option><option value="generos">Gêneros</option><option value="autores">Autores</option><option value="series">Séries</option></select></label></div><div class="literary-theme-preview" id="literaryThemePreview"><div class="literary-preview-cover">Aa</div><div><strong>Uma nova atmosfera</strong><small>Seu universo literário</small><i><b></b></i></div></div><button type="button" class="primary" id="applyLiteraryTheme" disabled>Aplicar tema selecionado</button><p id="literaryThemeNote" class="literary-theme-note">Escolha um tema para visualizar antes de aplicar.</p></section><section class="customization-section"><h3>Animações</h3><p>Controle os movimentos das transições e interações.</p><div class="theme-mode"><button type="button" data-motion-choice="on">Ativadas</button><button type="button" data-motion-choice="off">Desativadas</button></div><label class="customization-range">Intensidade <input id="motionIntensity" type="range" min="1" max="3" value="2"><output id="motionIntensityValue">Suave</output></label></section><section class="customization-preview"><span>PRÉVIA</span><div class="custom-preview-card"><div class="custom-preview-mark">Aa</div><div><strong>Minha Biblioteca</strong><small>Uma aparência com a sua identidade.</small></div><button type="button">Destaque</button></div></section><div class="customization-footer"><button type="button" class="quiet" id="resetCustomization">Restaurar padrão</button><button type="button" class="primary" id="closeCustomizationDone">Concluir</button></div></div></div></div></header>
 <main class="shell main">
 <section class="welcome"><div><h2 id="greeting">Sua estante, suas histórias.</h2></div><span class="date-label" id="today"></span></section>
-<section class="home-redesign" id="homeRedesign">
-  <section class="home-quote-card"><div class="home-quote-top"><span class="eyebrow">SEU CANTINHO LITERÁRIO</span><button type="button" class="home-quote-edit" onclick="editHomeQuote()" aria-label="Editar frase">✎</button></div><p id="homeQuoteText">Entre páginas, encontro novos mundos.</p></section>
-  <section class="home-shortcuts"><div class="home-shortcuts-heading"><span class="eyebrow">EXPLORE</span><h2>Seu espaço literário</h2></div><div class="home-shortcut-grid"><button type="button" onclick="navigateMainMenu('estante')"><span class="shortcut-symbol" aria-hidden="true">▤</span><strong>Estante</strong><small>Seus livros e leituras</small><i aria-hidden="true">↗</i></button><button type="button" onclick="scrollToHomeSection('homeAchievementsPreview')"><span class="shortcut-symbol" aria-hidden="true">✧</span><strong>Conquistas</strong><small>Marcos da sua jornada</small><i aria-hidden="true">↗</i></button><button type="button" onclick="navigateMainMenu('compras')"><span class="shortcut-symbol" aria-hidden="true">♡</span><strong>Lista de desejos</strong><small>Próximas aquisições</small><i aria-hidden="true">↗</i></button></div></section>
-  <section class="home-redesign-section"><div class="home-redesign-heading"><div><span class="eyebrow">AGORA</span><h2>Leituras atuais</h2></div><button type="button" class="home-text-link" onclick="navigateMainMenu('estante')">Ver estante ›</button></div><div id="homeReadingPreview" class="home-reading-preview"></div></section>
-  <section class="home-redesign-section home-year-card"><div class="home-redesign-heading"><div><span class="eyebrow">SUA RETROSPECTIVA</span><h2>Resumo do ano</h2></div><div class="home-year-switch"><button type="button" id="homeYearPrev" aria-label="Ano anterior">‹</button><strong id="homeYearLabel"></strong><button type="button" id="homeYearNext" aria-label="Próximo ano">›</button></div></div><div class="home-goal"><div><span>Meta</span><strong id="homeYearGoal">0 / 0 livros</strong></div><div class="home-goal-track"><i id="homeYearGoalBar"></i></div></div><div class="home-year-metrics"><article><span>◷</span><strong id="homeYearPages">0</strong><small>Páginas</small></article><article><span>♡</span><strong id="homeYearFavorites">0</strong><small>Favoritos</small></article><article><span>☆</span><strong id="homeYearAverage">0,00</strong><small>Média de nota</small></article></div><button type="button" class="home-other-years" onclick="navigateMainMenu('metas')">Ver outros anos <span>›</span></button></section>
-  <section class="home-redesign-section home-achievements-preview" id="homeAchievementsPreview"><div class="home-redesign-heading"><div><span class="eyebrow">SUAS CONQUISTAS</span><h2>Conquistas</h2></div><span id="homeAchievementCount" class="home-achievement-count">0 desbloqueadas</span></div><div id="homeAchievementHighlights" class="home-achievement-highlights"></div><button type="button" class="home-text-link" onclick="scrollToHomeSection('offensiveCard')">Ver conquistas ›</button></section>
-  
+<section class="home-redesign home-literary-diary" id="homeRedesign">
+  <section class="home-diary-opening">
+    <div class="home-diary-opening-copy">
+      <span class="eyebrow">MEU UNIVERSO LITERÁRIO</span>
+      <p id="homeQuoteText">Entre páginas, encontro novos mundos.</p>
+      <button type="button" class="home-quote-edit" onclick="editHomeQuote()" aria-label="Editar frase de abertura">Editar frase <span aria-hidden="true">✎</span></button>
+    </div>
+    <div class="home-diary-opening-mark" aria-hidden="true">❧</div>
+  </section>
+
+  <section class="home-diary-section home-current-section">
+    <div class="home-diary-heading"><div><span class="eyebrow">ENTRE AS PÁGINAS</span><h2>Leituras atuais</h2><p>Histórias que estão com você agora.</p></div><button type="button" class="home-text-link" onclick="navigateMainMenu('estante')">Ver estante ›</button></div>
+    <div id="homeReadingPreview" class="home-reading-preview"></div>
+  </section>
+
+  <section class="home-diary-section">
+    <div class="home-diary-heading"><div><span class="eyebrow">CAPÍTULOS VIVIDOS</span><h2>Galeria de leituras</h2><p>Algumas das histórias que já chegaram ao fim.</p></div></div>
+    <div id="homeRecentGallery" class="home-recent-gallery"></div>
+  </section>
+
+  <section class="home-diary-section home-personal-diary">
+    <div class="home-diary-heading"><div><span class="eyebrow">PÁGINAS DO MEU DIÁRIO</span><h2>Meu diário</h2><p>Registros automáticos e lembranças escritas por você.</p></div><span class="home-diary-ornament" aria-hidden="true">✧</span></div>
+    <form id="homeDiaryForm" class="home-diary-form">
+      <label for="homeDiaryNoteInput">O que você gostaria de guardar desta leitura?</label>
+      <textarea id="homeDiaryNoteInput" maxlength="600" rows="3" placeholder="Uma frase, um sentimento ou uma lembrança..."></textarea>
+      <div class="home-diary-form-footer"><small>Suas anotações ficam salvas neste aparelho.</small><button type="submit" class="primary">Guardar lembrança</button></div>
+    </form>
+    <div id="homeDiaryNotes" class="home-diary-notes"></div>
+  </section>
+
+  <section class="home-diary-section">
+    <div class="home-diary-heading"><div><span class="eyebrow">A HISTÓRIA CONTINUA</span><h2>Linha do tempo</h2><p>Os momentos que marcaram sua jornada literária.</p></div></div>
+    <div id="homeJournalTimeline" class="home-journal-timeline"></div>
+  </section>
+
+  <section class="home-diary-section home-achievements-preview" id="homeAchievementsPreview">
+    <div class="home-diary-heading"><div><span class="eyebrow">PEQUENAS GRANDES CONQUISTAS</span><h2>Honrarias literárias</h2></div><span id="homeAchievementCount" class="home-achievement-count">0 desbloqueadas</span></div>
+    <div id="homeAchievementHighlights" class="home-achievement-highlights"></div>
+    <button type="button" class="home-text-link" onclick="scrollToHomeSection('offensiveCard')">Ver calendário literário ›</button>
+  </section>
+
+  <div class="home-diary-compatibility" aria-hidden="true">
+    <span id="homeYearLabel"></span><span id="homeYearGoal"></span><span id="homeYearPages"></span><span id="homeYearFavorites"></span><span id="homeYearAverage"></span>
+    <i id="homeYearGoalBar"></i><button id="homeYearPrev" type="button"></button><button id="homeYearNext" type="button"></button>
+  </div>
 </section>
 
 <section class="dashboard">
@@ -4266,4 +4361,51 @@ document.querySelectorAll('[data-literary-theme]').forEach(b=>b.addEventListener
 $('#applyLiteraryTheme').addEventListener('click',()=>{if(!literaryThemes[stagedLiteraryTheme])return;if($('#literaryThemeScope').value==='section'){const m=safeThemeMap();m[$('#literaryThemeSection').value]=stagedLiteraryTheme;localStorage.setItem(LITERARY_SECTIONS_KEY,JSON.stringify(m))}else localStorage.setItem(LITERARY_GLOBAL_KEY,stagedLiteraryTheme);applyLiteraryThemeState();updateLiteraryPreview();toast('Tema '+literaryThemes[stagedLiteraryTheme].label+' aplicado ♡')});
 function applyMotionSettings(){const mode=localStorage.getItem(MOTION_KEY)||'on',n=localStorage.getItem(MOTION_INTENSITY_KEY)||'2';document.documentElement.dataset.motion=mode;document.documentElement.dataset.motionIntensity=n;document.querySelectorAll('[data-motion-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.motionChoice===mode));$('#motionIntensity').value=n;$('#motionIntensityValue').textContent=({'1':'Discreta','2':'Suave','3':'Expressiva'})[n]}document.querySelectorAll('[data-motion-choice]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem(MOTION_KEY,b.dataset.motionChoice);applyMotionSettings()}));$('#motionIntensity').addEventListener('input',e=>{localStorage.setItem(MOTION_INTENSITY_KEY,e.target.value);applyMotionSettings()});$('#resetCustomization').addEventListener('click',()=>{[LITERARY_GLOBAL_KEY,LITERARY_SECTIONS_KEY,LITERARY_COLORS_KEY,MOTION_KEY,MOTION_INTENSITY_KEY].forEach(k=>localStorage.removeItem(k));applyLiteraryThemeState();applyMotionSettings()});applyMotionSettings();applyLiteraryThemeState();updateLiteraryPreview();function migrateReadingJournalToCalendar(){let changed=false;books.forEach(book=>{book.progressHistory=Array.isArray(book.progressHistory)?book.progressHistory:[];book.progressHistory.forEach(event=>{if(event&&/^\d{4}-\d{2}-\d{2}$/.test(String(event.date||'')))recordOffensiveProgress(event.date)});const entries=[...(book.readingJournal||[])].filter(entry=>entry&&/^\d{4}-\d{2}-\d{2}$/.test(String(entry.date||''))).sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt||0)-Number(b.createdAt||0));let previousPages=0,previousChapters=0;entries.forEach(entry=>{recordOffensiveProgress(entry.date);const pages=entry.pagesRead==null?null:Number(entry.pagesRead),chapters=entry.chaptersRead==null?null:Number(entry.chaptersRead);const linked=book.progressHistory.some(event=>event.journalId===entry.id),sameDay=book.progressHistory.some(event=>event.date===entry.date);if(!linked&&!sameDay&&(pages!==null||chapters!==null)){book.progressHistory.push({date:entry.date,pagesRead:pages===null?null:Math.max(0,pages-previousPages),chaptersRead:chapters===null?null:Math.max(0,chapters-previousChapters),journalId:entry.id||'',createdAt:Number(entry.createdAt)||0,currentPages:pages,currentChapters:chapters});changed=true}if(pages!==null)previousPages=Math.max(previousPages,pages);if(chapters!==null)previousChapters=Math.max(previousChapters,chapters)});});if(changed)save()}
 load();loadCollections();loadPurchases();try{migrateReadingJournalToCalendar()}catch(error){console.error('Falha ao sincronizar calendário. A biblioteca continuará disponível.',error)}try{render()}catch(error){console.error('Falha ao desenhar a tela inicial',error)}loadMissingCovers();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let reloadedForController=false;navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Atualização do aplicativo indisponível',error));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForController){reloadedForController=true;location.reload()}})});
-</script><script src="./achievements.js"></script><script src="./animations.js"></script><link rel="stylesheet" href="./literary-themes.css"><script src="./literary-themes.js"></script></body></html>
+</script><script src="./achievements.js"></script><script src="./animations.js"></script><link rel="stylesheet" href="./literary-themes.css"><script src="./literary-themes.js"></script>
+<script id="home-literary-diary-script">
+(()=>{'use strict';
+const STORE='minhaBibliotecaLiteraryDiaryEntriesV1';
+const $=id=>document.getElementById(id);
+const safe=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const dateKey=()=>typeof localDateKey==='function'?localDateKey():new Date().toISOString().slice(0,10);
+const dateLabel=value=>{if(!value)return '';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';return new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(m[1]),Number(m[2])-1,Number(m[3]))).replace('.','')};
+const notes=()=>{try{const data=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(data)?data.filter(x=>x&&typeof x.text==='string'):[]}catch(_){return []}};
+const saveNotes=data=>{try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(_){if(typeof toast==='function')toast('Não foi possível guardar a lembrança neste aparelho.');return false}};
+function renderGallery(){
+ const host=$('homeRecentGallery');if(!host)return;
+ const recent=(Array.isArray(books)?books:[]).filter(b=>b&&b.status==='Lido').sort((a,b)=>String(b.finishDate||'').localeCompare(String(a.finishDate||''))||Number(b.updatedAt||0)-Number(a.updatedAt||0)).slice(0,9);
+ host.innerHTML=recent.length?recent.map(b=>'<article class="home-gallery-book">'+(b.coverData||b.cover?'<img src="'+safe(b.coverData||b.cover)+'" alt="Capa de '+safe(b.title)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="home-gallery-placeholder" aria-hidden="true">❧</div>')+'<strong>'+safe(b.title||'Livro sem título')+'</strong><small>'+safe(b.author||'Autoria não informada')+'</small></article>').join(''):'<div class="home-gallery-empty">Suas próximas leituras concluídas aparecerão aqui, formando uma galeria das histórias vividas.</div>';
+}
+function collectEvents(){
+ const events=[];const all=Array.isArray(books)?books:[];
+ all.forEach(book=>{
+  if(!book)return;const title=String(book.title||'Livro sem título');
+  const start=String(book.startDate||'').slice(0,10),finish=String(book.finishDate||'').slice(0,10);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(start))events.push({date:start,title:'Começou a leitura',detail:title,kind:'start'});
+  if(/^\d{4}-\d{2}-\d{2}$/.test(finish))events.push({date:finish,title:'Concluiu uma história',detail:title,kind:'finish'});
+  (Array.isArray(book.progressHistory)?book.progressHistory:[]).forEach(entry=>{
+   const date=String(entry?.date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+   const pages=Number(entry.pagesRead)||0,percent=Number(entry.progressPercent);
+   events.push({date,title:'Registrou uma leitura',detail:title+(pages>0?' · '+pages+' páginas lidas':Number.isFinite(percent)&&percent>0?' · '+Math.round(percent)+'% concluídos':''),kind:'progress'});
+  });
+ });
+ const seen=new Set();return events.filter(e=>{const key=[e.date,e.kind,e.detail].join('|');if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+}
+function renderNotes(){
+ const host=$('homeDiaryNotes');if(!host)return;const data=notes().sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(b.createdAt||0)-Number(a.createdAt||0));
+ host.innerHTML=data.length?data.slice(0,6).map(item=>'<article class="home-diary-note"><p>'+safe(item.text)+'</p><footer><time>'+safe(dateLabel(item.date))+'</time><button type="button" data-diary-delete="'+safe(item.id)+'">Excluir</button></footer></article>').join(''):'<div class="home-journal-empty">Suas lembranças escritas aparecerão aqui.</div>';
+}
+function renderTimeline(){
+ const host=$('homeJournalTimeline');if(!host)return;
+ const automatic=collectEvents(),manual=notes().map(n=>({date:n.date,title:'Uma lembrança do diário',detail:n.text,kind:'note'}));
+ const events=[...automatic,...manual].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,12);
+ host.innerHTML=events.length?events.map(e=>'<article class="home-journal-event"><time class="home-journal-date">'+safe(dateLabel(e.date))+'</time><span class="home-journal-dot" aria-hidden="true"></span><div class="home-journal-copy"><strong>'+safe(e.title)+'</strong><small>'+safe(e.detail)+'</small></div></article>').join(''):'<div class="home-journal-empty">Quando você iniciar uma leitura ou registrar seu progresso, os momentos aparecerão nesta linha do tempo.</div>';
+}
+function refresh(){renderGallery();renderNotes();renderTimeline()}
+const form=$('homeDiaryForm');if(form)form.addEventListener('submit',event=>{event.preventDefault();const input=$('homeDiaryNoteInput'),value=String(input?.value||'').trim();if(!value)return;const data=notes();data.push({id:'note-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:dateKey(),createdAt:Date.now(),text:value.slice(0,600)});if(saveNotes(data)){input.value='';refresh();if(typeof toast==='function')toast('Lembrança guardada no diário.')}});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-diary-delete]');if(!button)return;const id=button.getAttribute('data-diary-delete');if(!id||!confirm('Excluir esta lembrança do diário?'))return;saveNotes(notes().filter(x=>x.id!==id));refresh()});
+const oldRender=window.render;if(typeof oldRender==='function'){window.render=function(){oldRender.apply(this,arguments);const isHome=typeof page!=='undefined'&&page==='inicio';if(isHome){['.dashboard','.year-summary','.home-metrics','.purchase-preview','.home-extras','.backup','.home-genres-preview'].forEach(selector=>{document.querySelectorAll(selector).forEach(el=>{el.hidden=true;el.style.setProperty('display','none','important')})});refresh()}}}
+window.renderLiteraryDiaryHome=refresh;refresh();
+})();
+</script>
+</body></html>
