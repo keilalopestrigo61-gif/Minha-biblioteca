@@ -4169,7 +4169,7 @@ window.editReadingSession=function(bookId,sessionId){
 window.deleteReadingSession=function(bookId,sessionId){
  const book=books.find(item=>item.id===bookId),session=book?.readingSessions?.find(item=>item.id===sessionId);if(!book||!session)return;
  if(!confirm('Excluir esta sessão de leitura? O progresso registrado por ela também será ajustado.'))return;
- const linkedJournal=(book.readingJournal||[]).find(item=>item.id===session.journalId)||((book.readingJournal||[]).filter(item=>item.autoProgress&&Number(item.createdAt)>=Number(session.endedAt)&&Number(item.createdAt)-Number(session.endedAt)<=60000).sort((a,b)=>Math.abs(Number(a.createdAt)-Number(session.endedAt))-Math.abs(Number(b.createdAt)-Number(session.endedAt))[0]||null);
+ const linkedJournal=(book.readingJournal||[]).find(item=>item.id===session.journalId)||((book.readingJournal||[]).filter(item=>item.autoProgress&&Number(item.createdAt)>=Number(session.endedAt)&&Number(item.createdAt)-Number(session.endedAt)<=60000).sort((a,b)=>Math.abs(Number(a.createdAt)-Number(session.endedAt))-Math.abs(Number(b.createdAt)-Number(session.endedAt)))[0]||null);
  const oldDate=linkedJournal?.date||session.date||'';
  book.readingSessions=book.readingSessions.filter(item=>item.id!==sessionId);
  if(linkedJournal){
