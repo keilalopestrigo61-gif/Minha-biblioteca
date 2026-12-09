@@ -3579,8 +3579,13 @@ function deleteOffensiveProgress(bookId,entryKey,dateKey){
  openOffensiveEditor(markup,()=>{});
  document.querySelector('#offensiveEditorOverlay [data-confirm-delete]')?.addEventListener('click',()=>{
   const oldDate=event.date;
-  if(event.journalId){const linked=(book.readingJournal||[]).find(item=>item.id===event.journalId);if(linked&&(String(linked.note||'').trim())){linked.pagesRead=null;linked.chaptersRead=null;linked.progressPercent=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
-  book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);rebuildJournalProgressHistory(book);closeOffensiveEditor();refreshOffensiveDate(oldDate,'');save();render();
+  const linkedJournal=event.journalId?(book.readingJournal||[]).find(item=>item.id===event.journalId):null;
+  const linkedSessions=(book.readingSessions||[]).filter(session=>event.journalId?(session.journalId===event.journalId||(!session.journalId&&linkedJournal?.autoProgress&&Number(linkedJournal.createdAt)>=Number(session.endedAt)&&Number(linkedJournal.createdAt)-Number(session.endedAt)<=60000)):false);
+  const linkedSessionDates=[...new Set(linkedSessions.map(session=>session.date).filter(Boolean))];
+  const linkedSessionIds=new Set(linkedSessions.map(session=>session.id));
+  book.readingSessions=(book.readingSessions||[]).filter(session=>!linkedSessionIds.has(session.id));
+  if(event.journalId){if(linkedJournal&&(String(linkedJournal.note||'').trim())){linkedJournal.pagesRead=null;linkedJournal.chaptersRead=null;linkedJournal.progressPercent=null}else book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==event.journalId)}
+  book.progressHistory=(book.progressHistory||[]).filter(item=>item!==event);rebuildJournalProgressHistory(book);closeOffensiveEditor();refreshOffensiveDate(oldDate,'');linkedSessionDates.forEach(date=>refreshOffensiveDate(date,''));save();render();
   const remaining=(book.progressHistory||[]).some(item=>item.date===dateKey);if(remaining)showOffensiveDay(dateKey);else closeOffensiveDay();toast('Progresso excluído do Histórico e do calendário');
  });
 }
