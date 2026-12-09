@@ -4156,8 +4156,8 @@ window.deleteReadingSession=function(bookId,sessionId){
   book.readingJournal=(book.readingJournal||[]).filter(item=>item.id!==linkedJournal.id);
   book.progressHistory=(book.progressHistory||[]).filter(item=>item.journalId!==linkedJournal.id);
   rebuildJournalProgressHistory(book);
-  refreshOffensiveDate(session.date,linkedJournal.date);
  }
+ refreshOffensiveDate(session.date,linkedJournal?.date||'');
  save();renderReadingHistory();render();toast('Sessão excluída.');
 };
 window.editReadingSession=function(bookId,sessionId){
