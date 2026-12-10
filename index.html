@@ -4001,7 +4001,7 @@ function renderShelfCarousels(list){
  }
  const years=[...new Set(books.filter(b=>b.status==='Lido').map(completionYear).filter(Boolean))].sort((a,b)=>b-a);
  const items=[...list],visibleItems=shelfCategoryOpen==='Lido'&&shelfCompletionYear!=='all'?items.filter(b=>completionYear(b)===Number(shelfCompletionYear)):items,sorted=[...visibleItems].sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
- const shelfRead=items.filter(b=>b.status==='Lido').length,shelfReading=items.filter(b=>b.status==='Lendo').length;
+ const shelfRead=visibleItems.filter(b=>b.status==='Lido').length,shelfReading=visibleItems.filter(b=>b.status==='Lendo').length;
  const shelfIcon={'Lendo':'◷','Lido':'✓','Quero ler':'＋','Favoritos':'♡','Abandonado':'×','Pausado':'Ⅱ'}[shelfCategoryOpen]||'✧';
  const shelfHero='<section class="collection-detail-hero shelf-detail-hero"><div class="collection-art-placeholder large"><span class="collection-art-mark">'+shelfIcon+'</span></div><div class="collection-detail-copy"><span class="eyebrow">SUA ESTANTE PARTICULAR</span><h2>'+shelfCategoryOpen+'</h2><p>Seus livros organizados nesta prateleira.</p><div class="collection-detail-actions"><button class="secondary" type="button" onclick="document.querySelector(\'#addBtn\').click()">＋ Registrar livro</button></div></div></section>';
  const shelfStats='<div class="collection-detail-stats"><div><strong>'+visibleItems.length+'</strong><span>livros nesta prateleira</span></div><div><strong>'+shelfRead+'</strong><span>leituras concluídas</span></div><div><strong>'+shelfReading+'</strong><span>em andamento</span></div></div>';
@@ -4011,6 +4011,7 @@ function renderShelfCarousels(list){
  const shelfSearch=$('#shelfCategorySearch'),shelfGrid=$('#books .shelf-book-grid'),shelfList=$('#books .shelf-compact-list');
  if(shelfSearch&&(shelfGrid||shelfList)){shelfSearch.addEventListener('input',()=>{shelfCategoryQuery=shelfSearch.value;const query=shelfCategoryQuery.trim().toLocaleLowerCase('pt-BR'),container=shelfGrid||shelfList;let visible=0;container.querySelectorAll('.shelf-book-action-tile').forEach(tile=>{const match=tile.textContent.toLocaleLowerCase('pt-BR').includes(query)||String(tile.dataset.search||'').includes(query);tile.classList.toggle('hidden',!match);if(match)visible++});let empty=container.parentElement.querySelector('.shelf-search-empty');if(!empty){empty=document.createElement('div');empty.className='shelf-carousel-empty shelf-search-empty';container.after(empty)}empty.textContent=visible?'':'Nenhum livro encontrado nesta prateleira.';empty.classList.toggle('hidden',visible>0)});}
  const yearFilter=$('#shelfCompletionYear');if(yearFilter)yearFilter.addEventListener('change',()=>setShelfCompletionYear(yearFilter.value));
+ if(shelfSearch&&shelfCategoryQuery)shelfSearch.dispatchEvent(new Event('input'));
 }
 let retrospectiveYear=new Date().getFullYear();
 function completionYear(book){const raw=String(book.finishDate||'');return /^\d{4}-\d{2}-\d{2}$/.test(raw)?Number(raw.slice(0,4)):0;}function booksFinishedInYear(year){return books.filter(b=>b.status==='Lido'&&completionYear(b)===Number(year));}
