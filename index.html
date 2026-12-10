@@ -3599,7 +3599,7 @@ function editOffensiveProgress(bookId,entryKey,dateKey){
   }else if(durationMs>0){
    const startedAt=new Date(date+'T12:00:00').getTime();book.readingSessions=Array.isArray(book.readingSessions)?book.readingSessions:[];book.readingSessions.push({id:uid(),journalId:event.journalId||'',startedAt,endedAt:startedAt+durationMs,durationMs,pagesAdvanced:0,date,manual:true});
   }
-  closeOffensiveEditor();refreshOffensiveDate(oldDate,date);save();render();showOffensiveDay(date);toast('Progresso e tempo de leitura corrigidos e sincronizados');
+  closeOffensiveEditor();refreshOffensiveDate(oldDate,date);save();render();if(activeHistoryBookId===bookId)renderReadingHistory();if(progressEditingId===bookId){const current=books.find(item=>item.id===bookId);if(current){renderProgressTimeline(current);updateProgressPreview()}}showOffensiveDay(date);toast('Progresso e tempo de leitura corrigidos e sincronizados');
  });
 }
 function deleteOffensiveProgress(bookId,entryKey,dateKey){
