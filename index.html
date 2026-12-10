@@ -4153,6 +4153,7 @@ function renderMetas(){
  $('#countLabel').textContent=entries.length+' '+(entries.length===1?label[0]:label[1])+' cadastrados';
  if(activeGroup!==null){
   let items=groups.get(activeGroup)||[];
+  if(groupPage==='series')items=[...items].sort((a,b)=>{const orderA=Number(a.seriesOrder)||0,orderB=Number(b.seriesOrder)||0;if(orderA>0&&orderB>0&&orderA!==orderB)return orderA-orderB;if(orderA>0&&orderB<=0)return -1;if(orderA<=0&&orderB>0)return 1;return String(a.title||'').localeCompare(String(b.title||''),'pt-BR')});
   if(groupPage==='generos'){
    if(homeGenreFilterActive&&homeGenreScope==='year')items=items.filter(book=>bookHasReadingYear(book,homeGenreYear));
    const coverMarkup=items.map(book=>{
