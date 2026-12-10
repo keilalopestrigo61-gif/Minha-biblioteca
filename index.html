@@ -3961,7 +3961,7 @@ function syncCollectionCardHeightToShelf(){
 let shelfCategorySort='recent';
 let shelfCompletionYear='all';
 let shelfCategoryQuery='';
-function setShelfCompletionYear(value){shelfCompletionYear=value==='all'||/^\\d{4}$/.test(String(value))?String(value):'all';render()}
+function setShelfCompletionYear(value){shelfCompletionYear=value==='all'||/^\d{4}$/.test(String(value))?String(value):'all';render()}
 function setShelfCategorySort(value){shelfCategorySort=['recent','alpha','progress','rating'].includes(value)?value:'recent';render()}
 function shelfBookTile(b){
  const p=progress(b),cover=(b.coverData||b.cover)?'<img class="collection-book-cover" src="'+esc(b.coverData||b.cover)+'" alt="Capa de '+esc(b.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\'./icon.svg\'">':'<div class="collection-book-cover collection-book-placeholder">✧</div>';
