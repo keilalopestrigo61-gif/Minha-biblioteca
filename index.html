@@ -3628,7 +3628,7 @@ function showOffensiveMonthSummary(monthKey){
  const [year,month]=monthKey.split('-').map(Number),nextMonth=shiftOffensiveMonth(monthKey,1),currentMonth=localDateKey().slice(0,7);
  const label=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(year,month-1,1));
  const completed=books.filter(book=>book.status==='Lido'&&String(book.finishDate||'').startsWith(monthKey));
- const pages=completed.reduce((sum,book)=>sum+(Number(book.pages)||Number(book.pagesRead)||0),0);
+ const pages=books.reduce((sum,book)=>sum+(book.progressHistory||[]).filter(entry=>String(entry.date||'').startsWith(monthKey)).reduce((bookSum,entry)=>bookSum+(Number(entry.pagesRead)||0),0),0);
  const rated=completed.filter(book=>Number(book.rating)>0),average=rated.length?rated.reduce((sum,book)=>sum+Number(book.rating),0)/rated.length:0;
  const best=rated.length?Math.max(...rated.map(book=>Number(book.rating))):0;
  const stats='<div class="month-editorial-stats"><article><strong>'+completed.length+'</strong><span>Livros concluídos</span></article><article><strong>'+pages.toLocaleString('pt-BR')+'</strong><span>Páginas lidas</span></article><article><strong>'+(rated.length?average.toFixed(2).replace('.',','):'—')+'</strong><span>Média das avaliações</span></article><article><strong>'+(rated.length?best.toFixed(1).replace('.',',')+' ★':'—')+'</strong><span>Melhor avaliação</span></article></div>';
