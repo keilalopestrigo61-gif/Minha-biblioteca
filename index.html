@@ -4158,7 +4158,7 @@ function renderMetas(){
  const field={autores:'author',series:'series',generos:'genre',anos:'yearRead'}[groupPage];
  const labels={autores:['autor','autores'],series:['série','séries'],generos:['gênero','gêneros'],anos:['ano de leitura','anos de leitura']};
  const genreCatalog=['Romance','Fantasia','Ficção científica','Suspense','Terror','Distopia','Aventura','Biografia e autobiografia','Desenvolvimento pessoal','Autoajuda','Ensaios e crônicas','Livros técnicos e acadêmicos','Religioso e espiritualidade'];
- const normalizeGenreName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim();
+ const normalizeGenreName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
  const groups=new Map(),authorKeys=new Map(),seriesKeys=new Map();
  const normalizeAuthorName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
  const normalizeSeriesName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
