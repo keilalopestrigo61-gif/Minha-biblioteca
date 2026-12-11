@@ -3296,7 +3296,7 @@ body>.toast{z-index:40}
 <div class="shelf-categories hidden data-categories" id="metasCategories" aria-label="Seções de dados"><button type="button" data-metas-view="visao" class="active">Visão geral</button><button type="button" data-metas-view="meta">Metas</button><button type="button" data-metas-view="retrospectiva">Retrospectiva</button></div>
 <div class="toolbar" id="toolbar"><input class="control" id="search" type="search" placeholder="Buscar por título, autora, série..." aria-label="Buscar livros"><select class="control" id="filter"><option value="">Todos os status</option><option>Lendo</option><option>Quero ler</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select><select class="control" id="sort"><option value="recent">Mais recentes</option><option value="title">Título A a Z</option><option value="rating">Melhor avaliação</option><option value="progress">Maior progresso</option><option value="oldest">Mais antigos</option></select><button class="quiet" id="clearFilters">Limpar</button></div>
 <section id="books" class="bookgrid" aria-live="polite"></section>
-<section class="backup"><div><strong>Seus dados, sob seu cuidado</strong><p>Os livros ficam salvos neste aparelho. Exporte um backup para guardar uma cópia segura.</p></div><div class="backup-actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="importBtn">Importar backup</button><input id="importFile" type="file" accept="application/json" hidden></div></section>
+<section class="backup"><div><strong>Seus dados, sob seu cuidado</strong><p>Os livros ficam salvos neste aparelho. Exporte um backup para guardar uma cópia segura.</p></div><div class="backup-actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="importBtn">Importar backup</button><button class="secondary" id="importGoodreadsBtn">Importar Goodreads (CSV)</button><input id="importFile" type="file" accept="application/json" hidden><input id="importGoodreadsFile" type="file" accept=".csv,text/csv" hidden></div></section>
 </main><footer class="shell">Feito com carinho para todas as histórias que ainda moram por aqui ♡</footer>
 <div class="modal progress-modal" id="offensiveDayModal" role="dialog" aria-modal="true" aria-labelledby="offensiveDayModalTitle"><div class="progress-dialog offensive-day-dialog"><div class="progress-modal-head"><div><span class="eyebrow">SEU HISTÓRICO DE LEITURA</span><h2 id="offensiveDayModalTitle">Progresso do dia</h2></div><button type="button" class="progress-close" id="offensiveDayClose" aria-label="Fechar">×</button></div><div id="offensiveDayContent"></div></div></div>
 <div class="modal progress-modal" id="offensiveMonthModal" role="dialog" aria-modal="true" aria-labelledby="offensiveMonthModalTitle"><div class="progress-dialog offensive-day-dialog"><div class="progress-modal-head"><div><span class="eyebrow">SUA OFENSIVA LITERÁRIA</span><h2 id="offensiveMonthModalTitle">Resumo do mês</h2></div><button type="button" class="progress-close" id="offensiveMonthClose" aria-label="Fechar">×</button></div><div class="offensive-month-navigation"><button type="button" class="secondary" id="offensiveSummaryMonthPrev" aria-label="Mês anterior">‹</button><strong id="offensiveMonthLabel"></strong><button type="button" class="secondary" id="offensiveSummaryMonthNext" aria-label="Próximo mês">›</button></div><div id="offensiveMonthContent"></div></div></div>
@@ -4448,6 +4448,101 @@ $('#bookForm').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new 
 document.getElementById('homeGenreYear')?.addEventListener('click',()=>{homeGenreScope='year';updateHomeSections()});document.getElementById('homeGenreAll')?.addEventListener('click',()=>{homeGenreScope='all';updateHomeSections()});
 $('#goalEdit').onclick=()=>{const n=prompt('Quantos livros você quer ler neste ano?',String(goal));if(n===null)return;const v=Number(n);if(!Number.isInteger(v)||v<1||v>500){toast('Digite uma meta entre 1 e 500');return}goal=v;localStorage.setItem(GOAL,String(goal));render();toast('Meta atualizada!')};$('#goalReset').onclick=()=>alert('A meta conta automaticamente os livros marcados como Lido neste ano. Seus livros e históricos nunca são apagados por aqui.');
 $('#export').onclick=()=>{const preferenceDefaults={'minha-biblioteca-estante-view':'carousel',[THEME_KEY]:'dark',[ACCENT_KEY]:'sage',[CUSTOM_ACCENT_KEY]:'',[FONT_STYLE_KEY]:'modern',[LITERARY_GLOBAL_KEY]:'',[LITERARY_SECTIONS_KEY]:'{}',[MOTION_KEY]:'on',[MOTION_INTENSITY_KEY]:'2'};const preferenceKeys=['minha-biblioteca-estante-view',THEME_KEY,ACCENT_KEY,CUSTOM_ACCENT_KEY,FONT_STYLE_KEY,LITERARY_GLOBAL_KEY,LITERARY_SECTIONS_KEY,LITERARY_COLORS_KEY,MOTION_KEY,MOTION_INTENSITY_KEY,'minha-biblioteca-conquistas-v1'];const preferences=Object.fromEntries(preferenceKeys.map(key=>{const stored=safeStorageGet(key,null);return[key,stored!==null?stored:Object.prototype.hasOwnProperty.call(preferenceDefaults,key)?preferenceDefaults[key]:null]}).filter(([,value])=>value!==null));const payload={app:'Minha Biblioteca',version:4,exportedAt:new Date().toISOString(),goal,books,purchases,collections,shelfCustomOrders,offensive:{days:getOffensiveDays(),goal:getOffensiveGoal(),best:Number(safeStorageGet(OFFENSIVE_BEST_KEY,'0'))||0},preferences};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=u;a.download='minha-biblioteca-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup completo exportado')};
+
+function parseGoodreadsCSV(text){
+ const input=String(text||'').replace(/^\uFEFF/,'');
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<input.length;i++){
+  const ch=input[i];
+  if(quoted){if(ch==='"'&&input[i+1]==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}
+  else if(ch==='"'){if(field.length)field+='"';else quoted=true}
+  else if(ch===','){row.push(field);field=''}
+  else if(ch==='\n'){row.push(field);if(row.some(v=>String(v).trim()))rows.push(row);row=[];field=''}
+  else if(ch==='\r'){if(input[i+1]==='\n')i++;row.push(field);if(row.some(v=>String(v).trim()))rows.push(row);row=[];field=''}
+  else field+=ch;
+ }
+ if(quoted)throw new Error('O CSV contém aspas sem fechamento.');
+ row.push(field);if(row.some(v=>String(v).trim()))rows.push(row);
+ if(rows.length<2)throw new Error('O arquivo não contém livros para importar.');
+ const headers=rows.shift().map(v=>String(v).trim());
+ const required=['Title','Author','Exclusive Shelf'];
+ if(!required.every(h=>headers.includes(h)))throw new Error('Este arquivo não parece ser uma exportação do Goodreads.');
+ return rows.map((values,index)=>{const item={};headers.forEach((h,i)=>item[h]=String(values[i]??'').trim());item.__line=index+2;return item});
+}
+function goodreadsCell(value){let v=String(value??'').trim();const excel=v.match(/^="?([\s\S]*)"?$/);if(excel)v=excel[1];return v.trim()}
+function goodreadsDate(value){const v=goodreadsCell(value);const m=v.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);if(!m)return '';const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),key=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),date=new Date(key+'T12:00:00');return date.getFullYear()===y&&date.getMonth()+1===mo&&date.getDate()===d?key:''}
+function goodreadsISBN(value){let v=goodreadsCell(value).replace(/[\s-]/g,'').toUpperCase();if(v.length===13&&/^\d{13}$/.test(v)){let sum=0;for(let i=0;i<12;i++)sum+=Number(v[i])*(i%2?3:1);return (10-sum%10)%10===Number(v[12])?v:''}if(v.length===10&&/^\d{9}[\dX]$/.test(v)){let sum=0;for(let i=0;i<10;i++)sum+=Number(v[i]==='X'?10:v[i])*(10-i);return sum%11===0?v:''}return ''}
+function goodreadsKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function goodreadsStatus(row){
+ const shelves=String(row.Bookshelves||'').split(',').map(x=>goodreadsKey(x));
+ if(shelves.includes('paused'))return 'Pausado';
+ const shelf=goodreadsKey(row['Exclusive Shelf']);
+ if(shelf==='read')return 'Lido';
+ if(shelf==='currently reading')return 'Lendo';
+ if(shelf==='to read'||shelves.includes('gostaria de ler'))return 'Quero ler';
+ throw new Error('Status principal não reconhecido');
+}
+function mapGoodreadsRow(row){
+ const title=goodreadsCell(row.Title),author=goodreadsCell(row.Author);
+ if(!title)throw new Error('Título vazio');
+ const isbn13=goodreadsISBN(row.ISBN13),isbn=isbn13||goodreadsISBN(row.ISBN);
+ const pages=Number(goodreadsCell(row['Number of Pages']));
+ const rating=Number(goodreadsCell(row['My Rating']));
+ const finishDate=goodreadsDate(row['Date Read']);
+ const addedDate=goodreadsDate(row['Date Added']);
+ const published=goodreadsCell(row['Year Published']);
+ const status=goodreadsStatus(row);
+ const mapped={title,author,status};
+ if(pages>0)mapped.pages=pages;
+ if(isbn)mapped.isbn=isbn;
+ if(goodreadsCell(row.Publisher))mapped.publisher=goodreadsCell(row.Publisher);
+ if(goodreadsCell(row.Binding))mapped.format=goodreadsCell(row.Binding);
+ if(published&&/^\d{4}$/.test(published))mapped.publishedDate=published;
+ if(rating>0&&rating<=5)mapped.rating=rating;
+ if(finishDate){mapped.finishDate=finishDate;mapped.yearRead=Number(finishDate.slice(0,4))}
+ mapped.createdAt=addedDate?new Date(addedDate+'T12:00:00').getTime():Date.now();
+ return mapped;
+}
+function goodreadsIdentity(book){const isbn=goodreadsISBN(book.isbn);return isbn?'isbn:'+isbn:'title:'+goodreadsKey(book.title)+'|'+goodreadsKey(book.author)}
+function mergeGoodreadsBook(existing,mapped){
+ const merged={...existing};
+ ['title','author','status','pages','publisher','format','isbn','publishedDate','finishDate','yearRead'].forEach(key=>{if(mapped[key]!==undefined&&mapped[key]!==''&&mapped[key]!==null)merged[key]=mapped[key]});
+ if(mapped.rating>0)merged.rating=mapped.rating;
+ return normalize(merged);
+}
+$('#importGoodreadsBtn').onclick=()=>$('#importGoodreadsFile').click();
+$('#importGoodreadsFile').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const rows=parseGoodreadsCSV(await file.text()),valid=[],errors=[];
+  rows.forEach(row=>{try{valid.push({row,mapped:mapGoodreadsRow(row)})}catch(error){errors.push('Linha '+row.__line+': '+error.message)}});
+  if(!valid.length)throw new Error('Nenhum livro válido foi encontrado.');
+  const isbnIndex=new Map(),titleIndex=new Map();
+  books.forEach((book,index)=>{const isbn=goodreadsISBN(book.isbn);if(isbn)isbnIndex.set('isbn:'+isbn,index);const key='title:'+goodreadsKey(book.title)+'|'+goodreadsKey(book.author);if(goodreadsKey(book.title))titleIndex.set(key,index)});
+  let additions=0,updates=0;const preview=[];
+  valid.forEach(({row,mapped})=>{
+   const isbn=mapped.isbn?'isbn:'+mapped.isbn:'',title='title:'+goodreadsKey(mapped.title)+'|'+goodreadsKey(mapped.author);
+   const index=(isbn&&isbnIndex.has(isbn))?isbnIndex.get(isbn):titleIndex.has(title)?titleIndex.get(title):-1;
+   if(index>=0){updates++;preview.push('Atualizar: '+mapped.title)}else{additions++;preview.push('Adicionar: '+mapped.title)}
+  });
+  const sample=preview.slice(0,7).join('\n');
+  const errorSummary=errors.length?'\n\nLinhas ignoradas: '+errors.length+'\n'+errors.slice(0,4).join('\n')+(errors.length>4?'\n...':''):'';
+  const message='Prévia da importação Goodreads\n\n'+additions+' livro(s) novo(s) serão adicionados.\n'+updates+' livro(s) existente(s) serão atualizados.\n'+errors.length+' linha(s) com erro.'+errorSummary+'\n\nAmostra:\n'+sample+(preview.length>7?'\n...':'')+'\n\nA biblioteca atual será preservada. Deseja continuar?';
+  if(!confirm(message))return;
+  const next=[...books];
+  valid.forEach(({mapped})=>{
+   const isbn=mapped.isbn?'isbn:'+mapped.isbn:'',title='title:'+goodreadsKey(mapped.title)+'|'+goodreadsKey(mapped.author);
+   let index=-1;
+   if(isbn)index=next.findIndex(book=>goodreadsISBN(book.isbn)===mapped.isbn);
+   if(index<0)index=next.findIndex(book=>goodreadsKey(book.title)===goodreadsKey(mapped.title)&&goodreadsKey(book.author)===goodreadsKey(mapped.author));
+   if(index>=0){next[index]=mergeGoodreadsBook(next[index],mapped)}
+   else{const fresh=normalize({title:mapped.title,author:mapped.author,status:mapped.status,pages:mapped.pages||0,publisher:mapped.publisher||'',format:mapped.format||'',isbn:mapped.isbn||'',publishedDate:mapped.publishedDate||'',rating:mapped.rating||0,finishDate:mapped.finishDate||'',yearRead:mapped.yearRead||0});fresh.createdAt=mapped.createdAt||Date.now();next.push(fresh)}
+  });
+  books=next;save();page='inicio';activeGroup=null;render();toast('Goodreads importado. '+additions+' adicionado(s) e '+updates+' atualizado(s).');
+ }catch(error){console.error('Falha na importação Goodreads',error);toast(error.message||'Não consegui ler este CSV.')}
+ finally{e.target.value=''}
+};
+
 $('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),arr=Array.isArray(data)?data:data.books;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.title==='string'))throw Error('invalid');if(confirm('Importar '+arr.length+' livro(s) e substituir a estante atual?')){books=arr.map(normalize);if(Array.isArray(data.purchases)){purchases=data.purchases.filter(x=>x&&typeof x.title==='string').map(x=>({id:String(x.id||uid()),title:String(x.title).slice(0,160),author:String(x.author||'').slice(0,120),publisher:String(x.publisher||'').slice(0,100),format:String(x.format||''),cover:String(x.cover||''),coverData:String(x.coverData||''),platform:String(x.platform||'').slice(0,80),purchaseUrl:safePurchaseUrl(x.purchaseUrl),targetPrice:Math.max(0,Number(x.targetPrice)||0),priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',status:x.status==='Comprado'?'Comprado':'Na lista',createdAt:Number(x.createdAt)||Date.now(),updatedAt:Number(x.updatedAt)||Number(x.createdAt)||Date.now()}));savePurchases()}if(data.goal)goal=Math.max(1,Number(data.goal)||12);save();localStorage.setItem(GOAL,String(goal));page='inicio';activeGroup=null;render();toast('Backup restaurado com sucesso!')}}catch{toast('Não consegui ler este arquivo de backup')}e.target.value=''};
 
 const THEME_KEY='minha-biblioteca-theme-v1',ACCENT_KEY='minha-biblioteca-accent-v1',CUSTOM_ACCENT_KEY='minha-biblioteca-custom-accent-v1',FONT_STYLE_KEY='minha-biblioteca-font-style-v1';
