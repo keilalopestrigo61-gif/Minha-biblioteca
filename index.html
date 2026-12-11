@@ -4508,7 +4508,9 @@ function mergeGoodreadsBook(existing,mapped){
  const merged={...existing};
  ['title','author','status','pages','publisher','format','isbn','publishedDate','finishDate','yearRead'].forEach(key=>{if(mapped[key]!==undefined&&mapped[key]!==''&&mapped[key]!==null)merged[key]=mapped[key]});
  if(mapped.rating>0)merged.rating=mapped.rating;
- return normalize(merged);
+ const normalized=normalize(merged);
+ if(existing.createdAt!==undefined)normalized.createdAt=existing.createdAt;
+ return normalized;
 }
 $('#importGoodreadsBtn').onclick=()=>$('#importGoodreadsFile').click();
 $('#importGoodreadsFile').onchange=async e=>{
