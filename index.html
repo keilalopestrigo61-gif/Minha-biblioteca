@@ -4160,7 +4160,7 @@ function renderMetas(){
  const genreCatalog=['Romance','Fantasia','Ficção científica','Suspense','Terror','Distopia','Aventura','Biografia e autobiografia','Desenvolvimento pessoal','Autoajuda','Ensaios e crônicas','Livros técnicos e acadêmicos','Religioso e espiritualidade'];
  const normalizeGenreName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim();
  const groups=new Map(),seriesKeys=new Map();
- const normalizeSeriesName=value=>String(value||'').normalize('NFD').replace(/\\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\\s+/g,' ');
+ const normalizeSeriesName=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
  if(groupPage==='generos')genreCatalog.forEach(name=>groups.set(name,[]));
  books.forEach(book=>{
   const raw=String(groupPage==='anos'?(book.yearRead??''):book[field]??'').trim();
