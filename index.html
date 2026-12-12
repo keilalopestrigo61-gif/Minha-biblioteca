@@ -4753,7 +4753,9 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .shelf-series-integrated-grid>.shelf-series-stack-group.is-expanded>.shelf-series-stack-books .shelf-book-action-tile{min-width:0;}
 .shelf-series-integrated-grid>.shelf-series-stack-group>.shelf-series-stack{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;width:100%;min-height:0;height:100%;padding:0 2px 13px;border:0;border-radius:0;background:transparent;text-align:center}
 .shelf-series-integrated-grid .shelf-series-stack-art{flex:0 0 158px;width:100%;height:158px;display:block;position:relative}
-.shelf-series-integrated-grid .shelf-series-stack-layer{top:4px;left:calc(50% - 39px + var(--stack-offset));width:78px;height:150px}
+/* Capas da pilha na mesma proporção visual das capas individuais (2:3), sem alongamento. */
+.shelf-series-integrated-grid .shelf-series-stack-layer{top:10px;left:calc(50% - 54px + var(--stack-offset));width:92px;height:138px}
+.shelf-series-integrated-grid .shelf-series-stack-layer img{width:100%;height:100%;object-fit:fill}
 .shelf-series-integrated-grid .shelf-series-stack-copy{width:100%;gap:4px;text-align:center}
 .shelf-series-integrated-grid .shelf-series-stack-copy strong{font:13px/1.25 Georgia,serif;max-height:2.5em;overflow:hidden}
 .shelf-series-integrated-grid .shelf-series-stack-copy small{font-size:10px}
