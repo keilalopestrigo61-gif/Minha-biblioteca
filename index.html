@@ -3467,17 +3467,16 @@ let coverSearchRunning=false;
 async function searchMissingCovers(){
  if(coverSearchRunning)return;
  const button=document.getElementById('searchMissingCoversBtn'),status=document.getElementById('coverSearchStatus');
- const missing=books.filter(book=>!book.coverData&&(!book.cover||!book.cover.trim()));
- if(!missing.length){if(status)status.textContent='Nenhum livro sem capa foi encontrado.';return}
+ const missing=books.filter(book=>!book.coverData);
+ if(!missing.length){if(status)status.textContent='Todos os livros já possuem capa.';return}
  coverSearchRunning=true;if(button){button.disabled=true;button.textContent='Buscando capas…'}
  let found=0,notFound=0,processed=0;
  if(status)status.textContent='Preparando pesquisa de '+missing.length+' livro(s)…';
  try{
   for(const book of missing){
    try{
-    const url=await resolveBookCover(book);
-    if(url){book.cover=url;const data=await imageToStoredData(url);if(data){book.coverData=data;book.cover=''}found++}
-    else notFound++;
+    if(book.cover&&await imageExists(book.cover)){const stored=await imageToStoredData(book.cover);if(stored){book.coverData=stored;book.cover=''}found++}
+    else{book.cover='';const url=await resolveBookCover(book);if(url){book.cover=url;const stored=await imageToStoredData(url);if(stored)book.coverData=stored;found++}else notFound++}
    }catch(error){notFound++;console.warn('Falha na pesquisa da capa de '+(book.title||'livro'),error)}
    processed++;save();
    if(status)status.textContent='Pesquisando capas: '+processed+' de '+missing.length+' · '+found+' encontrada(s)';
@@ -3487,6 +3486,7 @@ async function searchMissingCovers(){
   if(status)status.textContent='Pesquisa concluída. '+found+' capa(s) encontrada(s) e '+notFound+' sem resultado. Você pode tentar novamente depois.';
  }finally{coverSearchRunning=false;if(button){button.disabled=false;button.textContent='Buscar capas ausentes'}}
 }
+document.getElementById('searchMissingCoversBtn')?.addEventListener('click',searchMissingCovers);
 async function loadMissingCovers(){
  for(const book of books){try{
   if(book.coverData)continue;
