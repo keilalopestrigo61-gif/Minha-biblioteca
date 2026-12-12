@@ -4065,19 +4065,18 @@ function renderShelfCarousels(list){
   const groups=new Map();
   items.forEach(book=>{const name=String(book.series||'').trim()||'__standalone__';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(book)});
   const ordered=[...groups.entries()].sort((a,b)=>{if(a[0]==='__standalone__')return 1;if(b[0]==='__standalone__')return -1;return a[0].localeCompare(b[0],'pt-BR')});
-  return ordered.map(([name,group])=>{
+  const entries=ordered.map(([name,group])=>{
    const orderedBooks=name==='__standalone__'?group:[...group].sort((a,b)=>{const x=Number(a.seriesOrder)||0,y=Number(b.seriesOrder)||0;if(x>0&&y>0&&x!==y)return x-y;if(x>0&&y<=0)return -1;if(x<=0&&y>0)return 1;return String(a.title||'').localeCompare(String(b.title||''),'pt-BR')});
-   const title=name==='__standalone__'?'Livros avulsos':name;
    if(name!=='__standalone__'&&orderedBooks.length>1){
     const stackBooks=[...orderedBooks].reverse().slice(0,3);
     const stackLayers=stackBooks.map((book,index)=>{const src=book.coverData||book.cover;return '<span class="shelf-series-stack-layer" style="--stack-index:'+index+';--stack-offset:'+(index*8)+'px;--stack-angle:'+(['-2deg','0deg','2deg'][index]||'0deg')+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="shelf-series-stack-placeholder">✧</span>')+'</span>'}).join('');
-    const stack='<button type="button" class="shelf-series-stack" aria-expanded="false" onclick="const panel=this.nextElementSibling,open=this.getAttribute(\'aria-expanded\')!==\'true\';this.setAttribute(\'aria-expanded\',String(open));panel.classList.toggle(\'hidden\',!open)"><span class="shelf-series-stack-art">'+stackLayers+'</span><span class="shelf-series-stack-copy"><strong>'+esc(title)+'</strong><small>'+orderedBooks.length+' livros na série</small><span class="shelf-series-stack-hint">Toque para abrir a série</span></span><span class="shelf-series-stack-chevron">⌄</span></button>';
+    const stack='<button type="button" class="shelf-series-stack" aria-expanded="false" onclick="const panel=this.nextElementSibling,open=this.getAttribute(\'aria-expanded\')!==\'true\';this.setAttribute(\'aria-expanded\',String(open));panel.classList.toggle(\'hidden\',!open)"><span class="shelf-series-stack-art">'+stackLayers+'</span><span class="shelf-series-stack-copy"><strong>'+esc(name)+'</strong><small>'+orderedBooks.length+' livros na série</small><span class="shelf-series-stack-hint">Toque para abrir a série</span></span><span class="shelf-series-stack-chevron">⌄</span></button>';
     const expanded=shelfView==='list'?'<div class="shelf-compact-list shelf-series-stack-books hidden">'+orderedBooks.map(shelfListBookCard).join('')+'</div>':'<div class="collection-book-grid shelf-book-grid shelf-series-stack-books hidden">'+orderedBooks.map(shelfBookTile).join('')+'</div>';
-    return '<section class="shelf-series-group shelf-series-stack-group" data-search="'+esc([title,...orderedBooks.map(b=>b.title+' '+b.author)].join(' ').toLocaleLowerCase('pt-BR'))+'">'+stack+expanded+'</section>';
+    return '<div class="shelf-series-stack-group" data-search="'+esc([name,...orderedBooks.map(b=>b.title+' '+b.author)].join(' ').toLocaleLowerCase('pt-BR'))+'">'+stack+expanded+'</div>';
    }
-   const cards=shelfView==='list'?'<div class="shelf-compact-list">'+orderedBooks.map(shelfListBookCard).join('')+'</div>':'<div class="collection-book-grid shelf-book-grid">'+orderedBooks.map(shelfBookTile).join('')+'</div>';
-   return '<section class="shelf-series-group"><div class="shelf-series-group-heading"><strong>'+esc(title)+'</strong><span>'+group.length+' '+(group.length===1?'livro':'livros')+'</span></div>'+cards+'</section>';
+   return orderedBooks.map(shelfView==='list'?shelfListBookCard:shelfBookTile).join('');
   }).join('');
+  return shelfView==='list'?'<div class="shelf-compact-list shelf-series-integrated-list">'+entries+'</div>':'<div class="collection-book-grid shelf-book-grid shelf-series-integrated-grid">'+entries+'</div>';
  };
  const content=sorted.length?renderShelfItems(sorted):'<div class="shelf-carousel-empty">Ainda não há livros nesta prateleira.</div>';
  $('#books').className='collection-detail shelf-category-detail';
@@ -4745,4 +4744,21 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .shelf-series-stack-books{margin-top:12px}
 @media(max-width:520px){.shelf-series-stack{min-height:132px;gap:12px;padding:10px}.shelf-series-stack-art{flex-basis:98px;width:98px;height:108px}.shelf-series-stack-layer{width:69px;height:98px;left:calc(8px + var(--stack-offset))}.shelf-series-stack-copy strong{font-size:18px}}
 </style>
-</body></html>
+<style id="shelf-series-integrated-layout">
+/* Séries e livros avulsos compartilham a mesma prateleira e a mesma grade. */
+.shelf-series-integrated-grid>.shelf-series-stack-group{min-width:0;margin:0;align-self:start}
+.shelf-series-integrated-grid>.shelf-series-stack-group>.shelf-series-stack{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;width:100%;min-height:0;height:100%;padding:0 2px 13px;border:0;border-radius:0;background:transparent;text-align:center}
+.shelf-series-integrated-grid .shelf-series-stack-art{flex:0 0 158px;width:100%;height:158px;display:block;position:relative}
+.shelf-series-integrated-grid .shelf-series-stack-layer{top:4px;left:calc(50% - 39px + var(--stack-offset));width:78px;height:150px}
+.shelf-series-integrated-grid .shelf-series-stack-copy{width:100%;gap:4px;text-align:center}
+.shelf-series-integrated-grid .shelf-series-stack-copy strong{font:13px/1.25 Georgia,serif;max-height:2.5em;overflow:hidden}
+.shelf-series-integrated-grid .shelf-series-stack-copy small{font-size:10px}
+.shelf-series-integrated-grid .shelf-series-stack-hint{display:none}
+.shelf-series-integrated-grid .shelf-series-stack-chevron{display:none}
+.shelf-series-integrated-grid .shelf-series-stack-books{grid-column:1/-1;margin:4px 0 12px}
+.shelf-series-integrated-list>.shelf-series-stack-group{margin:0;min-width:0}
+.shelf-series-integrated-list>.shelf-series-stack-group>.shelf-series-stack{min-height:110px}
+.shelf-series-integrated-list .shelf-series-stack-art{flex-basis:96px;width:96px;height:96px}
+.shelf-series-integrated-list .shelf-series-stack-layer{width:60px;height:88px;left:calc(8px + var(--stack-offset))}
+.shelf-series-integrated-list .shelf-series-stack-books{margin:8px 0}
+</style></body></html>
