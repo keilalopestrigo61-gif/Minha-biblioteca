@@ -4070,7 +4070,7 @@ function renderShelfCarousels(list){
    const title=name==='__standalone__'?'Livros avulsos':name;
    if(name!=='__standalone__'&&orderedBooks.length>1){
     const stackBooks=[...orderedBooks].reverse().slice(0,3);
-    const stackLayers=stackBooks.map((book,index)=>{const src=book.coverData||book.cover;return '<span class="shelf-series-stack-layer" style="--stack-index:'+index+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="shelf-series-stack-placeholder">✧</span>')+'</span>'}).join('');
+    const stackLayers=stackBooks.map((book,index)=>{const src=book.coverData||book.cover;return '<span class="shelf-series-stack-layer" style="--stack-index:'+index+';--stack-offset:'+(index*8)+'px;--stack-angle:'+(['-2deg','0deg','2deg'][index]||'0deg')+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="shelf-series-stack-placeholder">✧</span>')+'</span>'}).join('');
     const stack='<button type="button" class="shelf-series-stack" aria-expanded="false" onclick="const panel=this.nextElementSibling,open=this.getAttribute(\'aria-expanded\')!==\'true\';this.setAttribute(\'aria-expanded\',String(open));panel.classList.toggle(\'hidden\',!open)"><span class="shelf-series-stack-art">'+stackLayers+'</span><span class="shelf-series-stack-copy"><strong>'+esc(title)+'</strong><small>'+orderedBooks.length+' livros na série</small><span class="shelf-series-stack-hint">Toque para abrir a série</span></span><span class="shelf-series-stack-chevron">⌄</span></button>';
     const expanded=shelfView==='list'?'<div class="shelf-compact-list shelf-series-stack-books hidden">'+orderedBooks.map(shelfListBookCard).join('')+'</div>':'<div class="collection-book-grid shelf-book-grid shelf-series-stack-books hidden">'+orderedBooks.map(shelfBookTile).join('')+'</div>';
     return '<section class="shelf-series-group shelf-series-stack-group" data-search="'+esc([title,...orderedBooks.map(b=>b.title+' '+b.author)].join(' ').toLocaleLowerCase('pt-BR'))+'">'+stack+expanded+'</section>';
@@ -4733,7 +4733,7 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 /* Pilha visual de séries inspirada na organização do Kindle */
 .shelf-series-stack{display:flex;align-items:center;gap:16px;width:100%;min-height:150px;padding:13px 15px;text-align:left;color:var(--text);background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;cursor:pointer}
 .shelf-series-stack-art{position:relative;display:block;flex:0 0 116px;width:116px;height:122px}
-.shelf-series-stack-layer{position:absolute;top:5px;left:calc(12px + var(--stack-index)*8px);width:78px;height:110px;overflow:hidden;border:1px solid #ffffff35;border-radius:5px;background:var(--surface3);box-shadow:0 5px 13px #0005;transform:translateX(calc(var(--stack-index)*5px)) rotate(calc((var(--stack-index) - 1)*2deg));z-index:calc(3 - var(--stack-index))}
+.shelf-series-stack-layer{position:absolute;top:5px;left:calc(12px + var(--stack-offset));width:78px;height:110px;overflow:hidden;border:1px solid #ffffff35;border-radius:5px;background:var(--surface3);box-shadow:0 5px 13px #0005;transform:rotate(var(--stack-angle));z-index:calc(3 - var(--stack-index))}
 .shelf-series-stack-layer img{display:block;width:100%;height:100%;object-fit:cover}
 .shelf-series-stack-placeholder{display:grid;width:100%;height:100%;place-items:center;color:var(--accent);font:25px Georgia}
 .shelf-series-stack-copy{display:grid;gap:5px;min-width:0;flex:1}
@@ -4743,6 +4743,6 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .shelf-series-stack-chevron{font-size:23px;color:var(--muted);transition:transform .2s}
 .shelf-series-stack[aria-expanded="true"] .shelf-series-stack-chevron{transform:rotate(180deg)}
 .shelf-series-stack-books{margin-top:12px}
-@media(max-width:520px){.shelf-series-stack{min-height:132px;gap:12px;padding:10px}.shelf-series-stack-art{flex-basis:98px;width:98px;height:108px}.shelf-series-stack-layer{width:69px;height:98px;left:calc(8px + var(--stack-index)*7px)}.shelf-series-stack-copy strong{font-size:18px}}
+@media(max-width:520px){.shelf-series-stack{min-height:132px;gap:12px;padding:10px}.shelf-series-stack-art{flex-basis:98px;width:98px;height:108px}.shelf-series-stack-layer{width:69px;height:98px;left:calc(8px + var(--stack-offset))}.shelf-series-stack-copy strong{font-size:18px}}
 </style>
 </body></html>
