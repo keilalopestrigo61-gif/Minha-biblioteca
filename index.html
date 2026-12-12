@@ -3296,7 +3296,7 @@ body>.toast{z-index:40}
 <div class="shelf-categories hidden data-categories" id="metasCategories" aria-label="Seções de dados"><button type="button" data-metas-view="visao" class="active">Visão geral</button><button type="button" data-metas-view="meta">Metas</button><button type="button" data-metas-view="retrospectiva">Retrospectiva</button></div>
 <div class="toolbar" id="toolbar"><input class="control" id="search" type="search" placeholder="Buscar por título, autora, série..." aria-label="Buscar livros"><select class="control" id="filter"><option value="">Todos os status</option><option>Lendo</option><option>Quero ler</option><option>Lido</option><option>Pausado</option><option>Abandonado</option></select><select class="control" id="sort"><option value="recent">Mais recentes</option><option value="title">Título A a Z</option><option value="rating">Melhor avaliação</option><option value="progress">Maior progresso</option><option value="oldest">Mais antigos</option></select><button class="quiet" id="clearFilters">Limpar</button></div>
 <section id="books" class="bookgrid" aria-live="polite"></section>
-<section class="backup"><div><strong>Seus dados, sob seu cuidado</strong><p>Os livros ficam salvos neste aparelho. Exporte um backup para guardar uma cópia segura.</p></div><div class="backup-actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="importBtn">Importar backup</button><button class="secondary" id="importGoodreadsBtn">Importar Goodreads (CSV)</button><input id="importFile" type="file" accept="application/json" hidden><input id="importGoodreadsFile" type="file" accept=".csv,text/csv" hidden></div></section>
+<section class="backup"><div><strong>Seus dados, sob seu cuidado</strong><p>Os livros ficam salvos neste aparelho. Exporte um backup para guardar uma cópia segura.</p></div><div class="backup-actions"><button class="secondary" id="export">Exportar backup</button><button class="secondary" id="importBtn">Importar backup</button><button class="secondary" id="importGoodreadsBtn">Importar Goodreads (CSV)</button><button class="secondary" id="searchMissingCoversBtn" type="button">Buscar capas ausentes</button><span id="coverSearchStatus" role="status" aria-live="polite" style="flex-basis:100%;color:var(--muted);font-size:11px"></span><input id="importFile" type="file" accept="application/json" hidden><input id="importGoodreadsFile" type="file" accept=".csv,text/csv" hidden></div></section>
 </main><footer class="shell">Feito com carinho para todas as histórias que ainda moram por aqui ♡</footer>
 <div class="modal progress-modal" id="offensiveDayModal" role="dialog" aria-modal="true" aria-labelledby="offensiveDayModalTitle"><div class="progress-dialog offensive-day-dialog"><div class="progress-modal-head"><div><span class="eyebrow">SEU HISTÓRICO DE LEITURA</span><h2 id="offensiveDayModalTitle">Progresso do dia</h2></div><button type="button" class="progress-close" id="offensiveDayClose" aria-label="Fechar">×</button></div><div id="offensiveDayContent"></div></div></div>
 <div class="modal progress-modal" id="offensiveMonthModal" role="dialog" aria-modal="true" aria-labelledby="offensiveMonthModalTitle"><div class="progress-dialog offensive-day-dialog"><div class="progress-modal-head"><div><span class="eyebrow">SUA OFENSIVA LITERÁRIA</span><h2 id="offensiveMonthModalTitle">Resumo do mês</h2></div><button type="button" class="progress-close" id="offensiveMonthClose" aria-label="Fechar">×</button></div><div class="offensive-month-navigation"><button type="button" class="secondary" id="offensiveSummaryMonthPrev" aria-label="Mês anterior">‹</button><strong id="offensiveMonthLabel"></strong><button type="button" class="secondary" id="offensiveSummaryMonthNext" aria-label="Próximo mês">›</button></div><div id="offensiveMonthContent"></div></div></div>
@@ -3462,6 +3462,30 @@ async function resolveBookCover(book){
   try{const p=new URLSearchParams({title:book.title,fields:'docs(title,author_name,cover_i)',limit:'30'});if(book.author)p.set('author',book.author);const r=await fetch('https://openlibrary.org/search.json?'+p.toString());if(r.ok){const d=await r.json(),vs=(d.docs||[]).filter(x=>x.cover_i&&titleOK(x.title)),v=vs.find(x=>authorOK(x.author_name))||vs[0],u=v?.cover_i?await test('https://covers.openlibrary.org/b/id/'+v.cover_i+'-L.jpg?default=false'):'';if(u)return u}}catch(e){}
  }
  return '';
+}
+let coverSearchRunning=false;
+async function searchMissingCovers(){
+ if(coverSearchRunning)return;
+ const button=document.getElementById('searchMissingCoversBtn'),status=document.getElementById('coverSearchStatus');
+ const missing=books.filter(book=>!book.coverData&&(!book.cover||!book.cover.trim()));
+ if(!missing.length){if(status)status.textContent='Nenhum livro sem capa foi encontrado.';return}
+ coverSearchRunning=true;if(button){button.disabled=true;button.textContent='Buscando capas…'}
+ let found=0,notFound=0,processed=0;
+ if(status)status.textContent='Preparando pesquisa de '+missing.length+' livro(s)…';
+ try{
+  for(const book of missing){
+   try{
+    const url=await resolveBookCover(book);
+    if(url){book.cover=url;const data=await imageToStoredData(url);if(data){book.coverData=data;book.cover=''}found++}
+    else notFound++;
+   }catch(error){notFound++;console.warn('Falha na pesquisa da capa de '+(book.title||'livro'),error)}
+   processed++;save();
+   if(status)status.textContent='Pesquisando capas: '+processed+' de '+missing.length+' · '+found+' encontrada(s)';
+   if(processed%3===0)render();
+  }
+  save();render();
+  if(status)status.textContent='Pesquisa concluída. '+found+' capa(s) encontrada(s) e '+notFound+' sem resultado. Você pode tentar novamente depois.';
+ }finally{coverSearchRunning=false;if(button){button.disabled=false;button.textContent='Buscar capas ausentes'}}
 }
 async function loadMissingCovers(){
  for(const book of books){try{
