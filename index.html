@@ -4274,8 +4274,14 @@ function renderMetas(){
   $('#books').innerHTML='<div class="detailbar"><strong>'+esc(activeGroup)+'</strong><button class="quiet" onclick="activeGroup=null;render()">← Ver todos</button></div>'+(items.length?items.map(bookCard).join(''):'<div class="empty">Nenhum livro cadastrado neste grupo ainda.</div>');
   return;
  }
- $('#books').className=groupPage==='generos'?'groups genre-spine-groups':'groups';
+ $('#books').className=groupPage==='generos'?'groups genre-spine-groups':groupPage==='series'?'groups series-collection-groups':'groups';
  $('#books').innerHTML=entries.length?entries.map(([name,items])=>{
+  if(groupPage==='series'){
+   const sortedBooks=[...items].sort((a,b)=>{const ao=Number(a.seriesOrder)||0,bo=Number(b.seriesOrder)||0;if(ao>0&&bo>0&&ao!==bo)return ao-bo;if(ao>0&&bo<=0)return -1;if(ao<=0&&bo>0)return 1;return String(a.title||'').localeCompare(String(b.title||''),'pt-BR')});
+   const covers=sortedBooks.slice(0,3).map((book,index)=>{const src=book.coverData||book.cover;return '<span class="series-library-cover" style="--cover-index:'+index+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':'<i>✧</i>')+'</span>'}).join('');
+   const read=items.filter(book=>book.status==='Lido').length;
+   return '<button class="series-library-card" type="button" data-open-series="'+esc(encodeURIComponent(name))+'"><span class="series-library-art">'+covers+'</span><span class="series-library-copy"><strong>'+esc(name)+'</strong><span>'+items.length+' '+(items.length===1?'livro':'livros')+'</span><small>'+(read?read+' '+(read===1?'concluído':'concluídos'):'Na sua biblioteca')+'</small></span><span class="series-library-arrow" aria-hidden="true">↗</span></button>';
+  }
   if(groupPage==='generos'){
    const spines=items.slice(0,12).map((book,index)=>'<i class="genre-spine" style="--spine-height:'+([30,38,34,42,36,40][index%6])+'px" aria-hidden="true"></i>').join('');
    return '<button type="button" class="group group-genre-spine" data-open-genre="'+esc(encodeURIComponent(name))+'"><span class="genre-spine-copy"><strong>'+esc(name)+'</strong><small>'+items.length+' '+(items.length===1?'livro':'livros')+'</small></span><span class="genre-spine-row">'+spines+'</span></button>';
@@ -4283,6 +4289,7 @@ function renderMetas(){
   return '<button class="group" type="button" onclick="openGroup(\''+encodeURIComponent(name).replace(/'/g,'%27')+'\')"><span class="group-copy"><strong>'+esc(name)+'</strong><span>'+items.length+' '+(items.length===1?'livro':'livros')+'</span></span></button>';
  }).join(''):'<div class="empty"><b>Nenhuma informação cadastrada ainda.</b>Os '+label[1]+' aparecerão aqui quando você preencher esse campo nos livros da sua estante.</div>';
  if(groupPage==='generos')$('#books').querySelectorAll('[data-open-genre]').forEach(button=>button.addEventListener('click',()=>window.openGroup(button.dataset.openGenre)));
+ if(groupPage==='series')$('#books').querySelectorAll('[data-open-series]').forEach(button=>button.addEventListener('click',()=>window.openGroup(button.dataset.openSeries)));
 }
 let progressEditingId=null,progressMode='pages';
 let pendingSessionFinishId=null,pendingSessionFinishEndedAt=null,sessionClockInterval=null;
@@ -4794,4 +4801,22 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .shelf-series-integrated-list .shelf-series-stack-art{flex-basis:96px;width:96px;height:96px}
 .shelf-series-integrated-list .shelf-series-stack-layer{width:60px;height:88px;left:calc(8px + var(--stack-offset))}
 .shelf-series-integrated-list .shelf-series-stack-books{margin:8px 0}
-</style></body></html>
+</style>
+<style id="series-library-editorial-design">
+/* Séries: catálogo editorial com capas sobrepostas e hierarquia visual própria. */
+.series-collection-groups{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:stretch}
+.series-library-card{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) 18px;align-items:center;gap:14px;min-height:154px;width:100%;padding:15px 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);text-align:left;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}
+.series-library-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.75}
+.series-library-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.series-library-art{position:relative;display:block;width:108px;height:124px;isolation:isolate}
+.series-library-cover{position:absolute;left:calc(10px + var(--cover-index)*19px);top:calc(9px + var(--cover-index)*3px);width:70px;height:105px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:var(--surface2);box-shadow:0 5px 13px #0003;transform:rotate(calc((var(--cover-index) - 1)*7deg));z-index:calc(3 - var(--cover-index))}
+.series-library-cover img{width:100%;height:100%;object-fit:cover}
+.series-library-cover i{font:25px Georgia;color:var(--accent);font-style:normal}
+.series-library-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.series-library-copy strong{font:18px/1.2 Georgia,serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.series-library-copy>span{font-size:11px;color:var(--text);font-weight:600}
+.series-library-copy small{font-size:10px;color:var(--muted)}
+.series-library-arrow{align-self:end;color:var(--accent);font-size:17px;padding-bottom:4px}
+@media(max-width:420px){.series-collection-groups{grid-template-columns:1fr;gap:10px}.series-library-card{min-height:140px;grid-template-columns:104px minmax(0,1fr) 16px;padding:12px}.series-library-art{width:100px;height:116px}.series-library-cover{width:65px;height:98px;left:calc(9px + var(--cover-index)*17px);top:calc(8px + var(--cover-index)*3px)}}
+</style>
+</body></html>
