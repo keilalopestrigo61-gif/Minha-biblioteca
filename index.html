@@ -4236,7 +4236,14 @@ function renderAuthorProfile(name,items){
  const initials=String(name).trim().split(' ').filter(Boolean).slice(0,2).map(part=>part.charAt(0)).join('').toLocaleUpperCase('pt-BR');
  const portrait=profile.photo?'<img src="'+esc(profile.photo)+'" alt="Foto de '+esc(name)+'">':'<span class="author-profile-initials">'+esc(initials||'✧')+'</span>';
  const genreMarkup=genres.length?genres.map(genre=>'<span class="author-profile-tag">'+esc(genre)+'</span>').join(''):'<span class="author-profile-muted">Adicione os gêneros literários deste autor.</span>';
- const seriesMarkup=seriesEntries.length?seriesEntries.map(([series,seriesBooks])=>'<button type="button" class="author-profile-series" data-author-series="'+esc(series)+'"><span><strong>'+esc(series)+'</strong><small>'+seriesBooks.length+' '+(seriesBooks.length===1?'livro cadastrado':'livros cadastrados')+'</small></span><span aria-hidden="true">›</span></button>').join(''):'<p class="author-profile-muted">Nenhuma série cadastrada nos seus livros deste autor.</p>';
+ const seriesMarkup=seriesEntries.length?seriesEntries.map(([series,seriesBooks])=>{
+  const ordered=[...seriesBooks].sort((a,b)=>{const x=Number(a.seriesOrder)||0,y=Number(b.seriesOrder)||0;if(x>0&&y>0&&x!==y)return x-y;if(x>0&&y<=0)return -1;if(x<=0&&y>0)return 1;return String(a.title||'').localeCompare(String(b.title||''),'pt-BR')});
+  const layers=[...ordered].reverse().slice(0,3).map((book,index)=>{
+   const src=book.coverData||book.cover;
+   return '<span class="author-profile-series-cover" style="--stack-index:'+index+';--stack-offset:'+(index*9)+'px;--stack-angle:'+(['-2deg','0deg','2deg'][index]||'0deg')+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="author-profile-series-cover-placeholder">✧</span>')+'</span>';
+  }).join('');
+  return '<button type="button" class="author-profile-series" data-author-series="'+esc(series)+'"><span class="author-profile-series-art">'+layers+'</span><span class="author-profile-series-copy"><strong>'+esc(series)+'</strong><small>'+ordered.length+' '+(ordered.length===1?'livro cadastrado':'livros cadastrados')+'</small><span class="author-profile-series-hint">Toque para visualizar</span></span><span class="author-profile-series-arrow" aria-hidden="true">›</span></button>';
+ }).join(''):'<p class="author-profile-muted">Nenhuma série cadastrada nos seus livros deste autor.</p>';
  $('#books').className='author-profile-page';
  $('#books').innerHTML='<div class="author-profile-back"><button type="button" class="quiet" id="authorProfileBack">← Todos os autores</button></div>'+
  '<section class="author-profile-hero"><div class="author-profile-photo-wrap"><label class="author-profile-photo" for="authorProfilePhoto">'+portrait+'<span class="author-profile-photo-edit">＋ Foto</span></label><input id="authorProfilePhoto" type="file" accept="image/*" hidden></div><div class="author-profile-heading"><span class="eyebrow">PERFIL DO AUTOR</span><h2>'+esc(name)+'</h2><button type="button" class="quiet author-profile-edit" id="authorGenresEdit">Editar gêneros</button><div class="author-profile-tags">'+genreMarkup+'</div></div></section>'+
@@ -4996,12 +5003,26 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .author-profile-progress-track i{display:block;height:100%;border-radius:20px;background:var(--accent)}
 .author-profile-section-heading h3{font:20px Georgia,serif;margin:0 0 12px}
 .author-profile-series-list{display:flex;flex-direction:column}
-.author-profile-series{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);text-align:left}
-.author-profile-series span:first-child{display:flex;flex-direction:column;gap:2px}
-.author-profile-series strong{font-size:13px;font-weight:650}
-.author-profile-series small{font-size:11px;color:var(--muted)}
-.author-profile-series>span:last-child{font-size:22px;color:var(--accent)}
+.author-profile-series{display:flex;align-items:center;gap:16px;width:100%;min-height:112px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.author-profile-series:active{transform:scale(.99)}
+.author-profile-series-art{position:relative;display:block;flex:0 0 104px;height:82px}
+.author-profile-series-cover{position:absolute;top:4px;left:calc(var(--stack-offset)*1.25);z-index:var(--stack-index);width:52px;height:74px;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:var(--surface2);box-shadow:0 3px 9px #0002;transform:rotate(var(--stack-angle))}
+.author-profile-series-cover img{width:100%;height:100%;object-fit:cover}
+.author-profile-series-cover-placeholder{display:grid;place-items:center;width:100%;height:100%;color:var(--accent);font:22px Georgia,serif}
+.author-profile-series-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.author-profile-series-copy strong{font:17px Georgia,serif;line-height:1.2}
+.author-profile-series-copy small{font-size:11px;color:var(--muted)}
+.author-profile-series-hint{margin-top:4px;font-size:10px;color:var(--accent)}
+.author-profile-series-arrow{font-size:24px;color:var(--muted)}
+.author-profile-series-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.author-profile-section-heading{margin-bottom:14px}
+.author-profile-section-heading h3{font-size:21px}
 .author-profile-book-list{display:flex;flex-direction:column;gap:10px}
+.author-profile-hero{background:var(--surface);box-shadow:0 5px 22px #00000008}
+.author-profile-stats article{box-shadow:0 3px 12px #00000006}
+.author-profile-stats article strong{letter-spacing:-.04em}
+.author-profile-progress-track{height:8px}
+@media(max-width:620px){.author-profile-series-list{grid-template-columns:1fr}.author-profile-series{min-height:102px}.author-profile-series-art{flex-basis:100px}}
 @media(max-width:520px){.author-profile-hero{align-items:flex-start;gap:13px;padding:14px}.author-profile-photo-wrap{flex-basis:86px}.author-profile-photo{width:86px;height:86px}.author-profile-heading h2{font-size:24px}.author-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.author-profile-stats article{padding:12px}.author-profile-stats article strong{font-size:25px}.author-profile-progress,.author-profile-section{padding:14px}}
 </style>
 </body></html>
