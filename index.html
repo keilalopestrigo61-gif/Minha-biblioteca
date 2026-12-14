@@ -4228,12 +4228,16 @@ async function findAuthorPortrait(authorName){
    const match=exact||docs.find(item=>String(item.name||'').toLocaleLowerCase('pt-BR').includes(key.toLocaleLowerCase('pt-BR')));
    if(!match||!match.key)return '';
    let photos=Array.isArray(match.photo_ids)?match.photo_ids:[];
-   if(!photos.length){
-    const detail=await fetch('https://openlibrary.org'+match.key+'.json');
+   const authorKey=String(match.key||'').trim();
+   if(!photos.length&&authorKey){
+    const authorPath=authorKey.startsWith('/authors/')?authorKey:'/authors/'+authorKey;
+    const detail=await fetch('https://openlibrary.org'+authorPath+'.json');
     if(detail.ok){const author=await detail.json();photos=Array.isArray(author.photos)?author.photos:[]}
    }
    const photoId=photos.find(id=>Number(id)>0);
-   return photoId?'https://covers.openlibrary.org/a/id/'+photoId+'-M.jpg':'';
+   if(photoId)return 'https://covers.openlibrary.org/a/id/'+photoId+'-M.jpg';
+   const olid=authorKey.split('/').filter(Boolean).pop();
+   return olid&&/^OL[0-9]+A$/.test(olid)?'https://covers.openlibrary.org/a/olid/'+olid+'-M.jpg':'';
   }catch(error){return ''}
  })();
  authorPortraitCache.set(key,pending);
