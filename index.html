@@ -2797,7 +2797,7 @@ button.progress-close,button.offensive-editor-close,button.month-open-close,butt
 .genre-symbol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .genre-symbol-card{display:flex!important;align-items:center!important;gap:12px!important;min-width:0;min-height:91px;padding:13px!important;border:1px solid var(--line)!important;border-radius:15px!important;background:var(--surface)!important;color:var(--text)!important;text-align:left!important;box-shadow:0 3px 12px #00000008!important}
 .genre-symbol-art{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--accent) 11%,var(--surface2));color:var(--accent)}
-.genre-symbol-art svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.genre-symbol-art svg{width:37px;height:37px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--accent) 20%,transparent))}
 .genre-symbol-copy{display:grid;gap:6px;min-width:0}
 .genre-symbol-copy strong{font:500 15px/1.2 Georgia,serif;overflow-wrap:anywhere}
 .genre-symbol-copy small{font-size:10px;color:var(--muted)}
@@ -2808,7 +2808,7 @@ button.progress-close,button.offensive-editor-close,button.month-open-close,butt
 .genre-detail-heading>button{padding:7px 0;border:0;background:transparent;color:var(--muted);font-size:11px}
 .genre-detail-heading>strong{font:23px Georgia,serif;color:var(--text)}
 .genre-detail-heading>span{margin-left:auto;padding:5px 9px;border-radius:30px;background:var(--surface2);color:var(--muted);font-size:10px}
-@media(max-width:420px){.genre-symbol-grid{gap:9px}.genre-symbol-card{min-height:82px;padding:10px!important;gap:9px!important}.genre-symbol-art{width:41px;height:41px;flex-basis:41px;border-radius:13px}.genre-symbol-art svg{width:25px;height:25px}.genre-symbol-copy strong{font-size:13px}.genre-detail-cover-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:13px 9px}}
+@media(max-width:420px){.genre-symbol-grid{gap:9px}.genre-symbol-card{min-height:82px;padding:10px!important;gap:9px!important}.genre-symbol-art{width:41px;height:41px;flex-basis:41px;border-radius:13px}.genre-symbol-art svg{width:32px;height:32px}.genre-symbol-copy strong{font-size:13px}.genre-detail-cover-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:13px 9px}}
 .genre-detail-page{display:block!important}
 .genre-detail-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .genre-detail-heading>button{padding:7px 0;border:0;background:transparent;color:var(--muted);font-size:11px}
@@ -3772,23 +3772,23 @@ let homeGenreYear=2026,homeGenreScope='year',homeGenreFilterActive=false;
 function bookHasReadingYear(book,year){const target=String(year);if(Number(book.yearRead)===Number(year)||String(book.finishDate||'').slice(0,4)===target||String(book.startDate||'').slice(0,4)===target)return true;return [...(book.progressHistory||[]),...(book.readingJournal||[])].some(entry=>String(entry?.date||'').slice(0,4)===target)}
 function scrollToHomeSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 const genreSymbolPaths={
- 'Dark Romance':'<path d="M20 35S4 25 4 14a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21Z"/><path d="M13 17h.5m13-.5h.5"/><path d="M12 23q3-3 6 0m4 0q3-3 6-1"/><path d="M17 27q4 3 8-1"/>',
- 'Romantasia':'<path d="M20 35S4 25 4 14a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21Z"/><path d="m9 30 22-22"/><path d="m27 7 5-3 2 2-3 5m-5-1 4 4m-17 17-4 4"/>',
- 'Romance':'<path d="M20 34S5 25 5 14a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 11-11 20-11 20Z"/>',
- 'Fantasia':'<path d="m20 3 4.2 12.8L37 20l-12.8 4.2L20 37l-4.2-12.8L3 20l12.8-4.2L20 3Z"/><path d="m32 3 1.4 4.6L38 9l-4.6 1.4L32 15l-1.4-4.6L26 9l4.6-1.4L32 3Z"/>',
- 'Ficção científica':'<circle cx="20" cy="20" r="4"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-32 20 20)"/><circle cx="34" cy="10" r="2"/>',
- 'Suspense':'<path d="M3 20s6-10 17-10 17 10 17 10-6 10-17 10S3 20 3 20Z"/><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="1.5"/>',
- 'Terror':'<path d="M25 4a16 16 0 1 0 11 25A15 15 0 0 1 25 4Z"/><path d="m8 7-2-3m8 1-1-4"/>',
- 'Distopia':'<path d="M5 35V17l9 5V10l9 7V5l12 7v23H5Z"/><path d="M11 29h3m5 0h3m5 0h3"/>',
- 'Aventura':'<circle cx="20" cy="20" r="16"/><path d="m26 13-4 10-10 4 4-10 10-4Z"/><path d="M20 4v3m16 13h-3M20 36v-3M4 20h3"/>',
- 'Biografia e autobiografia':'<circle cx="20" cy="13" r="6"/><path d="M8 35c1-8 5-12 12-12s11 4 12 12"/><path d="M5 7h5m-2.5-2.5v5"/>',
- 'Desenvolvimento pessoal':'<path d="M20 35V18"/><path d="M20 23C8 23 6 14 8 7c9 0 15 5 12 16Z"/><path d="M20 29c0-9 7-14 14-13 0 8-4 13-14 13Z"/>',
- 'Autoajuda':'<circle cx="20" cy="20" r="7"/><path d="M20 3v5m0 24v5M3 20h5m24 0h5M8 8l4 4m16 16 4 4m0-24-4 4M12 28l-4 4"/>',
- 'Ensaios e crônicas':'<path d="M5 8h30v21H18l-8 6v-6H5V8Z"/><path d="M12 16h16m-16 6h11"/>',
- 'Livros técnicos e acadêmicos':'<path d="M20 4 24 9l7-1 1 7 5 5-5 5-1 7-7-1-4 5-4-5-7 1-1-7-5-5 5-5 1-7 7 1 4-5Z"/><circle cx="20" cy="20" r="6"/>',
- 'Religioso e espiritualidade':'<path d="M20 36C17 25 9 20 5 18c7-1 11-6 15-14 4 8 8 13 15 14-6 3-12 8-15 18Z"/><path d="M20 35V14"/>'
+ 'Dark Romance':'<path d="M32 55S8 40 8 24C8 13 22 8 32 20 42 8 56 13 56 24c0 16-24 31-24 31Z"/><path d="m13 25-5-5m43 5 5-5M16 36l-5 2m37-2 5 2M22 23l5 3m10 0 5-3M25 34q7-7 14 0M27 40q5 4 10 0"/><path d="m18 13 3-5 3 5m16 0 3-5 3 5"/>',
+ 'Romantasia':'<path d="M32 56S9 41 9 25C9 13 23 8 32 21 41 8 55 13 55 25c0 16-23 31-23 31Z"/><path d="m17 48 31-34m-5-3 8-5 3 3-5 8m-9 1 7 7M13 17l-4-5m46 5 4-5M32 3v6"/>',
+ 'Romance':'<path d="M32 55S9 40 9 24C9 13 23 8 32 21 41 8 55 13 55 24c0 16-23 31-23 31Z"/><path d="M32 49c-5-7-13-13-13-22 0-5 6-8 10-2l3 4 3-4c4-6 10-3 10 2 0 9-8 15-13 22Z"/><path d="m12 13 3-5 3 5m28 0 3-5 3 5"/>',
+ 'Fantasia':'<path d="m32 5 5 16 16 5-16 5-5 16-5-16-16-5 16-5 5-16Z"/><path d="m49 39 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6ZM13 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/><path d="M23 54h18"/>',
+ 'Ficção científica':'<circle cx="32" cy="32" r="6"/><ellipse cx="32" cy="32" rx="27" ry="12" transform="rotate(-28 32 32)"/><ellipse cx="32" cy="32" rx="27" ry="12" transform="rotate(55 32 32)"/><circle cx="53" cy="18" r="3"/><path d="M10 12h6m-3-3v6m34 34h8m-4-4v8"/>',
+ 'Suspense':'<path d="M5 32s10-17 27-17 27 17 27 17-10 17-27 17S5 32 5 32Z"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="4"/><path d="M32 5v5m0 44v5M8 8l4 4m40 40 4 4"/>',
+ 'Terror':'<path d="M40 7a25 25 0 1 0 17 40A24 24 0 0 1 40 7Z"/><path d="m11 15-5-5m16 0-1-7m29 15 6-5M17 43l-4 6m17-1v7"/><path d="M38 27v8m8-8v8m-12 8q8 7 16 0"/>',
+ 'Distopia':'<path d="M7 56V29l11 6V18l12 9V9l13 10v-5l14 9v33H7Z"/><path d="m30 9 4 11-5 8 7 8-5 8 6 12M14 43h5m17-2h5m-5 9h5"/>',
+ 'Aventura':'<circle cx="32" cy="32" r="26"/><path d="m45 17-8 20-20 10 8-20 20-10Z"/><path d="m25 27 12 10M32 6v5m0 42v5M6 32h5m42 0h5"/><path d="m12 14 4 4m32 32 4 4"/>',
+ 'Biografia e autobiografia':'<path d="M12 55c2-12 9-18 20-18s18 6 20 18"/><circle cx="32" cy="21" r="11"/><path d="M7 9h10m-5-5v10m35 1 4-7 4 7m-8 0h8M17 57h30"/>',
+ 'Desenvolvimento pessoal':'<path d="M32 55V28"/><path d="M32 39C14 39 9 26 12 13c14 0 24 8 20 26Z"/><path d="M32 47c0-15 11-23 22-21 0 13-7 22-22 23Z"/><path d="M22 55h20m-10-27-8-8m8 22 11-11"/>',
+ 'Autoajuda':'<circle cx="32" cy="32" r="12"/><path d="M32 4v9m0 38v9M4 32h9m38 0h9M12 12l7 7m26 26 7 7m0-40-7 7M19 45l-7 7"/><path d="M25 35q7-8 14 0M27 40h10"/>',
+ 'Ensaios e crônicas':'<path d="M10 13h44v31H29L16 55V44h-6V13Z"/><path d="M20 24h24m-24 8h17"/><path d="m23 39 4-4 4 4 4-4 4 4"/>',
+ 'Livros técnicos e acadêmicos':'<circle cx="32" cy="32" r="8"/><path d="m32 5 6 6 9-1 1 9 6 6-6 7 1 9-9 1-8 8-6-8-9-1 1-9-6-7 6-6-1-9 9 1 6-6Z"/><circle cx="32" cy="32" r="18"/><path d="M32 14v10m0 16v10M14 32h10m16 0h10"/>',
+ 'Religioso e espiritualidade':'<path d="M32 57C27 40 14 31 7 27c12-2 19-11 25-22 6 11 13 20 25 22-10 6-20 15-25 30Z"/><path d="M32 54V18m-9 18 9-8 9 8"/><circle cx="32" cy="7" r="3"/>'
 };
-const genreSymbolMarkup=name=>'<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">'+(genreSymbolPaths[name]||'<path d="M6 9h28v23H6z"/><path d="M20 9v23M10 14h6m8 0h6m-20 6h6m8 0h6"/>')+'</svg>';
+const genreSymbolMarkup=name=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(genreSymbolPaths[name]||'<path d="M10 14h44v38H10z"/><path d="M32 14v38M17 23h10m10 0h10m-30 9h10m10 0h10"/>')+'</svg>';
 function updateHomeSections(){
  updateOffensiveCard();
  const yearBooksFor=(year)=>books.filter(b=>b.status==='Lido'&&(Number(b.yearRead)===year||(b.finishDate&&b.finishDate.slice(0,4)===String(year))));
