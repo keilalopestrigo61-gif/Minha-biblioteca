@@ -4249,7 +4249,7 @@ function renderAuthorProfile(name,items){
  }).join(''):'<p class="author-profile-muted">Nenhuma série cadastrada nos seus livros deste autor.</p>';
  $('#books').className='author-profile-page';
  $('#books').innerHTML='<div class="author-profile-back"><button type="button" class="quiet" id="authorProfileBack">← Todos os autores</button></div>'+
-  '<section class="author-profile-overview"><div class="author-profile-hero"><div class="author-profile-photo-wrap"><label class="author-profile-photo" for="authorProfilePhoto">'+portrait+'<span class="author-profile-photo-edit">＋ Foto</span></label><input id="authorProfilePhoto" type="file" accept="image/*" hidden></div><div class="author-profile-heading"><span class="eyebrow">PERFIL DO AUTOR</span><h2>'+esc(name)+'</h2><div class="author-profile-tags">'+genreMarkup+'</div><button type="button" class="quiet author-profile-edit" id="authorGenresEdit">✎ Editar gêneros</button></div></div>'+
+  '<section class="author-profile-overview"><div class="author-profile-hero"><div class="author-profile-photo-wrap"><label class="author-profile-photo" for="authorProfilePhoto">'+portrait+'<span class="author-profile-photo-edit">＋ Foto</span></label><input id="authorProfilePhoto" type="file" accept="image/*" hidden><button type="button" class="quiet author-profile-retry-photo" id="authorPortraitRetry">↻ Buscar retrato</button></div><div class="author-profile-heading"><span class="eyebrow">PERFIL DO AUTOR</span><h2>'+esc(name)+'</h2><div class="author-profile-tags">'+genreMarkup+'</div><button type="button" class="quiet author-profile-edit" id="authorGenresEdit">✎ Editar gêneros</button></div></div>'+
   '<div class="author-profile-stats"><article><strong>'+(published===null?'—':published)+'</strong><span>Livros publicados</span><button type="button" data-author-edit-published>Editar quantidade</button></article><article><strong>'+items.length+'</strong><span>Livros cadastrados</span></article><article><strong>'+read+'</strong><span>Livros concluídos</span></article><article><strong>'+seriesEntries.length+'</strong><span>Séries</span></article></div>'+
   (published!==null?'<div class="author-profile-progress"><div><strong>Progresso da coleção</strong><span>'+items.length+' de '+published+' livros · '+progressValue+'%</span></div><div class="author-profile-progress-track"><i style="width:'+progressValue+'%"></i></div></section>':'<div class="author-profile-progress"><div><strong>Progresso da coleção</strong><button type="button" data-author-edit-published>Adicionar total de livros</button></div><p class="author-profile-muted">Informe quantos livros o autor publicou para acompanhar sua coleção.</p></div>')+
   '<section class="author-profile-section author-profile-series-section"><div class="author-profile-section-heading"><h3>Séries</h3><span>'+seriesEntries.length+'</span></div><div class="author-profile-series-list">'+seriesMarkup+'</div></section>'+
@@ -4291,7 +4291,8 @@ function renderAuthorProfile(name,items){
   authorProfiles[name].publishedCount=Number(value);
   saveAuthorProfiles();render();
  });
- if(!profile.photo){const autoPhoto=$('#books .author-profile-photo img.author-profile-auto-photo');if(autoPhoto){findAuthorPortrait(name).then(url=>{if(!url||!autoPhoto.isConnected)return;autoPhoto.onload=()=>{autoPhoto.hidden=false;const initialsNode=$('#books .author-profile-initials');if(initialsNode)initialsNode.hidden=true};autoPhoto.onerror=()=>{autoPhoto.hidden=true};autoPhoto.src=url;});}}
+ $('#authorPortraitRetry').addEventListener('click',async()=>{const button=$('#authorPortraitRetry'),autoPhoto=$('#books .author-profile-photo img.author-profile-auto-photo');button.disabled=true;button.textContent='Buscando...';authorPortraitCache.delete(name);const url=await findAuthorPortrait(name);if(url&&autoPhoto&&autoPhoto.isConnected){autoPhoto.onload=()=>{autoPhoto.hidden=false;const initialsNode=$('#books .author-profile-initials');if(initialsNode)initialsNode.hidden=true;button.textContent='↻ Buscar outra foto';button.disabled=false;toast('Foto do autor encontrada.');};autoPhoto.onerror=()=>{button.textContent='↻ Tentar novamente';button.disabled=false;toast('A imagem encontrada não pôde ser carregada.');};autoPhoto.src=url;}else{button.textContent='↻ Tentar novamente';button.disabled=false;toast('Não encontramos um retrato automático para este autor. Você pode escolher uma foto pela galeria.');}});
+  if(!profile.photo){const autoPhoto=$('#books .author-profile-photo img.author-profile-auto-photo');if(autoPhoto){findAuthorPortrait(name).then(url=>{if(!url||!autoPhoto.isConnected)return;autoPhoto.onload=()=>{autoPhoto.hidden=false;const initialsNode=$('#books .author-profile-initials');if(initialsNode)initialsNode.hidden=true};autoPhoto.onerror=()=>{autoPhoto.hidden=true};autoPhoto.src=url;});}}
  $('#authorProfilePhoto').addEventListener('change',event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
   if(!file.type.startsWith('image/')){toast('Escolha uma imagem.');return}
@@ -4330,34 +4331,44 @@ async function findAuthorPortrait(authorName){
  if(authorPortraitCache.has(key))return authorPortraitCache.get(key);
  const pending=(async()=>{
   const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-  try{
-   const response=await fetch('https://openlibrary.org/search/authors.json?q='+encodeURIComponent(key)+'&limit=10');
-   if(response.ok){
-    const data=await response.json(),docs=Array.isArray(data.docs)?data.docs:[];
-    const target=normalized(key);
-    const match=docs.find(item=>normalized(item.name)===target)||docs.find(item=>normalized(item.name).startsWith(target+' '))||docs.find(item=>target.startsWith(normalized(item.name)+' '));
-    if(match&&match.key){
-     let photos=Array.isArray(match.photo_ids)?match.photo_ids:[];
-     const authorKey=String(match.key).trim();
-     if(!photos.length){
-      const authorPath=authorKey.startsWith('/authors/')?authorKey:'/authors/'+authorKey;
-      const detail=await fetch('https://openlibrary.org'+authorPath+'.json');
-      if(detail.ok){const author=await detail.json();photos=Array.isArray(author.photos)?author.photos:[]}
-     }
-     const photoId=photos.find(id=>Number(id)>0);
-     if(photoId)return 'https://covers.openlibrary.org/a/id/'+photoId+'-M.jpg?default=false';
-    }
-   }
-  }catch(error){}
-  for(const language of ['pt','en']){
+  const candidates=[key.split(/\s+(?:e|and|&)\s+|\s*;\s*|\s*\/\s*/i)[0].trim(),key].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  for(const candidate of candidates){
    try{
-    const api='https://'+language+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('"'+key+'"')+'&gsrnamespace=0&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*';
-    const response=await fetch(api);
-    if(!response.ok)continue;
-    const data=await response.json(),pages=Object.values(data.query?.pages||{});
-    const target=normalized(key);
-    const match=pages.find(page=>normalized(page.title)===target)||pages.find(page=>normalized(page.title).startsWith(target+' '));
-    if(match?.thumbnail?.source)return match.thumbnail.source;
+    const response=await fetch('https://openlibrary.org/search/authors.json?q='+encodeURIComponent(candidate)+'&limit=12');
+    if(response.ok){
+     const data=await response.json(),docs=Array.isArray(data.docs)?data.docs:[];
+     const target=normalized(candidate);
+     const match=docs.find(item=>normalized(item.name)===target)||docs.find(item=>normalized(item.name).startsWith(target+' '));
+     if(match&&match.key){
+      let photos=Array.isArray(match.photo_ids)?match.photo_ids:[];
+      if(!photos.length){
+       const authorKey=String(match.key).trim().split('/').filter(Boolean).pop();
+       if(authorKey){const detail=await fetch('https://openlibrary.org/authors/'+authorKey+'.json');if(detail.ok){const author=await detail.json();photos=Array.isArray(author.photos)?author.photos:[]}}
+      }
+      const photoId=photos.find(id=>Number(id)>0);
+      if(photoId)return 'https://covers.openlibrary.org/a/id/'+photoId+'-L.jpg?default=false';
+     }
+    }
+   }catch(error){}
+   for(const language of ['pt','en']){
+    try{
+     const api='https://'+language+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(candidate)+'&gsrnamespace=0&gsrlimit=8&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';
+     const response=await fetch(api);
+     if(!response.ok)continue;
+     const data=await response.json(),pages=Object.values(data.query?.pages||{}),target=normalized(candidate);
+     const match=pages.find(page=>normalized(page.title)===target)||pages.find(page=>normalized(page.title).startsWith(target+' '));
+     if(match?.thumbnail?.source)return match.thumbnail.source;
+    }catch(error){}
+   }
+   try{
+    const commons='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('"'+candidate+'" portrait')+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';
+    const response=await fetch(commons);
+    if(response.ok){
+     const data=await response.json(),pages=Object.values(data.query?.pages||{}),target=normalized(candidate);
+     const ranked=pages.map(page=>({page,score:(normalized(page.title).includes(target)?4:0)+(/portrait|author|writer|retrato/i.test(page.title)?3:0)-(/book|cover|poster|logo|signature/i.test(page.title)?5:0)})).filter(item=>item.score>=4).sort((x,y)=>y.score-x.score);
+     const image=ranked[0]?.page?.imageinfo?.[0];
+     if(image?.thumburl||image?.url)return image.thumburl||image.url;
+    }
    }catch(error){}
   }
   return '';
@@ -5020,6 +5031,7 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .author-profile-page{display:flex;flex-direction:column;gap:18px;max-width:900px;margin:0 auto}
 .author-profile-back{display:flex;justify-content:flex-start}
 .author-profile-hero{display:flex;align-items:center;gap:20px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.author-profile-retry-photo{display:block;margin:7px auto 0;padding:4px 8px;font-size:10px;color:var(--muted)}
 .author-profile-photo-wrap{flex:0 0 112px}
 .author-profile-photo{position:relative;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;overflow:hidden;background:var(--surface2);border:1px solid var(--line);cursor:pointer}
 .author-profile-photo img{width:100%;height:100%;object-fit:cover}
