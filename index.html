@@ -4323,6 +4323,13 @@ async function loadAuthorPortraits(){
  await Promise.all(cards.map(async card=>{
   const image=card.querySelector('.author-library-portrait img');
   if(!image)return;
+  const savedProfile=authorProfiles[card.dataset.authorName]||{};
+  if(savedProfile.photo){
+   image.onload=()=>{image.hidden=false;const initials=card.querySelector('.author-library-initials');if(initials)initials.hidden=true};
+   image.onerror=()=>{image.hidden=true};
+   image.src=savedProfile.photo;
+   return;
+  }
   const url=await findAuthorPortrait(card.dataset.authorName);
   if(!url||!card.isConnected)return;
   image.onload=()=>{image.hidden=false;const initials=card.querySelector('.author-library-initials');if(initials)initials.hidden=true};
