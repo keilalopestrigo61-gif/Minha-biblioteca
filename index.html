@@ -2796,8 +2796,8 @@ button.progress-close,button.offensive-editor-close,button.month-open-close,butt
 /* Gêneros: símbolos próprios, sem visual de estante */
 .genre-symbol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .genre-symbol-card{display:flex!important;align-items:center!important;gap:12px!important;min-width:0;min-height:91px;padding:13px!important;border:1px solid var(--line)!important;border-radius:15px!important;background:var(--surface)!important;color:var(--text)!important;text-align:left!important;box-shadow:0 3px 12px #00000008!important}
-.genre-symbol-art{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--accent) 11%,var(--surface2));color:var(--accent)}
-.genre-symbol-art svg{width:37px;height:37px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px color-mix(in srgb,var(--accent) 20%,transparent))}
+.genre-symbol-art{position:relative;width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));border-radius:50%;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent) 22%,var(--surface2)),var(--surface2) 72%);color:var(--accent);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 7%,transparent),0 5px 14px #0002}
+.genre-symbol-art svg{position:relative;z-index:1;width:56px;height:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #0003)}.genre-symbol-art .genre-symbol-medallion{fill:color-mix(in srgb,var(--accent) 5%,var(--surface));stroke:color-mix(in srgb,var(--accent) 36%,var(--line));stroke-width:1}.genre-symbol-art .genre-symbol-inner-ring{fill:none;stroke:color-mix(in srgb,var(--accent) 24%,transparent);stroke-width:.7;stroke-dasharray:1.5 2.8}.genre-symbol-art .genre-symbol-ornament{stroke:color-mix(in srgb,var(--accent) 70%,var(--pink));stroke-width:1.3}
 .genre-symbol-copy{display:grid;gap:6px;min-width:0}
 .genre-symbol-copy strong{font:500 15px/1.2 Georgia,serif;overflow-wrap:anywhere}
 .genre-symbol-copy small{font-size:10px;color:var(--muted)}
@@ -2808,7 +2808,7 @@ button.progress-close,button.offensive-editor-close,button.month-open-close,butt
 .genre-detail-heading>button{padding:7px 0;border:0;background:transparent;color:var(--muted);font-size:11px}
 .genre-detail-heading>strong{font:23px Georgia,serif;color:var(--text)}
 .genre-detail-heading>span{margin-left:auto;padding:5px 9px;border-radius:30px;background:var(--surface2);color:var(--muted);font-size:10px}
-@media(max-width:420px){.genre-symbol-grid{gap:9px}.genre-symbol-card{min-height:82px;padding:10px!important;gap:9px!important}.genre-symbol-art{width:41px;height:41px;flex-basis:41px;border-radius:13px}.genre-symbol-art svg{width:32px;height:32px}.genre-symbol-copy strong{font-size:13px}.genre-detail-cover-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:13px 9px}}
+@media(max-width:420px){.genre-symbol-grid{gap:9px}.genre-symbol-card{min-height:82px;padding:10px!important;gap:9px!important}.genre-symbol-art{width:58px;height:58px;flex-basis:58px}.genre-symbol-art svg{width:50px;height:50px}.genre-symbol-copy strong{font-size:13px}.genre-detail-cover-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:13px 9px}}
 .genre-detail-page{display:block!important}
 .genre-detail-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .genre-detail-heading>button{padding:7px 0;border:0;background:transparent;color:var(--muted);font-size:11px}
@@ -3788,7 +3788,7 @@ const genreSymbolPaths={
  'Livros técnicos e acadêmicos':'<circle cx="32" cy="32" r="8"/><path d="m32 5 6 6 9-1 1 9 6 6-6 7 1 9-9 1-8 8-6-8-9-1 1-9-6-7 6-6-1-9 9 1 6-6Z"/><circle cx="32" cy="32" r="18"/><path d="M32 14v10m0 16v10M14 32h10m16 0h10"/>',
  'Religioso e espiritualidade':'<path d="M32 57C27 40 14 31 7 27c12-2 19-11 25-22 6 11 13 20 25 22-10 6-20 15-25 30Z"/><path d="M32 54V18m-9 18 9-8 9 8"/><circle cx="32" cy="7" r="3"/>'
 };
-const genreSymbolMarkup=name=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(genreSymbolPaths[name]||'<path d="M10 14h44v38H10z"/><path d="M32 14v38M17 23h10m10 0h10m-30 9h10m10 0h10"/>')+'</svg>';
+const genreSymbolMarkup=name=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="genre-symbol-medallion" cx="32" cy="32" r="28"/><circle class="genre-symbol-inner-ring" cx="32" cy="32" r="24"/><path class="genre-symbol-ornament" d="M32 1v5M32 58v5M1 32h5M58 32h5M10 10l4 4m36 36 4 4m0-44-4 4M14 50l-4 4"/>'+(genreSymbolPaths[name]||'<path d="M10 14h44v38H10z"/><path d="M32 14v38M17 23h10m10 0h10m-30 9h10m10 0h10"/>')+'</svg>';
 function updateHomeSections(){
  updateOffensiveCard();
  const yearBooksFor=(year)=>books.filter(b=>b.status==='Lido'&&(Number(b.yearRead)===year||(b.finishDate&&b.finishDate.slice(0,4)===String(year))));
@@ -5307,3 +5307,13 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 }
 </style>
 </body></html>
+<style>
+/* Medalhões ornamentais dos gêneros literários */
+.genre-symbol-grid{gap:15px!important}
+.genre-symbol-card{min-height:108px!important;padding:14px!important;border-color:color-mix(in srgb,var(--accent) 24%,var(--line))!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 6%,var(--surface)),var(--surface) 72%)!important;box-shadow:inset 0 1px 0 #ffffff0a,0 7px 18px #0002!important}
+.genre-symbol-card:hover{border-color:color-mix(in srgb,var(--accent) 62%,var(--line))!important;box-shadow:0 9px 22px #0003!important}
+.genre-symbol-copy strong{font-size:16px!important;letter-spacing:.01em}
+.genre-detail-symbol{width:52px!important;height:52px!important;flex-basis:52px!important;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:50%!important;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 17%,var(--surface2)),var(--surface2))!important}
+.genre-detail-symbol svg{width:43px!important;height:43px!important}
+@media(max-width:420px){.genre-symbol-card{min-height:96px!important;padding:10px!important}.genre-symbol-grid{gap:10px!important}.genre-symbol-art{width:54px;height:54px;flex-basis:54px}.genre-symbol-art svg{width:47px;height:47px}.genre-symbol-copy strong{font-size:13px!important}}
+</style>
