@@ -4220,6 +4220,8 @@ let authorProfiles={};
 try{authorProfiles=JSON.parse(localStorage.getItem(authorProfileStorageKey)||'{}')||{}}catch(error){authorProfiles={}}
 function saveAuthorProfiles(){try{localStorage.setItem(authorProfileStorageKey,JSON.stringify(authorProfiles))}catch(error){toast('Não foi possível salvar os dados do autor.')}} 
 function renderAuthorProfile(name,items){
+ const pageHeading=document.querySelector('main > .sectionhead');if(pageHeading){pageHeading.classList.add('hidden');pageHeading.style.display='none'}
+ $('#shelfCategories').classList.add('hidden');
  const profile=authorProfiles[name]||{};
  const read=items.filter(book=>book.status==='Lido').length;
  const seriesMap=new Map();
