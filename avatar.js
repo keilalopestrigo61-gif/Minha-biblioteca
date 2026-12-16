@@ -1,12 +1,14 @@
 (()=>{
 'use strict';
 const KEY='minha-biblioteca-avatar-v1';
-const defaults={name:'Meu avatar',skin:'pêssego',hair:'ondulado',hairColor:'castanho',eyes:'castanhos',outfit:'suéter',outfitColor:'lavanda',accessory:'nenhum',background:'lavanda'};
+const defaults={name:'Meu avatar',skin:'pêssego',hair:'ondulado',hairColor:'castanho',eyes:'castanhos',face:'oval',eyebrows:'suaves',outfit:'suéter',outfitColor:'lavanda',accessory:'nenhum',background:'lavanda'};
 const choices={
 skin:[['claro','Claro'],['pêssego','Pêssego'],['médio','Médio'],['moreno','Moreno'],['escuro','Escuro'],['profundo','Profundo']],
 hair:[['liso','Liso'],['ondulado','Ondulado'],['cacheado','Cacheado'],['crespo','Crespo'],['curto','Curto'],['coque','Coque']],
 hairColor:[['preto','Preto'],['castanho','Castanho'],['chocolate','Chocolate'],['loiro','Loiro'],['ruivo','Ruivo'],['rosa','Rosa'],['azul','Azul'],['roxo','Roxo']],
 eyes:[['castanhos','Castanhos'],['pretos','Pretos'],['verdes','Verdes'],['azuis','Azuis'],['mel','Mel']],
+face:[['oval','Oval'],['redondo','Redondo'],['coração','Coração']],
+eyebrows:[['suaves','Suaves'],['arqueadas','Arqueadas'],['retas','Retas']],
 outfit:[['suéter','Suéter'],['camisa','Camisa'],['vestido','Vestido'],['jaqueta','Jaqueta'],['moletom','Moletom']],
 outfitColor:[['lavanda','Lavanda'],['rosa','Rosa'],['azul','Azul'],['verde','Verde'],['amarelo','Amarelo'],['vermelho','Vermelho'],['preto','Preto'],['branco','Branco']],
 accessory:[['nenhum','Nenhum'],['óculos','Óculos'],['brincos','Brincos'],['laço','Laço'],['chapéu','Chapéu'],['tiara','Tiara']],
@@ -26,11 +28,13 @@ if(state.accessory==='brincos')accessory='<g fill="#e6bd70"><circle cx="27" cy="
 if(state.accessory==='laço')accessory='<path d="M85 21Q70 8 67 22Q69 34 85 29Q101 35 104 22Q101 9 85 21Z" fill="#d88eae" stroke="#9c617d" stroke-width="1.5"/>';
 if(state.accessory==='chapéu')accessory='<path d="M22 33Q27 8 65 9Q101 9 108 34Z" fill="#b48c72" stroke="#896c5b" stroke-width="2"/><path d="M18 35h99" stroke="#896c5b" stroke-width="5" stroke-linecap="round"/>';
 if(state.accessory==='tiara')accessory='<path d="M28 39Q65 -2 101 39" fill="none" stroke="#d6b36b" stroke-width="5" stroke-linecap="round"/>';
+let faceMarkup=state.face==='redondo'?'<ellipse cx="65" cy="61" rx="37" ry="40" fill="'+skin+'"/>':state.face==='coração'?'<path d="M65 103Q26 77 32 49Q36 25 57 31Q65 33 65 40Q65 33 73 31Q94 25 98 49Q104 77 65 103Z" fill="'+skin+'"/>':''+faceMarkup+'';
+let browMarkup=state.eyebrows==='arqueadas'?'<path d="M43 55Q51 48 59 54M71 54Q79 48 87 55"':state.eyebrows==='retas'?'<path d="M43 53h16M71 53h16"':'<path d="M44 55q7-5 14 0M72 55q7-5 14 0"';
 let clothes=state.outfit==='vestido'?'<path d="M35 106Q65 88 95 106L111 155H19Z" fill="'+shirt+'"/>':state.outfit==='camisa'?'<path d="M36 105L48 98H82L94 105L109 153H21Z" fill="'+shirt+'"/><path d="M49 99L65 119L81 99" fill="#f4eee8" opacity=".85"/>':state.outfit==='jaqueta'?'<path d="M35 105L48 98H82L95 105L111 155H19Z" fill="'+shirt+'"/><path d="M49 100L65 151M81 100L65 151" stroke="#f1e7dd" stroke-width="3"/>':'<path d="M35 105L48 98H82L95 105L111 155H19Z" fill="'+shirt+'"/><path d="M48 99Q65 120 82 99" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>';
-return '<svg class="avatar-portrait" viewBox="0 0 130 160" role="img" aria-label="Avatar ilustrado personalizado"><circle cx="65" cy="78" r="75" fill="'+bg+'"/>'+'<g fill="'+hair+'">'+back+'</g><path d="M51 83V103Q65 116 79 103V83Z" fill="'+skin+'"/><ellipse cx="65" cy="61" rx="34" ry="42" fill="'+skin+'"/><path d="M47 58q5-4 10 0M73 58q5-4 10 0" fill="none" stroke="#654b45" stroke-width="2" stroke-linecap="round"/><ellipse cx="52" cy="65" rx="3.2" ry="4" fill="'+eyes+'"/><ellipse cx="78" cy="65" rx="3.2" ry="4" fill="'+eyes+'"/><circle cx="53" cy="64" r="1" fill="#fff"/><circle cx="79" cy="64" r="1" fill="#fff"/><path d="M62 73q3 3 6 0" fill="none" stroke="#bf806e" stroke-width="1.8" stroke-linecap="round"/><path d="M56 86Q65 93 74 86" fill="none" stroke="#a85f67" stroke-width="2.3" stroke-linecap="round"/>'+'<g fill="'+hair+'">'+front+'</g>'+clothes+accessory+'</svg>';
+return '<svg class="avatar-portrait" viewBox="0 0 130 160" role="img" aria-label="Avatar ilustrado personalizado"><circle cx="65" cy="78" r="75" fill="'+bg+'"/>'+'<g fill="'+hair+'">'+back+'</g><path d="M51 83V103Q65 116 79 103V83Z" fill="'+skin+'"/><ellipse cx="65" cy="61" rx="34" ry="42" fill="'+skin+'"/>'+browMarkup+' fill="none" stroke="#654b45" stroke-width="2" stroke-linecap="round"/><ellipse cx="52" cy="65" rx="3.2" ry="4" fill="'+eyes+'"/><ellipse cx="78" cy="65" rx="3.2" ry="4" fill="'+eyes+'"/><circle cx="53" cy="64" r="1" fill="#fff"/><circle cx="79" cy="64" r="1" fill="#fff"/><path d="M62 73q3 3 6 0" fill="none" stroke="#bf806e" stroke-width="1.8" stroke-linecap="round"/><path d="M56 86Q65 93 74 86" fill="none" stroke="#a85f67" stroke-width="2.3" stroke-linecap="round"/>'+'<g fill="'+hair+'">'+front+'</g>'+clothes+accessory+'</svg>';
 }
 function field(k,label){return '<label class="avatar-field"><span>'+label+'</span><select data-avatar-field="'+k+'">'+choices[k].map(v=>'<option value="'+esc(v[0])+'" '+(state[k]===v[0]?'selected':'')+'>'+v[1]+'</option>').join('')+'</select></label>'}
-function labels(){return {skin:'Tom de pele',hair:'Cabelo e penteado',hairColor:'Cor do cabelo',eyes:'Cor dos olhos',outfit:'Roupa',outfitColor:'Cor da roupa',accessory:'Acessório',background:'Fundo'}}
+function labels(){return {skin:'Tom de pele',hair:'Cabelo e penteado',hairColor:'Cor do cabelo',eyes:'Cor dos olhos',face:'Formato do rosto',eyebrows:'Sobrancelhas',outfit:'Roupa',outfitColor:'Cor da roupa',accessory:'Acessório',background:'Fundo'}}
 function render(){const p=document.getElementById('avatarPreview');if(p)p.innerHTML=svg()}
 function renderFields(){if(!modal)return;modal.querySelector('.avatar-fields').innerHTML=Object.keys(choices).map(k=>field(k,labels()[k])).join('');modal.querySelector('#avatarName').value=state.name||'';render()}
 function close(){if(modal)modal.classList.remove('open');document.body.classList.remove('avatar-editor-open')}
