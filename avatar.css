@@ -150,3 +150,15 @@
 .avatar-preview-wrap #avatarPreview{width:100%}
 .avatar-preview-wrap .avatar-name-field{width:100%}
 @media(max-width:520px){#homeRedesign>#avatarOpen.avatar-home-card{height:clamp(290px,90vw,360px)!important}.avatar-scene-caption{left:13px;top:13px}.avatar-scene-caption strong{font-size:15px}.avatar-3d-person{width:76%;transform:translateX(-58%) rotateY(-5deg)}.avatar-3d-book{left:40%;bottom:17%;width:29%}.avatar-3d-cat{right:3%;bottom:7%;width:34%}#avatarPreview{height:285px}}
+
+
+/* Correção v431: o cartão do Início e a personalização precisam exibir a cena completa. */
+#homeRedesign>#avatarOpen.avatar-home-card{background:radial-gradient(ellipse at 50% 18%,#fff9 0,transparent 43%),linear-gradient(145deg,#e9def4,#cbb8df 55%,#8d78a6)!important}
+#homeRedesign>#avatarOpen>.avatar-scene-stage{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;overflow:hidden!important}
+#homeRedesign>#avatarOpen .avatar-3d-person .avatar-portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#homeRedesign>#avatarOpen>.avatar-scene-caption{position:absolute!important;left:16px!important;right:auto!important;top:16px!important;bottom:auto!important;z-index:5!important;display:grid!important}
+#homeRedesign>#avatarOpen>.avatar-home-action{position:absolute!important;right:14px!important;top:14px!important;bottom:auto!important;z-index:6!important;margin:0!important}
+#avatarPreview .avatar-3d-scene{position:absolute;inset:0}
+#avatarPreview .avatar-3d-person .avatar-portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+.avatar-editor-body .avatar-fields:not([hidden]){display:grid!important}
+.avatar-editor-body .avatar-fields[hidden]{display:none!important}
