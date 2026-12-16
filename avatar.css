@@ -6,3 +6,7 @@
 .avatar-portrait{overflow:visible;filter:drop-shadow(0 3px 3px #0002)}
 .avatar-preview-wrap{background:linear-gradient(155deg,var(--surface2),var(--surface));}
 .avatar-preview-wrap .avatar-portrait{max-width:190px}
+
+/* Avatar chibi com acabamento tridimensional */
+.avatar-portrait{overflow:visible;filter:drop-shadow(0 3px 5px #2b1d2638)}
+.avatar-preview-wrap{background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--accent) 14%,var(--surface2)),var(--surface2) 72%)}
