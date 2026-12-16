@@ -118,3 +118,13 @@
  #homeRedesign>#avatarOpen.avatar-home-card{height:clamp(315px,94vw,390px)!important;border-radius:20px!important}
  #homeRedesign>#avatarOpen .avatar-scene-image{object-position:center 48%!important}
 }
+
+/* Editor usa a arte aprovada como personagem, sem o SVG antigo. */
+.avatar-editor-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.avatar-preview-wrap{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;padding:10px!important}
+#avatarPreview{width:100%!important;max-width:440px!important;height:min(58vh,520px)!important;min-height:300px!important;overflow:hidden!important;border-radius:16px!important;background:#1b0d27!important}
+#avatarPreview .avatar-editor-art{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important}
+.avatar-preview-wrap .avatar-name-field{width:100%!important;max-width:440px!important}
+.avatar-fields[hidden]{display:none!important}
+.avatar-editor-actions{justify-content:flex-end!important}
+@media(max-width:430px){.avatar-editor{max-height:92dvh!important;padding:14px!important}.avatar-editor-body{margin:12px 0!important}#avatarPreview{height:min(52vh,390px)!important;min-height:250px!important}}
