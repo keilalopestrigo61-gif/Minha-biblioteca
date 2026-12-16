@@ -28,3 +28,42 @@
 .avatar-preview-wrap #avatarPreview{width:100%;display:flex;justify-content:center;align-items:center;min-height:190px}
 .avatar-preview-wrap #avatarPreview .avatar-portrait{width:100%;max-width:220px;height:auto;display:block;filter:drop-shadow(0 8px 7px #0003)}
 @media(max-width:430px){.avatar-editor-body{grid-template-columns:1fr}.avatar-preview-wrap{flex-direction:column;align-items:center}.avatar-preview-wrap #avatarPreview{min-height:190px}.avatar-preview-wrap #avatarPreview .avatar-portrait{width:176px;max-width:176px;flex:0 0 176px}.avatar-preview-wrap .avatar-name-field{max-width:100%}}
+
+
+/* Início literário inspirado na referência aprovada */
+#homeRedesign{
+ display:flex!important;flex-direction:column!important;gap:18px!important;
+ padding:0 0 24px!important;
+}
+#homeRedesign>.avatar-home-card{
+ order:0!important;position:relative!important;display:flex!important;
+ align-items:flex-end!important;gap:12px!important;width:100%!important;
+ min-height:clamp(350px,112vw,470px)!important;padding:22px!important;
+ overflow:hidden!important;border:1px solid #b87acb66!important;border-radius:26px!important;
+ background:linear-gradient(0deg,#1b0926 0%,#1b092655 24%,transparent 58%),url('./home-library-scene.webp') center 38%/cover no-repeat!important;
+ box-shadow:0 16px 38px #08000d70!important;color:#fff!important;
+}
+#homeRedesign>.avatar-home-card .avatar-portrait{display:none!important}
+#homeRedesign>.avatar-home-card>span{position:relative!important;z-index:1!important}
+#homeRedesign>.avatar-home-card>span:nth-of-type(1){display:grid!important;gap:3px!important}
+#homeRedesign>.avatar-home-card strong{font:700 22px/1.2 Georgia,serif!important;color:#fff!important;text-shadow:0 2px 12px #18091d}
+#homeRedesign>.avatar-home-card small{font-size:12px!important;color:#f0dff7!important}
+#homeRedesign>.avatar-home-card .avatar-home-action{margin-left:auto!important;padding:9px 13px!important;border:1px solid #e7c4f477!important;border-radius:999px!important;background:#281331b8!important;color:#f3d7ff!important;font-size:12px!important}
+#homeRedesign .home-diary-section{
+ padding:18px!important;border:1px solid #9e5ebc55!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#32183d,#1c1027 78%)!important;
+ box-shadow:0 10px 28px #08000d44!important;color:#fff!important;
+}
+#homeRedesign .home-diary-heading h2{color:#fff!important;font-family:Georgia,serif!important}
+#homeRedesign .home-diary-heading p{color:#d2b9dc!important}
+#homeRedesign .home-diary-heading .eyebrow{color:#d6a0f2!important}
+#homeRedesign .home-text-link{color:#dca8f7!important}
+#homeRedesign .home-reading-preview,
+#homeRedesign .home-recent-gallery,
+#homeRedesign .home-achievement-highlights{color:#fff!important}
+@media(max-width:480px){
+ #homeRedesign{gap:14px!important}
+ #homeRedesign>.avatar-home-card{min-height:clamp(340px,108vw,420px)!important;padding:16px!important;background-position:center 36%!important}
+ #homeRedesign>.avatar-home-card strong{font-size:20px!important}
+ #homeRedesign .home-diary-section{padding:15px!important;border-radius:19px!important}
+}
