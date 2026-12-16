@@ -2990,6 +2990,14 @@ button:active:not(:disabled){transform:scale(.985)}
  button:active:not(:disabled){transform:none}
  .bar span,.goalbar span,.hero-current-progress i,.progress-preview-track span{transition:none!important}
 }
+
+@keyframes magicAmbientDrift{0%{opacity:0;transform:translate3d(0,18px,0) scale(.45) rotate(-20deg)}18%{opacity:.95}75%{opacity:.82}100%{opacity:0;transform:translate3d(0,var(--magic-drift),0) scale(1.18) rotate(35deg)}}
+.magic-ambient-layer{position:fixed;inset:0;z-index:12;overflow:hidden;pointer-events:none}
+.magic-ambient-particle{position:absolute;bottom:8%;color:var(--accent);line-height:1;text-shadow:0 0 9px color-mix(in srgb,var(--accent) 80%,transparent),0 0 22px color-mix(in srgb,var(--accent) 48%,transparent);animation:magicAmbientDrift 4.8s ease-in-out var(--magic-delay) both}
+.magic-particle{font-weight:700;text-shadow:0 0 15px color-mix(in srgb,var(--accent) 90%,transparent),0 0 28px color-mix(in srgb,var(--accent) 55%,transparent)}
+:root[data-motion="on"] .mark{animation-duration:4.2s}
+:root[data-motion="on"] .hero:after{animation-duration:3.8s}
+@media(prefers-reduced-motion:reduce){.magic-ambient-layer{display:none!important}.magic-ambient-particle{animation:none!important}}
 </style>
 
 
