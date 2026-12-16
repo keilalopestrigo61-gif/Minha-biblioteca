@@ -79,10 +79,11 @@
  text-align:left!important;cursor:pointer!important;
 }
 #homeRedesign>#avatarOpen .avatar-scene-image{
- position:absolute!important;inset:0!important;z-index:-1!important;
+ position:absolute!important;inset:0!important;z-index:0!important;
  display:block!important;width:100%!important;height:100%!important;
  max-width:none!important;object-fit:cover!important;object-position:center 48%!important;
 }
+#homeRedesign>#avatarOpen::after{content:"";position:absolute;inset:48% 0 0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#17091fbb,transparent)}
 #homeRedesign>#avatarOpen .avatar-scene-caption{
  position:absolute!important;left:16px!important;bottom:15px!important;
  display:grid!important;gap:3px!important;z-index:2!important;
