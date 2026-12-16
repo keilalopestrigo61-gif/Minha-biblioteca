@@ -67,3 +67,53 @@
  #homeRedesign>.avatar-home-card strong{font-size:20px!important}
  #homeRedesign .home-diary-section{padding:15px!important;border-radius:19px!important}
 }
+
+
+/* Personagem 3D aprovado: arte real no destaque do Início */
+#homeRedesign>#avatarOpen.avatar-home-card{
+ position:relative!important;display:block!important;isolation:isolate!important;
+ width:100%!important;min-height:0!important;height:clamp(330px,96vw,440px)!important;
+ margin:0 0 4px!important;padding:0!important;overflow:hidden!important;
+ border:1px solid #c58bd766!important;border-radius:24px!important;
+ background:#1b0d27!important;box-shadow:0 14px 34px #09000f70!important;
+ text-align:left!important;cursor:pointer!important;
+}
+#homeRedesign>#avatarOpen .avatar-scene-image{
+ position:absolute!important;inset:0!important;z-index:-1!important;
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;object-fit:cover!important;object-position:center 48%!important;
+}
+#homeRedesign>#avatarOpen .avatar-scene-caption{
+ position:absolute!important;left:16px!important;bottom:15px!important;
+ display:grid!important;gap:3px!important;z-index:2!important;
+ padding:9px 13px!important;border:1px solid #e9c7f266!important;
+ border-radius:14px!important;background:#24102fd9!important;
+ box-shadow:0 4px 18px #12081966!important;
+}
+#homeRedesign>#avatarOpen .avatar-scene-caption strong{
+ color:#fff!important;font:700 18px/1.2 Georgia,serif!important;
+ text-shadow:0 1px 8px #16091d!important;
+}
+#homeRedesign>#avatarOpen .avatar-scene-caption small{
+ color:#f1def9!important;font-size:11px!important;
+}
+#homeRedesign>#avatarOpen .avatar-home-action{
+ position:absolute!important;right:13px!important;bottom:17px!important;z-index:2!important;
+ display:block!important;margin:0!important;padding:9px 12px!important;
+ border:1px solid #e9c7f277!important;border-radius:999px!important;
+ background:#24102fdc!important;color:#f5dcff!important;
+ font-size:12px!important;font-weight:700!important;
+}
+#homeRedesign .home-diary-section{
+ border-color:#a66ac055!important;
+ background:linear-gradient(145deg,#32183d,#1c1027 78%)!important;
+ color:#fff!important;
+}
+#homeRedesign .home-diary-heading h2{color:#fff!important}
+#homeRedesign .home-diary-heading p{color:#d2b9dc!important}
+#homeRedesign .home-diary-heading .eyebrow{color:#d6a0f2!important}
+#homeRedesign .home-text-link{color:#dca8f7!important}
+@media(max-width:480px){
+ #homeRedesign>#avatarOpen.avatar-home-card{height:clamp(315px,94vw,390px)!important;border-radius:20px!important}
+ #homeRedesign>#avatarOpen .avatar-scene-image{object-position:center 48%!important}
+}
