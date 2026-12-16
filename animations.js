@@ -35,16 +35,37 @@
       particle.className='magic-particle';
       particle.textContent=symbols[i%symbols.length];
       const angle=(Math.PI*2*i)/count;
-      const distance=34+(i%3)*17;
+      const distance=48+(i%3)*22;
       particle.style.left=x+'px';particle.style.top=y+'px';
       particle.style.setProperty('--magic-x',Math.cos(angle)*distance+'px');
       particle.style.setProperty('--magic-y',Math.sin(angle)*distance+'px');
-      particle.style.animationDuration=(duration()+260)+'ms';
+      particle.style.fontSize=(22+(i%3)*5)+'px';particle.style.animationDuration=(duration()+420)+'ms';
       layer.appendChild(particle);
     }
     document.body.appendChild(layer);
     window.setTimeout(()=>layer.remove(),duration()+350);
   };
+
+  const ambientLayer=document.createElement('div');
+  ambientLayer.className='magic-ambient-layer';
+  ambientLayer.setAttribute('aria-hidden','true');
+  document.body.appendChild(ambientLayer);
+  let ambientCount=0;
+  const addAmbientSparkle=()=>{
+    if(!isEnabled()||document.hidden||ambientCount>=7)return;
+    const sparkle=document.createElement('span');
+    sparkle.className='magic-ambient-particle';
+    sparkle.textContent=['✦','✧','⋆','✴'][Math.floor(Math.random()*4)];
+    sparkle.style.left=(5+Math.random()*90)+'%';
+    sparkle.style.setProperty('--magic-drift',(-45-Math.random()*75)+'px');
+    sparkle.style.setProperty('--magic-delay',(Math.random()*.7)+'s');
+    sparkle.style.fontSize=(15+Math.random()*13)+'px';
+    ambientLayer.appendChild(sparkle);ambientCount++;
+    sparkle.addEventListener('animationend',()=>{sparkle.remove();ambientCount=Math.max(0,ambientCount-1)},{once:true});
+  };
+  const ambientTimer=window.setInterval(addAmbientSparkle,1750);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)ambientLayer.replaceChildren()});
+
   let lastCover=null,coverTimer=null;
   document.addEventListener('click',event=>{
     const target=event.target instanceof Element?event.target:event.target.parentElement;
@@ -59,7 +80,7 @@
       window.clearTimeout(coverTimer);
       coverTimer=window.setTimeout(()=>{cover.classList.remove('magic-cover-glow');if(lastCover===cover)lastCover=null},duration()+500);
       const rect=cover.getBoundingClientRect();
-      burst(rect.left+rect.width*.72,rect.top+rect.height*.25,10);
+      burst(rect.left+rect.width*.72,rect.top+rect.height*.25,16);
     }
     const control=target.closest('.bottom-nav [data-page],#shelfCategories button,#metasCategories button,.shelf-categories button');
     if(control){
@@ -69,7 +90,7 @@
     const action=target.closest('#progressSave,#journalSave,#bookForm button[type="submit"],.fav');
     if(action){
       action.classList.remove('magic-interaction');void action.offsetWidth;action.classList.add('magic-interaction');
-      const rect=action.getBoundingClientRect();burst(rect.left+rect.width/2,rect.top+rect.height/2,12);
+      const rect=action.getBoundingClientRect();burst(rect.left+rect.width/2,rect.top+rect.height/2,18);
       action.addEventListener('animationend',()=>action.classList.remove('magic-interaction'),{once:true});
     }
   });
@@ -77,7 +98,7 @@
     if(event.target&&event.target.id==='bookForm'){
       const status=event.target.elements.status;
       if(status&&status.value==='Lido'){
-        const rect=main.getBoundingClientRect();burst(rect.left+rect.width/2,Math.max(70,rect.top+90),16);
+        const rect=main.getBoundingClientRect();burst(rect.left+rect.width/2,Math.max(70,rect.top+90),24);
       }
     }
   },true);
