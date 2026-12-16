@@ -40,6 +40,20 @@ if(!modal){modal=document.createElement('section');modal.className='avatar-modal
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.avatar-close'))close();const s=e.target.closest('[data-avatar-field]');if(s){state[s.dataset.avatarField]=s.value;render()}if(e.target.closest('.avatar-reset')){state={...defaults};renderFields()}if(e.target.closest('.avatar-save')){state.name=(document.getElementById('avatarName').value||'Meu avatar').trim().slice(0,24);try{localStorage.setItem(KEY,JSON.stringify(state));updateButton();close();if(typeof window.toast==='function')window.toast('Avatar salvo!')}catch(err){alert('Não foi possível salvar o avatar neste aparelho.')}}});modal.addEventListener('input',e=>{if(e.target.id==='avatarName')state.name=e.target.value});}
 renderFields();modal.classList.add('open');document.body.classList.add('avatar-editor-open');
 }
-function init(){load();const welcome=document.querySelector('.welcome');if(!welcome)return;const b=document.createElement('button');b.type='button';b.id='avatarOpen';b.className='avatar-open';b.setAttribute('aria-label','Personalizar avatar');b.addEventListener('click',open);welcome.appendChild(b);updateButton()}
+function init(){
+ load();
+ let button=document.getElementById('avatarOpen');
+ if(!button){
+  button=document.createElement('button');
+  button.type='button';button.id='avatarOpen';button.className='avatar-open';
+  button.setAttribute('aria-label','Personalizar avatar');
+  button.innerHTML='<span class="avatar-placeholder" aria-hidden="true">✿</span><span><strong>Meu avatar</strong><small>Personalizar avatar</small></span>';
+  const welcome=document.querySelector('.welcome');
+  if(welcome)welcome.appendChild(button);
+  else {button.classList.add('avatar-open-floating');document.body.appendChild(button);}
+ }
+ button.addEventListener('click',open);
+ try{updateButton()}catch(error){console.warn('Prévia do avatar indisponível',error)}
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
