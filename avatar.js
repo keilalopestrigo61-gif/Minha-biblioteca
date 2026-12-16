@@ -45,14 +45,14 @@ function init(){
  let button=document.getElementById('avatarOpen');
  if(!button){
   button=document.createElement('button');
-  button.type='button';button.id='avatarOpen';button.className='avatar-open';
+  button.type='button';button.id='avatarOpen';button.className='avatar-open avatar-open-floating';
   button.setAttribute('aria-label','Personalizar avatar');
   button.innerHTML='<span class="avatar-placeholder" aria-hidden="true">✿</span><span><strong>Meu avatar</strong><small>Personalizar avatar</small></span>';
-  const welcome=document.querySelector('.welcome');
-  if(welcome)welcome.appendChild(button);
-  else {button.classList.add('avatar-open-floating');document.body.appendChild(button);}
+  document.body.appendChild(button);
  }
- button.addEventListener('click',open);
+ button.classList.add('avatar-open-floating');
+ button.style.cssText='position:fixed!important;z-index:999!important;right:14px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;top:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;max-width:220px!important;box-shadow:0 5px 18px #0005!important';
+ if(!button.dataset.avatarBound){button.addEventListener('click',open);button.dataset.avatarBound='1'}
  try{updateButton()}catch(error){console.warn('Prévia do avatar indisponível',error)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
