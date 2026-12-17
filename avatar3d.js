@@ -8,12 +8,14 @@ const g=new T.Group();scene.add(g);const skin=mat(s.skin||'#f2c6a5',.82),hair=ma
 const sph=(p,x,y,z,a,b,c,m)=>{let o=new T.Mesh(new T.SphereGeometry(1,40,28),m);o.position.set(x,y,z);o.scale.set(a,b,c);o.castShadow=true;p.add(o);return o};
 const tube=(p,pts,r,m)=>{let q=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)));let o=new T.Mesh(new T.TubeGeometry(q,36,r,10,false),m);o.castShadow=true;p.add(o);return o};
 const box=(p,x,y,z,w,h,d,m)=>{let o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o};
+// Corpo menor para proporção Chibi: cabeça dominante e silhueta compacta
+const body=new T.Group();g.add(body);body.scale.set(.86,.76,.94);body.position.y=-.12;
 // corpo e roupa
-sph(g,0,-.43,0,.48,.7,.34,cloth);sph(g,-.22,-1.08,.02,.16,.48,.17,skin);sph(g,.22,-1.08,.02,.16,.48,.17,skin);
-sph(g,-.23,-1.5,.15,.27,.15,.34,dark);sph(g,.23,-1.5,.15,.27,.15,.34,dark);
-sph(g,-.7,-.35,.02,.19,.53,.2,cloth);sph(g,.7,-.35,.02,.19,.53,.2,cloth);sph(g,-.76,-.76,.12,.16,.16,.15,skin);sph(g,.76,-.76,.12,.16,.16,.15,skin);
-if(s.clothes==='vestido'){let d=new T.Mesh(new T.ConeGeometry(.76,1.08,48),cloth);d.position.y=-.48;g.add(d);sph(g,0,.04,.02,.49,.2,.34,cream)}else{sph(g,0,-.12,.03,.55,.26,.37,cloth);tube(g,[[-.22,.0,.34],[0,-.14,.4],[.22,0,.34]],.04,cream);tube(g,[[-.35,-.8,.3],[0,-.86,.35],[.35,-.8,.3]],.02,cream)}
-sph(g,0,.25,.02,.18,.24,.17,skin);
+sph(body,0,-.43,0,.48,.7,.34,cloth);sph(body,-.22,-1.08,.02,.16,.48,.17,skin);sph(body,.22,-1.08,.02,.16,.48,.17,skin);
+sph(body,-.23,-1.5,.15,.27,.15,.34,dark);sph(body,.23,-1.5,.15,.27,.15,.34,dark);
+sph(body,-.7,-.35,.02,.19,.53,.2,cloth);sph(body,.7,-.35,.02,.19,.53,.2,cloth);sph(body,-.76,-.76,.12,.16,.16,.15,skin);sph(body,.76,-.76,.12,.16,.16,.15,skin);
+if(s.clothes==='vestido'){let d=new T.Mesh(new T.ConeGeometry(.76,1.08,48),cloth);d.position.y=-.48;g.add(d);sph(body,0,.04,.02,.49,.2,.34,cream)}else{sph(body,0,-.12,.03,.55,.26,.37,cloth);tube(body,[[-.22,.0,.34],[0,-.14,.4],[.22,0,.34]],.04,cream);tube(body,[[-.35,-.8,.3],[0,-.86,.35],[.35,-.8,.3]],.02,cream)}
+sph(body,0,.25,.02,.18,.24,.17,skin);
 // cabeça, orelhas e cabelo
 sph(g,-.86,1.02,0,.17,.23,.14,skin);sph(g,.86,1.02,0,.17,.23,.14,skin);sph(g,0,1.08,0,1.02,1.15,.72,skin);
 sph(g,0,1.57,-.25,1.08,.9,.68,hair);
@@ -33,5 +35,5 @@ if(s.accessory==='brincos'){for(const x of [-.91,.91])sph(g,x,.65,.12,.06,.1,.05
 if(s.accessory==='laço'){sph(g,.68,2.12,.08,.22,.13,.1,mat('#d58fb5'));sph(g,.94,2.12,.08,.22,.13,.1,mat('#d58fb5'));sph(g,.81,2.12,.16,.07,.08,.06,gold)}
 if(s.glasses&&s.glasses!=='nenhum'){const frame=mat('#705247',.35,.15);for(const x of [-.39,.39]){let o=new T.Mesh(new T.TorusGeometry(.235,.025,10,36),frame);o.position.set(x,1.12,.78);g.add(o)}tube(g,[[-.16,1.14,.79],[0,1.17,.82],[.16,1.14,.79]],.023,frame);tube(g,[[-.64,1.18,.72],[-.78,1.2,.66]],.023,frame);tube(g,[[.64,1.18,.72],[.78,1.2,.66]],.023,frame)}
 const shadow=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x655473,transparent:true,opacity:.13}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.64;g.add(shadow);
-const resize=()=>{let w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();let start=performance.now();const tick=n=>{requestAnimationFrame(tick);g.position.y=Math.sin((n-start)*.0015)*.025;g.rotation.z=Math.sin((n-start)*.0008)*.01;R.render(scene,camera)};tick(start);canvas.__avatar3dRenderer=R;
+const resize=()=>{let w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();let start=performance.now(),raf=0;const tick=n=>{raf=requestAnimationFrame(tick);g.position.y=Math.sin((n-start)*.0015)*.025;g.rotation.z=Math.sin((n-start)*.0008)*.01;R.render(scene,camera)};tick(start);canvas.__avatar3dRenderer=R;canvas.__avatar3dRaf=raf;
 }window.Avatar3D={render,dispose(canvas){if(canvas&&canvas.__avatar3dRenderer){canvas.__avatar3dRenderer.dispose();canvas.__avatar3dRenderer.forceContextLoss();delete canvas.__avatar3dRenderer;canvas.dataset.ready='0'}}};})();
