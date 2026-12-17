@@ -1,4 +1,4 @@
-const CACHE='minha-biblioteca-v459';
+const CACHE='minha-biblioteca-v460';
 const FILES=['./','./index.html','./manifest.json','./icon.svg','./achievements.js','./animations.js','./literary-themes.css','./literary-themes.js','./avatar.css','./avatar.js','./three.min.js','./avatar3d.js','./home-library-scene.webp','./avatar-library-hero.webp','./avatar-chibi.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
