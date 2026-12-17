@@ -15,7 +15,7 @@ function render(canvas,s={}){
  const fill=new T.DirectionalLight(0xdce8ff,1.25);fill.position.set(4,1,4);scene.add(fill);
  const rim=new T.DirectionalLight(0xffc7dc,2.1);rim.position.set(1,4,-4);scene.add(rim);
  const character=new T.Group();scene.add(character);
- const skin=material(s.skin||'#f2c6a5',.82),hair=material(s.hairColor||'#4b2b27',.48),cloth=material(s.outfitColor||'#8b5bb4',.7),clothLight=material('#ffffff',.8),eyeWhite=material('#fffaf6',.18),iris=material(s.eyes||'#633b2b',.2),pupil=material('#211923',.16),shine=new T.MeshBasicMaterial({color:'#ffffff'}),blush=material('#e99aa8',.9),gold=material('#d6b36d',.3,.45),sole=material('#403747',.85),mouth=material('#a85d67',.65);
+ const skin=material(s.skin||'#f2c6a5',.82),hair=material(s.hairColor||'#30211f',.48),cloth=material(s.outfitColor||'#34466f',.7),pantsMat=material('#34343a',.88),clothLight=material('#ffffff',.8),eyeWhite=material('#fffaf6',.18),iris=material(s.eyes||'#38251f',.2),pupil=material('#171316',.16),shine=new T.MeshBasicMaterial({color:'#ffffff'}),blush=material('#e98f9c',.9),gold=material('#d6b36d',.3,.45),sole=material('#403747',.85),mouth=material('#a85d67',.65);
  const sphere=(parent,x,y,z,sx,sy,sz,mat,seg=40)=>{const o=new T.Mesh(new T.SphereGeometry(1,seg,32),mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
  const curve=(parent,points,r,mat)=>{const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));const o=new T.Mesh(new T.TubeGeometry(path,40,r,12,false),mat);o.castShadow=true;parent.add(o);return o};
  const capsule=(parent,a,b,r,mat)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A);const o=new T.Mesh(new T.CylinderGeometry(r*.82,r,d.length(),24,1),mat);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);sphere(parent,...a,r,r,r,mat);sphere(parent,...b,r,r,r,mat);return o};
@@ -24,15 +24,24 @@ function render(canvas,s={}){
  const body=new T.Group();body.position.y=-.24;body.scale.set(.82,.82,.86);character.add(body);
  sphere(body,0,-.42,0,.53,.66,.37,cloth);
  sphere(body,0,-.02,.015,.48,.22,.34,cloth);
+ if(s.clothes==='casual'){
+  // Calça ampla de cintura alta, com duas pernas modeladas separadamente.
+  sphere(body,0,-.78,.015,.49,.2,.34,pantsMat);
+  for(const side of [-1,1]){
+   const leg=new T.Mesh(new T.CylinderGeometry(.205,.24,.83,40,1),pantsMat);
+   leg.position.set(side*.235,-1.12,.025);leg.castShadow=true;body.add(leg);
+   curve(body,[[side*.08,-.82,.32],[side*.08,-1.12,.29],[side*.08,-1.48,.27]],.012,material('#77747a',.7));
+  }
+ }
  // Gola e acabamento frontal do suéter.
  sphere(body,0,.14,.31,.22,.13,.09,skin);
  curve(body,[[-.25,.08,.31],[0,-.04,.405],[.25,.08,.31]],.035,material('#f8e9e1'));
  for(let i=0;i<3;i++)sphere(body,0,-.25-i*.13,.375,.025,.025,.018,gold,20);
  // Pernas curtas, com sapatos arredondados.
  for(const side of [-1,1]){
-  capsule(body,[side*.22,-.82,.02],[side*.23,-1.35,.035],.145,skin);
+  if(s.clothes!=='casual')capsule(body,[side*.22,-.82,.02],[side*.23,-1.35,.035],.145,skin);
   sphere(body,side*.24,-1.42,.16,.22,.14,.31,sole);
-  sphere(body,side*.24,-1.39,.19,.2,.105,.29,cloth);
+  sphere(body,side*.24,-1.39,.19,.2,.105,.29,s.clothes==='casual'?clothLight:cloth);
  }
  // Mangas, braços e mãos em pose suave.
  capsule(body,[-.43,-.23,.02],[-.65,-.66,.17],.18,cloth);
@@ -72,6 +81,22 @@ function render(canvas,s={}){
  }else if(style==='coque'){
   sphere(character,0,2.38,-.25,.38,.34,.35,hair);
   for(const side of [-1,1])curve(character,[[side*.82,1.48,.08],[side*.96,1.05,.14],[side*.88,.55,.18]],.095,hair);
+ }else if(style==='longo'){
+  // Cabelo longo, liso e repartido ao meio, com duas grandes quedas laterais.
+  for(const side of [-1,1]){
+   const panel=sphere(character,side*.84,.83,-.015,.29,1.12,.31,hair,56);
+   panel.rotation.z=side*.035;
+   sphere(character,side*.86,-.02,-.005,.25,.28,.27,hair,40);
+   for(let j=0;j<4;j++){
+    const x=side*(.65+j*.095);
+    curve(character,[[x,1.78,.18],[x+side*.06,1.2,.25],[x+side*.035,.55,.25],[x+side*.08,-.08,.18]],.012,material('#76564d',.65));
+   }
+  }
+  // Risca central e duas mechas frontais contornando o rosto.
+  curve(character,[[0,2.48,.12],[0,2.2,.43],[0,1.98,.65]],.018,material('#92766b',.6));
+  for(const side of [-1,1]){
+   curve(character,[[side*.06,2.42,.28],[side*.34,2.12,.58],[side*.63,1.68,.66],[side*.72,1.2,.57]],.075,hair);
+  }
  }else{
   for(const side of [-1,1]){
    sphere(character,side*.94,1.04,-.03,.2,.83,.25,hair);
@@ -89,6 +114,10 @@ function render(canvas,s={}){
   sphere(character,x-.06,1.23,.925,.065,.08,.028,shine,24);
   sphere(character,x+.07,1.035,.93,.03,.04,.019,shine,20);
   curve(character,[[x-.22,1.3,.72],[x,1.43,.77],[x+.22,1.3,.72]],.027,hair);
+  for(let k=0;k<3;k++){
+   const side=x<0?-1:1, bx=x+side*(.13+k*.045);
+   curve(character,[[bx,1.31,.78],[bx+side*.045,1.39-k*.012,.79]],.012,pupil);
+  }
   curve(character,[[x-.16,1.48,.61],[x,1.52,.66],[x+.16,1.48,.61]],.025,hair);
   sphere(character,x*1.55,.79,.66,.19,.075,.025,blush);
  }
