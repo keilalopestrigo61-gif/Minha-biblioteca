@@ -47,109 +47,113 @@ function render(canvas,s={}){
  capsule(body,[-.43,-.23,.02],[-.65,-.66,.17],.18,cloth);
  capsule(body,[.43,-.23,.02],[.65,-.66,.17],.18,cloth);
  sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
- // CABEÇA NOVA: grupo independente. A geometria facial antiga foi removida.
+ // CABEÇA TOTALMENTE RECONSTRUÍDA: novo volume facial e cabelo em mechas esculpidas.
  const head=new T.Group();character.add(head);
- const faceMat=material(s.skin||'#f2c6a5',.72);
- const hairMat=material(s.hairColor||'#30211f',.42);
- const hairHighlight=material('#76564d',.55);
- const faceProfile=[
-  [0.04,.03],[.12,.32],[.28,.57],[.52,.73],[.82,.83],[1.12,.86],
-  [1.42,.85],[1.72,.78],[1.98,.62],[2.16,.34],[2.22,.02]
- ];
- const faceGeo=new T.BufferGeometry(),verts=[],indices=[];
- const rings=48,segments=72;
- for(let i=0;i<=rings;i++){
-  const y=.04+(2.18*i/rings);
-  let j=0;while(j<faceProfile.length-2&&y>faceProfile[j+1][0])j++;
-  const a=faceProfile[j],b=faceProfile[j+1],q=(y-a[0])/(b[0]-a[0]);
-  const rx=a[1]+(b[1]-a[1])*q;
-  for(let k=0;k<=segments;k++){
-   const t=k/segments*Math.PI*2;
-   verts.push(Math.cos(t)*rx,y,Math.sin(t)*rx*.69);
+ head.scale.set(1.08,1.08,1.08);
+ const faceMat=material(s.skin||'#f2c6a5',.78);
+ const hairMat=material(s.hairColor||'#30211f',.38);
+ const hairShade=material(s.hairColor||'#30211f',.52);
+ const strandMat=material(s.hairColor||'#30211f',.3);
+ const highlightMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:.48,transparent:true,opacity:.18});
+ // Formato de rosto oval com testa ampla e queixo arredondado, sem a antiga placa angular.
+ sphere(head,0,1.13,0,.79,.98,.59,faceMat,72);
+ sphere(head,0,.55,.09,.51,.43,.47,faceMat,64);
+ // Volume posterior do cabelo e coroa arredondada.
+ sphere(head,0,1.94,-.17,.91,.72,.68,hairMat,72);
+ // Mechas afuniladas construídas em malha, não tubos cilíndricos.
+ const lock=(parent,points,radius,mat,spread=1)=>{
+  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+  const steps=36, sides=12, frames=path.computeFrenetFrames(steps,false),verts=[],faces=[];
+  for(let i=0;i<=steps;i++){
+   const t=i/steps,p=path.getPointAt(t), taper=Math.pow(Math.sin(Math.PI*(.08+.84*t)),.48);
+   const r=radius*(.24+.76*taper);
+   for(let j=0;j<=sides;j++){
+    const a=j/sides*Math.PI*2;
+    const v=p.clone().addScaledVector(frames.normals[i],Math.cos(a)*r).addScaledVector(frames.binormals[i],Math.sin(a)*r*spread);
+    verts.push(v.x,v.y,v.z);
+   }
   }
- }
- for(let i=0;i<rings;i++)for(let k=0;k<segments;k++){
-  const n=i*(segments+1)+k;
-  indices.push(n,n+1,n+segments+1,n+1,n+segments+2,n+segments+1);
- }
- faceGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));
- faceGeo.setIndex(indices);faceGeo.computeVertexNormals();
- const faceMesh=new T.Mesh(faceGeo,faceMat);faceMesh.position.set(0,.02,0);faceMesh.castShadow=true;head.add(faceMesh);
- // Orelhas pequenas e internas.
- for(const side of [-1,1]){
-  sphere(head,side*.82,.93,.005,.16,.22,.12,faceMat,40);
-  sphere(head,side*.88,.94,.095,.07,.115,.025,material('#dc9c89'),32);
- }
- // Cabelo longo com touca traseira e laterais caindo até os ombros.
+  for(let i=0;i<steps;i++)for(let j=0;j<sides;j++){
+   const n=i*(sides+1)+j;
+   faces.push(n,n+1,n+sides+1,n+1,n+sides+2,n+sides+1);
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(faces);g.computeVertexNormals();
+  const m=new T.Mesh(g,mat);m.castShadow=true;parent.add(m);return m;
+ };
+ // Franja lateral em camadas, com curvas suaves sobre a testa.
+ lock(head,[[-.04,2.35,.25],[-.28,2.23,.48],[-.55,2.02,.56],[-.65,1.77,.57],[-.59,1.57,.54]],.19,hairMat,.72);
+ lock(head,[[.04,2.35,.25],[.28,2.23,.48],[.55,2.02,.56],[.65,1.77,.57],[.59,1.57,.54]],.19,hairMat,.72);
+ lock(head,[[-.15,2.33,.2],[-.4,2.2,.45],[-.68,1.98,.49],[-.73,1.72,.43]],.105,hairShade,.8);
+ lock(head,[[.15,2.33,.2],[.4,2.2,.45],[.68,1.98,.49],[.73,1.72,.43]],.105,hairShade,.8);
+ // Comprimento do cabelo: camadas laterais com pontas finas e movimento.
  const style=s.hairStyle||'longo';
- sphere(head,0,1.94,-.18,.91,.76,.67,hairMat,64);
+ const length=style==='curto'?1.05:style==='bob'?1.42:style==='coque'?1.55:2.05;
  for(const side of [-1,1]){
-  const panel=sphere(head,side*.78,.88,-.045,.24,1.02,.29,hairMat,56);
-  panel.rotation.z=side*.025;
-  sphere(head,side*.79,.08,-.035,.22,.25,.25,hairMat,40);
-  for(let j=0;j<5;j++){
-   const x=side*(.63+j*.065);
-   curve(head,[[x,1.72,.18],[x+side*.035,1.2,.23],[x+side*.025,.65,.23],[x+side*.06,.12,.17]],.009,hairHighlight);
+  for(let j=0;j<4;j++){
+   const x=side*(.55+j*.075),z=.03-j*.035;
+   const sway=(j%2?-.08:.08)*side;
+   lock(head,[[x*.78,1.92,z],[x,1.52,z+.12],[x+sway,1.02,z+.18],[x+sway*1.2,.55-length*.2,z+.12],[x+sway,.18-(length-1.4)*.25,z]],.105-j*.012,j%2?hairMat:hairShade,.75);
   }
  }
- // Risca central e duas mechas frontais curvas que emolduram o rosto.
- sphere(head,0,2.12,.12,.12,.13,.12,hairMat,32);
- for(const side of [-1,1]){
-  curve(head,[[0,2.18,.28],[side*.22,2.02,.48],[side*.48,1.77,.55],[side*.69,1.43,.48],[side*.76,1.08,.34]],.085,hairMat);
-  curve(head,[[side*.12,2.14,.33],[side*.34,1.95,.54],[side*.55,1.7,.56]],.018,hairHighlight);
+ if(style==='ondas'){
+  for(const side of [-1,1]){
+   for(let j=0;j<3;j++){
+    const x=side*(.68+j*.055);
+    lock(head,[[x,1.8,.08],[x+side*.12,1.35,.18],[x-side*.08,.95,.18],[x+side*.12,.55,.15],[x-side*.04,.15,.08]],.095,hairMat,.82);
+   }
+  }
+ }
+ if(style==='coque'){
+  sphere(head,0,2.52,-.24,.38,.34,.36,hairMat,48);
+  lock(head,[[-.2,2.4,-.05],[0,2.58,.05],[.2,2.4,-.05]],.1,hairShade);
  }
  if(style==='bob'||style==='curto'){
-  for(const side of [-1,1]){
-   sphere(head,side*.82,.85,-.02,.22,.72,.27,hairMat);
-   if(style==='curto')sphere(head,side*.8,.48,.04,.18,.3,.2,hairMat);
-  }
- }else if(style==='coque'){
-  sphere(head,0,2.55,-.22,.34,.3,.32,hairMat);
+  for(const side of [-1,1])sphere(head,side*.7,.9,-.02,.2,.62,.25,hairMat,48);
  }
- // Olhos novos: formato amendoado arredondado, íris profundas e reflexos.
- const white=material('#fffaf7',.2),irisMat=material(s.eyes||'#38251f',.22),pupilMat=material('#130f12',.14);
- for(const x of [-.37,.37]){
-  sphere(head,x,1.13,.565,.285,.345,.115,white,64);
-  sphere(head,x,1.115,.665,.205,.265,.075,irisMat,56);
-  sphere(head,x,1.105,.72,.132,.19,.048,pupilMat,48);
-  sphere(head,x-.065,1.235,.765,.066,.082,.022,shine,28);
-  sphere(head,x+.065,1.045,.77,.028,.037,.014,shine,20);
-  // Linha superior e cílios longos destacados.
-  curve(head,[[x-.27,1.18,.63],[x-.2,1.39,.67],[x,1.445,.68],[x+.2,1.39,.67],[x+.27,1.18,.63]],.022,pupilMat);
-  for(let k=0;k<4;k++){
-   const side=k<2?-1:1,dx=.12+(k%2)*.07,bx=x+side*dx;
-   curve(head,[[bx,1.34,.68],[bx+side*.035,1.43,.67],[bx+side*.075,1.49-(k%2)*.025,.64]],.014,pupilMat);
-  }
-  for(let k=0;k<3;k++){
-   const side=k<2?-1:1,bx=x+side*(.17+k*.025);
-   curve(head,[[bx,1.0,.64],[bx+side*.03,.965,.63]],.009,pupilMat);
-  }
-  curve(head,[[x-.2,1.55,.52],[x,1.61,.57],[x+.2,1.55,.52]],.025,hairMat);
- }
- // Bochechas rosadas difusas, nariz pequeno e boca delicada.
- const blushMat=new T.MeshBasicMaterial({color:'#ed899c',transparent:true,opacity:.25,depthWrite:false});
+ // Orelhas delicadas, parcialmente escondidas pelo cabelo.
  for(const side of [-1,1]){
-  const patch=sphere(head,side*.56,.78,.55,.24,.13,.012,blushMat,40);
-  patch.renderOrder=3;
-  sphere(head,side*.54,.78,.555,.13,.07,.009,material('#efa0a9',.95),32);
+  sphere(head,side*.73,.96,.02,.13,.19,.11,faceMat,36);
+  sphere(head,side*.77,.96,.105,.052,.105,.018,material('#d99b8a'),28);
  }
- sphere(head,0,.91,.59,.045,.052,.035,material('#e9a18f'),32);
- sphere(head,-.014,.925,.62,.012,.012,.009,shine,16);
- curve(head,[[-.105,.68,.565],[-.05,.65,.59],[0,.648,.595],[.055,.65,.59],[.105,.68,.565]],.017,mouth);
- // Óculos e brincos integrados à nova cabeça.
- if(s.glasses&&s.glasses!=='nenhum'){
-  const frame=material('#c8c2bc',.28,.28);
-  for(const x of [-.37,.37]){
-   const ring=new T.Mesh(new T.TorusGeometry(.31,.014,12,64),frame);
-   ring.scale.set(1.04,1.08,1);ring.position.set(x,1.13,.69);head.add(ring);
+ // Olhos grandes e ovais com íris em degradê simulado por anéis sobrepostos.
+ const white=material('#fffdfb',.16),irisMat=material(s.eyes||'#38251f',.18),irisOuter=material('#24191b',.22),pupilMat=material('#100e13',.12);
+ for(const x of [-.34,.34]){
+  sphere(head,x,1.16,.535,.285,.355,.12,white,64);
+  sphere(head,x,1.15,.635,.218,.285,.09,irisOuter,56);
+  sphere(head,x,1.15,.685,.188,.255,.075,irisMat,56);
+  sphere(head,x,1.135,.737,.123,.19,.045,pupilMat,48);
+  sphere(head,x-.075,1.27,.775,.071,.092,.022,shine,28);
+  sphere(head,x+.075,1.055,.775,.032,.045,.014,shine,20);
+  // Delineado superior e cílios individuais mais longos nos cantos externos.
+  curve(head,[[x-.27,1.19,.62],[x-.22,1.39,.66],[x,1.49,.67],[x+.22,1.39,.66],[x+.27,1.19,.62]],.025,pupilMat);
+  for(let k=0;k<5;k++){
+   const side=k<2?-1:1,dx=.13+(k%3)*.045,bx=x+side*dx;
+   lock(head,[[bx,1.36,.68],[bx+side*.045,1.45,.67],[bx+side*.095,1.53-(k%2)*.035,.63]],.026,pupilMat,.45);
   }
-  curve(head,[[-.07,1.14,.7],[0,1.17,.72],[.07,1.14,.7]],.014,frame);
-  curve(head,[[-.68,1.16,.58],[-.8,1.18,.48]],.018,frame);
-  curve(head,[[.68,1.16,.58],[.8,1.18,.48]],.018,frame);
+  curve(head,[[x-.18,1.57,.49],[x,1.63,.53],[x+.18,1.57,.49]],.026,hairShade);
  }
- if(s.accessory==='brincos')for(const x of [-.88,.88])sphere(head,x,.69,.07,.045,.07,.04,gold,24);
+ // Sobrancelhas finas, blush suave e nariz quase imperceptível.
+ for(const side of [-1,1])curve(head,[[side*.18,1.65,.48],[side*.34,1.71,.5],[side*.49,1.66,.45]],.018,hairShade);
+ const blushMat=new T.MeshBasicMaterial({color:'#ee829a',transparent:true,opacity:.2,depthWrite:false});
+ for(const side of [-1,1]){
+  const patch=sphere(head,side*.52,.82,.535,.2,.105,.012,blushMat,40);patch.renderOrder=3;
+ }
+ sphere(head,0,.91,.58,.034,.045,.025,material('#df9a87'),28);
+ curve(head,[[-.09,.68,.555],[-.045,.65,.58],[0,.648,.585],[.045,.65,.58],[.09,.68,.555]],.014,mouth);
+ // Óculos pertencem apenas à cabeça nova.
+ if(s.glasses&&s.glasses!=='nenhum'){
+  const frame=material('#765d53',.26,.16),torus=s.glasses==='quadrados';
+  for(const x of [-.34,.34]){
+   const ring=new T.Mesh(torus?new T.TorusGeometry(.27,.018,12,4):new T.TorusGeometry(.29,.018,12,64),frame);
+   ring.scale.set(torus?1.04:1.0,torus?1.12:1.08,1);ring.position.set(x,1.16,.72);head.add(ring);
+  }
+  curve(head,[[-.06,1.17,.73],[0,1.2,.75],[.06,1.17,.73]],.016,frame);
+  curve(head,[[-.63,1.18,.61],[-.76,1.2,.48]],.018,frame);
+  curve(head,[[.63,1.18,.61],[.76,1.2,.48]],.018,frame);
+ }
+ if(s.accessory==='brincos')for(const x of [-.8,.8])sphere(head,x,.72,.07,.035,.055,.03,gold,24);
  if(s.accessory==='laço'){
-  const bow=material('#d58fb5');sphere(head,.65,2.17,.12,.17,.12,.08,bow);sphere(head,.85,2.17,.12,.17,.12,.08,bow);sphere(head,.75,2.17,.17,.05,.06,.04,gold);
+  const bow=material('#d58fb5');sphere(head,.62,2.18,.2,.15,.11,.07,bow);sphere(head,.82,2.18,.2,.15,.11,.07,bow);sphere(head,.72,2.18,.24,.045,.055,.035,gold);
  }
   // Roupa alternativa com vestido de saia rodada.
  if(s.clothes==='vestido'){
@@ -161,17 +165,6 @@ function render(canvas,s={}){
  roundedBox(bookGroup,0,0,0,.48,.58,.09,.035,material('#79539b'));
  roundedBox(bookGroup,0,0,.07,.405,.51,.025,.02,material('#fff2df'));
  curve(bookGroup,[[-.13,.13,.095],[0,.2,.105],[.13,.13,.095]],.012,gold);
- // Acessórios configuráveis.
- if(s.accessory==='brincos')for(const x of [-.96,.96])sphere(character,x,.69,.15,.055,.085,.05,gold,24);
- if(s.accessory==='laço'){
-  const bow=material('#d58fb5');sphere(character,.72,2.25,.18,.2,.13,.09,bow);sphere(character,.96,2.25,.18,.2,.13,.09,bow);sphere(character,.84,2.25,.23,.065,.07,.05,gold);
- }
- if(s.glasses&&s.glasses!=='nenhum'){
-  const frame=material('#705247',.34,.12);
-  for(const x of [-.405,.405]){const ring=new T.Mesh(new T.TorusGeometry(.285,.018,12,56),frame);ring.scale.set(1.12,.88,1);ring.position.set(x,1.13,.79);character.add(ring)}
-  curve(character,[[-.16,1.14,.79],[0,1.17,.82],[.16,1.14,.79]],.025,frame);
-  curve(character,[[-.65,1.17,.68],[-.79,1.2,.6]],.023,frame);curve(character,[[.65,1.17,.68],[.79,1.2,.6]],.023,frame);
- }
  // Sombra suave no chão.
  const shadow=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x655473,transparent:true,opacity:.14}));
  shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.58;character.add(shadow);
