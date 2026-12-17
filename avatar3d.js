@@ -38,52 +38,56 @@ function render(canvas,s={}){
  capsule(body,[-.43,-.23,.02],[-.65,-.66,.17],.18,cloth);
  capsule(body,[.43,-.23,.02],[.65,-.66,.17],.18,cloth);
  sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
- // Cabeça com bochechas arredondadas e queixo suave.
- sphere(character,0,1.12,0,1.13,1.22,.79,skin,64);
- sphere(character,-.58,.76,.47,.29,.23,.28,skin);
- sphere(character,.58,.76,.47,.29,.23,.28,skin);
- for(const side of [-1,1])sphere(character,side*.94,1.02,.01,.17,.23,.14,skin);
- // Orelhas internas delicadas.
- for(const side of [-1,1])sphere(character,side*.965,1.02,.125,.075,.12,.025,blush);
- // Cabelo: touca volumosa e mechas individuais com silhueta ondulada.
- sphere(character,0,1.72,-.19,1.19,.94,.75,hair,56);
- sphere(character,0,1.48,.34,1.04,.55,.53,hair,56);
+ // Cabeça com contorno mais delicado e bochechas integradas ao rosto.
+ sphere(character,0,1.12,0,1.08,1.2,.77,skin,64);
+ sphere(character,-.58,.78,.47,.19,.13,.105,skin);
+ sphere(character,.58,.78,.47,.19,.13,.105,skin);
+ for(const side of [-1,1])sphere(character,side*.94,1.02,.01,.16,.21,.13,skin);
+ for(const side of [-1,1])sphere(character,side*.965,1.02,.125,.065,.105,.022,blush);
+ // Cabelo em mechas separadas, com volume suave e silhueta menos rígida.
  const style=s.hairStyle||'bob';
+ sphere(character,0,1.78,-.2,1.12,.83,.72,hair,64);
+ sphere(character,0,1.55,.31,.99,.38,.48,hair,56);
+ // Mechas da franja: volumes menores e sobrepostos, sem efeito de faixa.
+ const fringe=[
+  [-.73,1.82,.52,.28,.22,.2,-.48],
+  [-.48,1.94,.61,.3,.25,.2,-.28],
+  [-.16,1.99,.66,.29,.24,.19,-.08],
+  [.17,1.98,.66,.29,.24,.19,.08],
+  [.49,1.91,.6,.3,.24,.2,.3],
+  [.73,1.78,.5,.26,.22,.19,.48]
+ ];
+ fringe.forEach(([x,y,z,sx,sy,sz,rz])=>{const m=sphere(character,x,y,z,sx,sy,sz,hair,40);m.rotation.z=rz});
+ // Fios finos dão leitura de cabelo modelado em 3D.
+ for(const side of [-1,1]){
+  curve(character,[[side*.78,1.9,.48],[side*.65,1.72,.69],[side*.42,1.68,.75]],.018,material('#805044',.6));
+  curve(character,[[side*.38,2.02,.57],[side*.22,1.84,.76],[side*.04,1.78,.78]],.014,material('#805044',.6));
+ }
  if(style==='bob'||style==='curto'){
-  sphere(character,-.91,1.02,-.02,.23,.68,.3,hair);
-  sphere(character,.91,1.02,-.02,.23,.68,.3,hair);
-  if(style==='bob')for(const side of [-1,1]){
-   curve(character,[[side*.88,1.48,.12],[side*1.02,1.08,.2],[side*.91,.58,.23],[side*.66,.42,.2]],.115,hair);
-   sphere(character,side*.83,.56,.08,.16,.22,.19,hair);
+  for(const side of [-1,1]){
+   sphere(character,side*.91,1.14,-.02,.2,.58,.27,hair);
+   const lock=sphere(character,side*.87,.62,.12,.18,.27,.2,hair);lock.rotation.z=side*.24;
+   if(style==='bob')curve(character,[[side*.9,1.42,.1],[side*1.02,1.04,.17],[side*.88,.62,.2],[side*.68,.55,.17]],.075,hair);
   }
  }else if(style==='coque'){
-  sphere(character,0,2.42,-.25,.43,.4,.4,hair);
-  for(const side of [-1,1])curve(character,[[side*.83,1.5,.06],[side*.98,1.08,.12],[side*.9,.54,.18]],.13,hair);
+  sphere(character,0,2.38,-.25,.38,.34,.35,hair);
+  for(const side of [-1,1])curve(character,[[side*.82,1.48,.08],[side*.96,1.05,.14],[side*.88,.55,.18]],.095,hair);
  }else{
   for(const side of [-1,1]){
-   sphere(character,side*.96,1.03,-.02,.25,.92,.3,hair);
-   for(let j=0;j<3;j++){
-    const x=side*(.79+j*.09);
-    curve(character,[[x,1.72,-.03],[x+side*.12,1.25,.04],[x-side*.04,.75,.13],[x+side*.12,.22,.1],[x,.02,.04]],.105-j*.012,hair);
+   sphere(character,side*.94,1.04,-.03,.2,.83,.25,hair);
+   for(let j=0;j<4;j++){
+    const x=side*(.76+j*.075);
+    curve(character,[[x,1.68,-.02],[x+side*.1,1.23,.05],[x-side*.035,.78,.12],[x+side*.1,.34,.1],[x,.12,.04]],.075-j*.009,hair);
    }
   }
  }
- // Franja em camadas, com volumes sobrepostos e pontas definidas.
- sphere(character,-.57,1.87,.53,.39,.31,.23,hair);
- sphere(character,-.2,1.98,.61,.4,.29,.22,hair);
- sphere(character,.2,1.96,.61,.4,.29,.22,hair);
- sphere(character,.56,1.84,.53,.39,.31,.23,hair);
- curve(character,[[-.82,1.9,.54],[-.64,1.66,.72],[-.38,1.7,.76]],.105,hair);
- curve(character,[[-.35,2.08,.58],[-.18,1.79,.76],[.03,1.74,.78]],.105,hair);
- curve(character,[[.12,2.08,.58],[.3,1.79,.76],[.49,1.72,.72]],.105,hair);
- curve(character,[[.55,1.94,.55],[.7,1.69,.7],[.84,1.65,.61]],.095,hair);
  // Olhos grandes com íris em camadas, brilho e pálpebras.
  for(const x of [-.405,.405]){
-  sphere(character,x,1.12,.69,.245,.315,.13,eyeWhite,48);
-  sphere(character,x,1.095,.805,.17,.235,.09,iris,48);
-  sphere(character,x,1.075,.872,.098,.16,.052,pupil,40);
-  sphere(character,x-.055,1.205,.918,.06,.075,.027,shine,24);
-  sphere(character,x+.065,1.025,.922,.028,.036,.018,shine,20);
+  sphere(character,x,1.13,.69,.255,.34,.135,eyeWhite,48);
+  sphere(character,x,1.105,.805,.18,.255,.095,iris,48);
+  sphere(character,x,1.085,.875,.105,.175,.055,pupil,40);
+  sphere(character,x-.06,1.23,.925,.065,.08,.028,shine,24);
+  sphere(character,x+.07,1.035,.93,.03,.04,.019,shine,20);
   curve(character,[[x-.22,1.3,.72],[x,1.43,.77],[x+.22,1.3,.72]],.027,hair);
   curve(character,[[x-.16,1.48,.61],[x,1.52,.66],[x+.16,1.48,.61]],.025,hair);
   sphere(character,x*1.55,.79,.66,.19,.075,.025,blush);
