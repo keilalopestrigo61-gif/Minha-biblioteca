@@ -9,7 +9,7 @@ const sph=(p,x,y,z,a,b,c,m)=>{let o=new T.Mesh(new T.SphereGeometry(1,40,28),m);
 const tube=(p,pts,r,m)=>{let q=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)));let o=new T.Mesh(new T.TubeGeometry(q,36,r,10,false),m);o.castShadow=true;p.add(o);return o};
 const box=(p,x,y,z,w,h,d,m)=>{let o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o};
 // Corpo menor para proporção Chibi: cabeça dominante e silhueta compacta
-const body=new T.Group();g.add(body);body.scale.set(.86,.76,.94);body.position.y=-.12;
+const body=new T.Group();g.add(body);body.scale.set(.68,.64,.82);body.position.y=-.25;
 // corpo e roupa
 sph(body,0,-.43,0,.48,.7,.34,cloth);sph(body,-.22,-1.08,.02,.16,.48,.17,skin);sph(body,.22,-1.08,.02,.16,.48,.17,skin);
 sph(body,-.23,-1.5,.15,.27,.15,.34,dark);sph(body,.23,-1.5,.15,.27,.15,.34,dark);
@@ -17,8 +17,8 @@ sph(body,-.7,-.35,.02,.19,.53,.2,cloth);sph(body,.7,-.35,.02,.19,.53,.2,cloth);s
 if(s.clothes==='vestido'){let d=new T.Mesh(new T.ConeGeometry(.76,1.08,48),cloth);d.position.y=-.48;g.add(d);sph(body,0,.04,.02,.49,.2,.34,cream)}else{sph(body,0,-.12,.03,.55,.26,.37,cloth);tube(body,[[-.22,.0,.34],[0,-.14,.4],[.22,0,.34]],.04,cream);tube(body,[[-.35,-.8,.3],[0,-.86,.35],[.35,-.8,.3]],.02,cream)}
 sph(body,0,.25,.02,.18,.24,.17,skin);
 // cabeça, orelhas e cabelo
-sph(g,-.86,1.02,0,.17,.23,.14,skin);sph(g,.86,1.02,0,.17,.23,.14,skin);sph(g,0,1.08,0,1.02,1.15,.72,skin);
-sph(g,0,1.57,-.25,1.08,.9,.68,hair);
+sph(g,-.86,1.02,0,.17,.23,.14,skin);sph(g,.86,1.02,0,.17,.23,.14,skin);sph(g,0,1.13,0,1.12,1.22,.78,skin);
+sph(g,0,1.66,-.25,1.17,.98,.72,hair);
 const style=s.hairStyle||'ondas';
 if(style==='bob'){sph(g,0,.78,-.04,1.02,.43,.63,hair);sph(g,-.9,1.0,0,.19,.72,.23,hair);sph(g,.9,1.0,0,.19,.72,.23,hair);for(const side of [-1,1])tube(g,[[side*.78,1.45,.05],[side*.91,1.05,.13],[side*.78,.52,.16],[side*.58,.38,.12]],.085,hair)}else if(style==='curto'){sph(g,0,.78,-.04,1.02,.43,.63,hair);sph(g,-.91,1.03,0,.18,.52,.22,hair);sph(g,.91,1.03,0,.18,.52,.22,hair)}
 else if(style==='coque'){sph(g,0,2.36,-.22,.43,.4,.4,hair);sph(g,-.9,1.05,0,.2,.76,.24,hair);sph(g,.9,1.05,0,.2,.76,.24,hair)}
@@ -26,7 +26,7 @@ else{for(const side of [-1,1]){sph(g,side*.93,1.05,-.02,.22,.91,.27,hair);for(le
 sph(g,-.48,1.93,.48,.43,.3,.27,hair);sph(g,.02,1.99,.48,.43,.3,.27,hair);sph(g,.48,1.91,.43,.35,.28,.24,hair);
 tube(g,[[-.77,1.95,.52],[-.57,1.73,.68],[-.3,1.78,.7]],.07,hair);tube(g,[[0,2.12,.53],[.18,1.83,.68],[.42,1.8,.66]],.07,hair);
 // olhos grandes e expressivos
-for(const x of [-.39,.39]){sph(g,x,1.12,.66,.205,.265,.095,white);sph(g,x,1.1,.75,.135,.195,.075,iris);sph(g,x,1.08,.81,.073,.13,.04,dark);sph(g,x-.035,1.19,.85,.046,.055,.025,white);sph(g,x+.045,1.035,.85,.02,.026,.014,white);tube(g,[[x-.19,1.28,.72],[x,1.39,.76],[x+.19,1.28,.72]],.024,dark);sph(g,x*1.62,.79,.61,.16,.07,.025,blush);tube(g,[[x-.13,1.48,.66],[x,1.52,.7],[x+.13,1.48,.66]],.023,hair)}
+for(const x of [-.39,.39]){sph(g,x,1.12,.72,.235,.30,.105,white);sph(g,x,1.1,.82,.157,.225,.085,iris);sph(g,x,1.08,.88,.087,.15,.045,dark);sph(g,x-.045,1.205,.925,.057,.067,.028,white);sph(g,x+.055,1.035,.925,.025,.032,.016,white);tube(g,[[x-.19,1.28,.72],[x,1.39,.76],[x+.19,1.28,.72]],.024,dark);sph(g,x*1.62,.79,.68,.18,.075,.028,blush);tube(g,[[x-.13,1.48,.66],[x,1.52,.7],[x+.13,1.48,.66]],.023,hair)}
 sph(g,0,.94,.76,.04,.05,.035,mat('#d58d7e'));tube(g,[[-.1,.72,.72],[0,.68,.76],[.1,.72,.72]],.017,mat('#a85d67'));
 // livro nas mãos
 const book=mat('#9875b6'),pages=mat('#fff4e4');const b=new T.Group();b.position.set(.62,-.67,.54);b.rotation.z=-.15;g.add(b);box(b,0,0,0,.62,.76,.13,book);box(b,0,0,.075,.54,.68,.035,pages);box(b,-.25,0,.105,.04,.68,.02,book);tube(b,[[-.13,.15,.13],[0,.23,.14],[.13,.15,.13]],.012,gold);
