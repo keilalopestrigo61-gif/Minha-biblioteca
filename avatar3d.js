@@ -2,7 +2,7 @@
 const mat=(c,r=.7,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 function render(canvas,s={}){if(!canvas||canvas.dataset.ready==='1')return;canvas.dataset.ready='1';
 const R=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(canvas.clientWidth||260,canvas.clientHeight||300,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.2;
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,80);camera.position.set(0,1.05,10.6);camera.lookAt(0,.9,0);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,80);camera.position.set(0,1.0,9.3);camera.lookAt(0,.48,0);
 scene.add(new T.HemisphereLight(0xfff1e8,0x756078,2.2));const light=new T.DirectionalLight(0xffe4d3,3.2);light.position.set(-4,6,7);scene.add(light);const fill=new T.DirectionalLight(0xdce6ff,1.4);fill.position.set(4,2,4);scene.add(fill);const rim=new T.DirectionalLight(0xffc9dc,2);rim.position.set(1,5,-4);scene.add(rim);
 const g=new T.Group();scene.add(g);const skin=mat(s.skin||'#f2c6a5',.82),hair=mat(s.hairColor||'#4b2b27',.55),cloth=mat(s.outfitColor||'#8b5bb4',.78),iris=mat(s.eyes||'#633b2b',.22),white=mat('#fffaf5',.2),dark=mat('#30242a',.35),blush=mat('#e99aa8'),gold=mat('#d6b36d',.3,.55),cream=mat('#f5e9df');
 const sph=(p,x,y,z,a,b,c,m)=>{let o=new T.Mesh(new T.SphereGeometry(1,40,28),m);o.position.set(x,y,z);o.scale.set(a,b,c);o.castShadow=true;p.add(o);return o};
@@ -18,7 +18,7 @@ sph(g,0,.25,.02,.18,.24,.17,skin);
 sph(g,-.86,1.02,0,.17,.23,.14,skin);sph(g,.86,1.02,0,.17,.23,.14,skin);sph(g,0,1.08,0,1.02,1.15,.72,skin);
 sph(g,0,1.57,-.25,1.08,.9,.68,hair);
 const style=s.hairStyle||'ondas';
-if(style==='curto'){sph(g,0,.78,-.04,1.02,.43,.63,hair);sph(g,-.91,1.03,0,.18,.52,.22,hair);sph(g,.91,1.03,0,.18,.52,.22,hair)}
+if(style==='bob'){sph(g,0,.78,-.04,1.02,.43,.63,hair);sph(g,-.9,1.0,0,.19,.72,.23,hair);sph(g,.9,1.0,0,.19,.72,.23,hair);for(const side of [-1,1])tube(g,[[side*.78,1.45,.05],[side*.91,1.05,.13],[side*.78,.52,.16],[side*.58,.38,.12]],.085,hair)}else if(style==='curto'){sph(g,0,.78,-.04,1.02,.43,.63,hair);sph(g,-.91,1.03,0,.18,.52,.22,hair);sph(g,.91,1.03,0,.18,.52,.22,hair)}
 else if(style==='coque'){sph(g,0,2.36,-.22,.43,.4,.4,hair);sph(g,-.9,1.05,0,.2,.76,.24,hair);sph(g,.9,1.05,0,.2,.76,.24,hair)}
 else{for(const side of [-1,1]){sph(g,side*.93,1.05,-.02,.22,.91,.27,hair);for(let k=0;k<3;k++){let x=side*(.82+k*.05);tube(g,[[x,1.7,-.02],[x+side*.13,1.2,.02],[x-side*.04,.6,.04],[x+side*.1,.05,.06],[x,-.25,.05]],.09-k*.01,hair)}}}
 sph(g,-.48,1.93,.48,.43,.3,.27,hair);sph(g,.02,1.99,.48,.43,.3,.27,hair);sph(g,.48,1.91,.43,.35,.28,.24,hair);
@@ -34,4 +34,4 @@ if(s.accessory==='laço'){sph(g,.68,2.12,.08,.22,.13,.1,mat('#d58fb5'));sph(g,.9
 if(s.glasses&&s.glasses!=='nenhum'){const frame=mat('#705247',.35,.15);for(const x of [-.39,.39]){let o=new T.Mesh(new T.TorusGeometry(.235,.025,10,36),frame);o.position.set(x,1.12,.78);g.add(o)}tube(g,[[-.16,1.14,.79],[0,1.17,.82],[.16,1.14,.79]],.023,frame);tube(g,[[-.64,1.18,.72],[-.78,1.2,.66]],.023,frame);tube(g,[[.64,1.18,.72],[.78,1.2,.66]],.023,frame)}
 const shadow=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x655473,transparent:true,opacity:.13}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.64;g.add(shadow);
 const resize=()=>{let w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();let start=performance.now();const tick=n=>{requestAnimationFrame(tick);g.position.y=Math.sin((n-start)*.0015)*.025;g.rotation.z=Math.sin((n-start)*.0008)*.01;R.render(scene,camera)};tick(start);
-}window.Avatar3D={render};})();
+}canvas.__avatar3dRenderer=R;window.Avatar3D={render,dispose(canvas){if(canvas&&canvas.__avatar3dRenderer){canvas.__avatar3dRenderer.dispose();canvas.__avatar3dRenderer.forceContextLoss();delete canvas.__avatar3dRenderer;canvas.dataset.ready='0'}}};})();
