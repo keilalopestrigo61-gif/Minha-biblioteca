@@ -44,7 +44,11 @@ function build(s){
  // Livro apoiado nos braços
  box(o,.38,-.82,.78,.86,.95,.18,'#b998d5');box(o,.38,-.82,.89,.78,.87,.045,'#fff8ef');
  box(o,.38,-.82,.93,.04,.87,.02,'#a88d82');
- // Detalhes tridimensionais opcionais\n if(s.accessory==='brincos'){sphere(o,-1.22,.55,.2,.07,.12,.07,'#e8c77c');sphere(o,.26,.55,.2,.07,.12,.07,'#e8c77c')}\n if(s.accessory==='laço'){sphere(o,.18,1.85,.25,.23,.12,.13,'#d58fb5');sphere(o,.42,1.85,.25,.23,.12,.13,'#d58fb5')}\n return {o,bg};
+ // Detalhes tridimensionais opcionais
+ if(s.accessory==='brincos'){sphere(o,-1.22,.55,.2,.07,.12,.07,'#e8c77c');sphere(o,.26,.55,.2,.07,.12,.07,'#e8c77c')}
+ if(s.accessory==='laço'){sphere(o,.18,1.85,.25,.23,.12,.13,'#d58fb5');sphere(o,.42,1.85,.25,.23,.12,.13,'#d58fb5')}
+ if(s.glasses!=='nenhum'){const g='#76584a';box(o,-.78,1.13,.82,.31,.045,.045,g);box(o,-.78,1.13,.82,.045,.28,.045,g);box(o,-.18,1.13,.82,.31,.045,.045,g);box(o,-.18,1.13,.82,.045,.28,.045,g);box(o,-.48,1.15,.82,.18,.035,.035,g)}
+ return {o,bg};
 }
 function shader(gl,type,src){const x=gl.createShader(type);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
 function render(canvas,state){
