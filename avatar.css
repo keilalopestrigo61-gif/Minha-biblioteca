@@ -28,3 +28,8 @@
 .avatar-custom-modal{position:fixed!important;inset:0!important;display:none!important;place-items:center!important;padding:12px!important;background:#090b0ee8!important;backdrop-filter:blur(8px)!important}
 .avatar-custom-modal.open{display:grid!important}
 .avatar-custom-modal .avatar-editor{border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 70px #0008}
+
+/* Refinamento visual Chibi: olhos maiores, brilho e proporção de cabeça */
+.avatar-doll{filter:drop-shadow(0 10px 10px #21152c28) saturate(1.06)}
+.avatar-custom-preview .avatar-doll{max-width:320px}
+#homeRedesign>#avatarOpen .avatar-doll{max-width:265px}
