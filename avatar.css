@@ -169,3 +169,20 @@
 #avatarPreview .avatar-3d-scene{position:relative;width:100%;height:245px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 24%,#fff9,transparent 54%),linear-gradient(145deg,#eadff5,#cbb8df 58%,#8d78a6)}
 #avatarPreview .avatar-3d-canvas{min-height:0}
 .avatar-3d-fallback{background:linear-gradient(145deg,#eadff5,#cbb8df)}
+
+
+/* Movimento suave do avatar 3D, sem rotação */
+#homeRedesign>#avatarOpen .avatar-3d-canvas,
+#avatarPreview .avatar-3d-canvas{
+ transform-origin:50% 72%;
+ animation:avatar-gentle-float 3.6s ease-in-out infinite;
+ will-change:transform;
+}
+@keyframes avatar-gentle-float{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-4px) scale(1.008)}
+}
+@media(prefers-reduced-motion:reduce){
+ #homeRedesign>#avatarOpen .avatar-3d-canvas,
+ #avatarPreview .avatar-3d-canvas{animation:none;transform:none}
+}
