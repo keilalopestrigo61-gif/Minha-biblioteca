@@ -1,224 +1,27 @@
-.welcome{position:relative}.avatar-open{display:flex;align-items:center;gap:9px;flex:0 0 auto;max-width:48%;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer}.avatar-open .avatar-portrait{width:43px;height:43px;display:block;flex:0 0 43px}.avatar-open span{display:grid;gap:2px;min-width:0}.avatar-open strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar-open small{font-size:9px;color:var(--muted)}.avatar-modal{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:12px;background:#090b0ee8;backdrop-filter:blur(8px)}.avatar-modal.open{display:grid}.avatar-editor{width:min(620px,100%);max-height:94dvh;overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);box-shadow:0 20px 70px #0008;padding:18px}.avatar-editor-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.avatar-editor-head h2{font:26px Georgia,serif;margin:5px 0}.avatar-editor-head p{font-size:11px;color:var(--muted);margin:0}.avatar-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--text);font-size:23px}.avatar-editor-body{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:16px;margin:18px 0}.avatar-preview-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:17px;background:var(--surface2)}.avatar-preview-wrap .avatar-portrait{width:100%;max-width:180px;height:auto;display:block}.avatar-name-field,.avatar-field{display:grid;gap:5px;width:100%;min-width:0}.avatar-name-field span,.avatar-field span{font-size:10px;color:var(--muted)}.avatar-name-field input,.avatar-field select{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit;font-size:11px}.avatar-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.avatar-editor-actions{display:flex;justify-content:space-between;gap:10px}.avatar-editor-actions button{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font-weight:700;font-size:11px}.avatar-editor-actions .avatar-save{background:var(--accent);color:var(--accentText);border-color:var(--accent)}@media(max-width:430px){.welcome{align-items:center;gap:8px}.welcome h2{font-size:21px}.avatar-open{max-width:54%;gap:5px;padding-right:8px}.avatar-open .avatar-portrait{width:37px;height:37px;flex-basis:37px}.avatar-open strong{font-size:10px}.avatar-open small{font-size:8px}.avatar-editor{padding:14px}.avatar-editor-body{grid-template-columns:1fr;gap:12px}.avatar-preview-wrap{flex-direction:row;justify-content:center;gap:12px}.avatar-preview-wrap .avatar-portrait{width:110px;flex:0 0 110px}.avatar-fields{grid-template-columns:1fr 1fr;gap:9px}}
-.avatar-placeholder{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:50%;background:var(--surface2);color:var(--accent);font-size:24px}
-.avatar-open-floating{position:fixed!important;z-index:999!important;right:14px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;top:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;max-width:220px!important;box-shadow:0 5px 18px #0005!important}
-
-/* Acabamento editorial do retrato */
-.avatar-portrait{overflow:visible;filter:drop-shadow(0 3px 3px #0002)}
-.avatar-preview-wrap{background:linear-gradient(155deg,var(--surface2),var(--surface));}
-.avatar-preview-wrap .avatar-portrait{max-width:190px}
-
-/* Avatar chibi com acabamento tridimensional */
-.avatar-portrait{overflow:visible;filter:drop-shadow(0 3px 5px #2b1d2638)}
-.avatar-preview-wrap{background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--accent) 14%,var(--surface2)),var(--surface2) 72%)}
-
-/* Prévia maior para mostrar o personagem de corpo inteiro */
-.avatar-preview-wrap .avatar-portrait{width:100%;max-width:205px;height:auto;aspect-ratio:5/6;object-fit:contain}
-@media(max-width:430px){.avatar-preview-wrap .avatar-portrait{width:128px;max-width:128px;flex:0 0 128px;height:auto}}
-
-/* Avatar como primeiro destaque da página Início */
-#homeRedesign>.avatar-home-card{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:none;margin:0 0 2px;padding:14px 17px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:19px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface2));color:var(--text);text-align:left;box-shadow:0 5px 18px #00000012;cursor:pointer}
-#homeRedesign>.avatar-home-card .avatar-portrait{display:block;width:76px;height:92px;flex:0 0 76px;object-fit:contain}
-#homeRedesign>.avatar-home-card>span{display:grid;gap:5px;min-width:0}
-#homeRedesign>.avatar-home-card strong{font:600 18px Georgia,serif;color:var(--text)}
-#homeRedesign>.avatar-home-card small{font-size:12px;color:var(--muted)}
-#homeRedesign>.avatar-home-card .avatar-home-action{margin-left:auto;display:block;white-space:nowrap;color:var(--accent);font-size:12px;font-weight:700}
-
-/* Prévia de avatar no estilo boneca chibi tridimensional */
-.avatar-preview-wrap{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 15%,var(--surface2)),var(--surface2) 76%);border-radius:20px}
-.avatar-preview-wrap #avatarPreview{width:100%;display:flex;justify-content:center;align-items:center;min-height:190px}
-.avatar-preview-wrap #avatarPreview .avatar-portrait{width:100%;max-width:220px;height:auto;display:block;filter:drop-shadow(0 8px 7px #0003)}
-@media(max-width:430px){.avatar-editor-body{grid-template-columns:1fr}.avatar-preview-wrap{flex-direction:column;align-items:center}.avatar-preview-wrap #avatarPreview{min-height:190px}.avatar-preview-wrap #avatarPreview .avatar-portrait{width:176px;max-width:176px;flex:0 0 176px}.avatar-preview-wrap .avatar-name-field{max-width:100%}}
-
-
-/* Início literário inspirado na referência aprovada */
-#homeRedesign{
- display:flex!important;flex-direction:column!important;gap:18px!important;
- padding:0 0 24px!important;
-}
-#homeRedesign>.avatar-home-card{
- order:0!important;position:relative!important;display:flex!important;
- align-items:flex-end!important;gap:12px!important;width:100%!important;
- min-height:clamp(350px,112vw,470px)!important;padding:22px!important;
- overflow:hidden!important;border:1px solid #b87acb66!important;border-radius:26px!important;
- background:linear-gradient(0deg,#1b0926 0%,#1b092655 24%,transparent 58%),url('./home-library-scene.webp') center 38%/cover no-repeat!important;
- box-shadow:0 16px 38px #08000d70!important;color:#fff!important;
-}
-#homeRedesign>.avatar-home-card .avatar-portrait{display:none!important}
-#homeRedesign>.avatar-home-card>span{position:relative!important;z-index:1!important}
-#homeRedesign>.avatar-home-card>span:nth-of-type(1){display:grid!important;gap:3px!important}
-#homeRedesign>.avatar-home-card strong{font:700 22px/1.2 Georgia,serif!important;color:#fff!important;text-shadow:0 2px 12px #18091d}
-#homeRedesign>.avatar-home-card small{font-size:12px!important;color:#f0dff7!important}
-#homeRedesign>.avatar-home-card .avatar-home-action{margin-left:auto!important;padding:9px 13px!important;border:1px solid #e7c4f477!important;border-radius:999px!important;background:#281331b8!important;color:#f3d7ff!important;font-size:12px!important}
-#homeRedesign .home-diary-section{
- padding:18px!important;border:1px solid #9e5ebc55!important;border-radius:22px!important;
- background:linear-gradient(145deg,#32183d,#1c1027 78%)!important;
- box-shadow:0 10px 28px #08000d44!important;color:#fff!important;
-}
-#homeRedesign .home-diary-heading h2{color:#fff!important;font-family:Georgia,serif!important}
-#homeRedesign .home-diary-heading p{color:#d2b9dc!important}
-#homeRedesign .home-diary-heading .eyebrow{color:#d6a0f2!important}
-#homeRedesign .home-text-link{color:#dca8f7!important}
-#homeRedesign .home-reading-preview,
-#homeRedesign .home-recent-gallery,
-#homeRedesign .home-achievement-highlights{color:#fff!important}
-@media(max-width:480px){
- #homeRedesign{gap:14px!important}
- #homeRedesign>.avatar-home-card{min-height:clamp(340px,108vw,420px)!important;padding:16px!important;background-position:center 36%!important}
- #homeRedesign>.avatar-home-card strong{font-size:20px!important}
- #homeRedesign .home-diary-section{padding:15px!important;border-radius:19px!important}
-}
-
-
-/* Personagem 3D aprovado: arte real no destaque do Início */
-#homeRedesign>#avatarOpen.avatar-home-card{
- position:relative!important;display:block!important;isolation:isolate!important;
- width:100%!important;min-height:0!important;height:clamp(330px,96vw,440px)!important;
- margin:0 0 4px!important;padding:0!important;overflow:hidden!important;
- border:1px solid #c58bd766!important;border-radius:24px!important;
- background:#1b0d27!important;box-shadow:0 14px 34px #09000f70!important;
- text-align:left!important;cursor:pointer!important;
-}
-#homeRedesign>#avatarOpen .avatar-scene-image{
- position:absolute!important;inset:0!important;z-index:0!important;
- display:block!important;width:100%!important;height:100%!important;
- max-width:none!important;object-fit:cover!important;object-position:center 48%!important;
-}
-#homeRedesign>#avatarOpen::after{content:"";position:absolute;inset:48% 0 0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#17091fbb,transparent)}
-#homeRedesign>#avatarOpen .avatar-scene-caption{
- position:absolute!important;left:16px!important;bottom:15px!important;
- display:grid!important;gap:3px!important;z-index:2!important;
- padding:9px 13px!important;border:1px solid #e9c7f266!important;
- border-radius:14px!important;background:#24102fd9!important;
- box-shadow:0 4px 18px #12081966!important;
-}
-#homeRedesign>#avatarOpen .avatar-scene-caption strong{
- color:#fff!important;font:700 18px/1.2 Georgia,serif!important;
- text-shadow:0 1px 8px #16091d!important;
-}
-#homeRedesign>#avatarOpen .avatar-scene-caption small{
- color:#f1def9!important;font-size:11px!important;
-}
-#homeRedesign>#avatarOpen .avatar-home-action{
- position:absolute!important;right:13px!important;bottom:17px!important;z-index:2!important;
- display:block!important;margin:0!important;padding:9px 12px!important;
- border:1px solid #e9c7f277!important;border-radius:999px!important;
- background:#24102fdc!important;color:#f5dcff!important;
- font-size:12px!important;font-weight:700!important;
-}
-#homeRedesign .home-diary-section{
- border-color:#a66ac055!important;
- background:linear-gradient(145deg,#32183d,#1c1027 78%)!important;
- color:#fff!important;
-}
-#homeRedesign .home-diary-heading h2{color:#fff!important}
-#homeRedesign .home-diary-heading p{color:#d2b9dc!important}
-#homeRedesign .home-diary-heading .eyebrow{color:#d6a0f2!important}
-#homeRedesign .home-text-link{color:#dca8f7!important}
-@media(max-width:480px){
- #homeRedesign>#avatarOpen.avatar-home-card{height:clamp(315px,94vw,390px)!important;border-radius:20px!important}
- #homeRedesign>#avatarOpen .avatar-scene-image{object-position:center 48%!important}
-}
-
-/* Editor usa a arte aprovada como personagem, sem o SVG antigo. */
-.avatar-editor-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-.avatar-preview-wrap{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;padding:10px!important}
-#avatarPreview{width:100%!important;max-width:440px!important;height:min(58vh,520px)!important;min-height:300px!important;overflow:hidden!important;border-radius:16px!important;background:#1b0d27!important}
-#avatarPreview .avatar-editor-art{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important}
-.avatar-preview-wrap .avatar-name-field{width:100%!important;max-width:440px!important}
-.avatar-fields[hidden]{display:none!important}
-.avatar-editor-actions{justify-content:flex-end!important}
-@media(max-width:430px){.avatar-editor{max-height:92dvh!important;padding:14px!important}.avatar-editor-body{margin:12px 0!important}#avatarPreview{height:min(52vh,390px)!important;min-height:250px!important}}
-
-
-/* Personagem leitora em SVG com volume, luz e profundidade */
-#homeRedesign>#avatarOpen.avatar-home-card{position:relative!important;display:block!important;grid-column:1/-1!important;width:100%!important;height:clamp(300px,88vw,410px)!important;max-width:none!important;min-height:300px!important;overflow:hidden!important;padding:0!important;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))!important;border-radius:24px!important;background:radial-gradient(ellipse at 50% 20%,#fff9 0,transparent 44%),linear-gradient(145deg,#e9def4,#cbb8df 55%,#8d78a6)!important;box-shadow:0 18px 38px #25182f30!important}
-.avatar-scene-stage{position:absolute;inset:0;display:block;overflow:hidden}
-.avatar-3d-scene{position:absolute;inset:0;overflow:hidden;perspective:900px;background:radial-gradient(ellipse at 50% 88%,#6c547b35,transparent 48%)}
-.avatar-3d-person{position:absolute;left:50%;bottom:-5%;width:min(70%,300px);height:100%;transform:translateX(-58%) rotateY(-5deg);filter:drop-shadow(0 17px 13px #38244745);transform-style:preserve-3d}
-.avatar-3d-person .avatar-portrait{width:100%;height:100%;object-fit:contain;filter:drop-shadow(7px 7px 5px #49365335)}
-.avatar-3d-book{position:absolute;z-index:3;left:43%;bottom:18%;width:26%;max-width:125px;filter:drop-shadow(0 7px 5px #35243d55);transform:rotate(-7deg)}
-.avatar-3d-cat{position:absolute;z-index:4;right:7%;bottom:7%;width:30%;max-width:145px;filter:drop-shadow(0 10px 8px #35243d45);transform:rotate(3deg)}
-.avatar-scene-caption{position:absolute;z-index:5;left:17px;top:16px;display:grid;gap:4px;color:#382744;text-align:left}
-.avatar-scene-caption strong{font:600 17px Georgia,serif}
-.avatar-scene-caption small{font-size:10px;letter-spacing:.04em}
-.avatar-home-action{position:absolute;z-index:6;right:14px;top:14px;padding:8px 12px;border:1px solid #ffffff9c;border-radius:99px;background:#ffffffa8;color:#392849;font-size:10px;font-weight:700}
-#avatarPreview{position:relative;width:100%;height:310px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 20%,#fff9,transparent 50%),linear-gradient(145deg,#e9def4,#bda9d3 62%,#77618e)}
-#avatarPreview .avatar-3d-person{left:43%;bottom:-8%;width:66%;height:100%;transform:translateX(-50%)}
-#avatarPreview .avatar-3d-book{left:39%;bottom:17%;width:27%}
-#avatarPreview .avatar-3d-cat{right:2%;bottom:5%;width:31%}
-.avatar-preview-wrap{display:flex;flex-direction:column!important;align-items:stretch!important}
-.avatar-preview-wrap #avatarPreview{width:100%}
-.avatar-preview-wrap .avatar-name-field{width:100%}
-@media(max-width:520px){#homeRedesign>#avatarOpen.avatar-home-card{height:clamp(290px,90vw,360px)!important}.avatar-scene-caption{left:13px;top:13px}.avatar-scene-caption strong{font-size:15px}.avatar-3d-person{width:76%;transform:translateX(-58%) rotateY(-5deg)}.avatar-3d-book{left:40%;bottom:17%;width:29%}.avatar-3d-cat{right:3%;bottom:7%;width:34%}#avatarPreview{height:285px}}
-
-
-/* Correção v431: o cartão do Início e a personalização precisam exibir a cena completa. */
-#homeRedesign>#avatarOpen.avatar-home-card{background:radial-gradient(ellipse at 50% 18%,#fff9 0,transparent 43%),linear-gradient(145deg,#e9def4,#cbb8df 55%,#8d78a6)!important}
-#homeRedesign>#avatarOpen>.avatar-scene-stage{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;overflow:hidden!important}
-#homeRedesign>#avatarOpen .avatar-3d-person .avatar-portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
-#homeRedesign>#avatarOpen>.avatar-scene-caption{position:absolute!important;left:16px!important;right:auto!important;top:16px!important;bottom:auto!important;z-index:5!important;display:grid!important}
-#homeRedesign>#avatarOpen>.avatar-home-action{position:absolute!important;right:14px!important;top:14px!important;bottom:auto!important;z-index:6!important;margin:0!important}
-#avatarPreview .avatar-3d-scene{position:absolute;inset:0}
-#avatarPreview .avatar-3d-person .avatar-portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
-.avatar-editor-body .avatar-fields:not([hidden]){display:grid!important}
-.avatar-editor-body .avatar-fields[hidden]{display:none!important}
-
-/* Renderização WebGL do avatar 3D estático */
-#homeRedesign>#avatarOpen .avatar-3d-scene{position:absolute!important;inset:0!important;display:block!important;overflow:hidden!important;z-index:0!important;background:radial-gradient(ellipse at 50% 24%,#fff9,transparent 54%),linear-gradient(145deg,#eadff5,#cbb8df 58%,#8d78a6)!important}
-.avatar-3d-canvas{display:block;width:100%;height:100%;min-height:220px}
-#avatarPreview .avatar-3d-scene{position:relative;width:100%;height:245px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 24%,#fff9,transparent 54%),linear-gradient(145deg,#eadff5,#cbb8df 58%,#8d78a6)}
-#avatarPreview .avatar-3d-canvas{min-height:0}
-.avatar-3d-fallback{background:linear-gradient(145deg,#eadff5,#cbb8df)}
-
-
-/* Movimento suave do avatar 3D, sem rotação */
-#homeRedesign>#avatarOpen .avatar-3d-canvas,
-#avatarPreview .avatar-3d-canvas{
- transform-origin:50% 72%;
- animation:avatar-gentle-float 3.6s ease-in-out infinite;
- will-change:transform;
-}
-@keyframes avatar-gentle-float{
- 0%,100%{transform:translateY(0) scale(1)}
- 50%{transform:translateY(-4px) scale(1.008)}
-}
-@media(prefers-reduced-motion:reduce){
- #homeRedesign>#avatarOpen .avatar-3d-canvas,
- #avatarPreview .avatar-3d-canvas{animation:none;transform:none}
-}
-
-/* Avatar reconstruído: ilustração única no Início e no editor */
-.avatar-scene-art{position:relative;display:block;width:100%;height:100%;min-height:220px;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#fff9,transparent 52%),linear-gradient(145deg,#eadff5,#cbb8df 58%,#8d78a6)}
-.avatar-scene-art>.avatar-portrait{position:absolute;left:1%;bottom:-2%;width:76%;height:100%;max-width:none;object-fit:contain;filter:drop-shadow(0 12px 9px #49365338);animation:avatar-breathe 4s ease-in-out infinite;transform-origin:50% 90%}
-.avatar-companions{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.avatar-held-book{transform-box:fill-box;transform-origin:50% 80%;animation:avatar-book 4s ease-in-out infinite}
-.avatar-cat{transform-box:fill-box;transform-origin:50% 100%;animation:avatar-cat-move 3.2s ease-in-out infinite}
-.avatar-cat-tail{transform-box:fill-box;transform-origin:100% 0%;animation:avatar-tail 2.4s ease-in-out infinite}
-#avatarPreview .avatar-scene-art{height:310px;min-height:260px;border-radius:18px}
-#avatarPreview .avatar-scene-art>.avatar-portrait{width:76%;left:-2%}
-#homeRedesign>#avatarOpen .avatar-scene-art{position:absolute;inset:0}
-@keyframes avatar-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.008)}}
-@keyframes avatar-book{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-3px) rotate(-7deg)}}
-@keyframes avatar-cat-move{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes avatar-tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(13deg)}}
-@media(max-width:520px){#avatarPreview .avatar-scene-art{height:285px}}
-@media(prefers-reduced-motion:reduce){.avatar-scene-art>.avatar-portrait,.avatar-held-book,.avatar-cat,.avatar-cat-tail{animation:none!important}}
-
-/* Personagem Chibi 3D aprovada */
-.avatar-chibi-scene{display:flex;align-items:center;justify-content:center;min-width:0;overflow:visible}
-.avatar-chibi-art{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0002);animation:avatarChibiBreath 4.8s ease-in-out infinite;transform-origin:50% 88%}
-.avatar-chibi-home{width:76px;height:76px;flex:0 0 76px}
-.avatar-chibi-home .avatar-chibi-art{width:100%;height:100%;object-fit:contain}
-#avatarOpen.avatar-home-card{display:flex;align-items:center;gap:12px;width:100%;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:left}
-#avatarOpen .avatar-scene-caption{display:grid;gap:4px;min-width:0;flex:1}
-#avatarOpen .avatar-scene-caption strong{font-family:Georgia,serif;font-size:15px}
-#avatarOpen .avatar-scene-caption small{font-size:10px;color:var(--muted)}
-#avatarOpen .avatar-home-action{display:block;white-space:nowrap;color:var(--accent);font-size:10px;font-weight:700}
-.avatar-chibi-editor-body{display:flex;justify-content:center}
-.avatar-chibi-editor-body .avatar-preview-wrap{width:min(100%,330px);padding:12px}
-.avatar-chibi-preview{width:100%;max-width:270px;margin:0 auto}
-.avatar-chibi-preview .avatar-chibi-art{width:100%;max-height:310px;object-fit:contain}
-.avatar-chibi-editor-body .avatar-name-field{margin-top:8px}
-@keyframes avatarChibiBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
-@media(prefers-reduced-motion:reduce){.avatar-chibi-art{animation:none}}
-@media(max-width:430px){#avatarOpen.avatar-home-card{gap:8px;padding:7px}.avatar-chibi-home{width:68px;height:68px;flex-basis:68px}#avatarOpen .avatar-home-action{font-size:9px}}
+/* Avatar Chibi modular, isolado dos estilos antigos */
+#homeRedesign>#avatarOpen.avatar-home-card{grid-column:1/-1!important;order:0!important;position:relative!important;display:grid!important;grid-template-columns:minmax(112px,170px) 1fr auto!important;align-items:center!important;gap:15px!important;width:100%!important;min-height:190px!important;height:auto!important;margin:0 0 4px!important;padding:14px 18px!important;overflow:hidden!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))!important;border-radius:22px!important;background:radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 60%),linear-gradient(135deg,var(--surface2),var(--surface))!important;color:var(--text)!important;text-align:left!important;box-shadow:0 12px 30px #0002!important;cursor:pointer!important}
+.avatar-doll-wrap{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+.avatar-doll{display:block;width:100%;max-width:250px;height:auto;overflow:visible;filter:drop-shadow(0 8px 8px #0002)}
+.avatar-doll-breathe{transform-origin:50% 85%;animation:avatarDollBreath 4.2s ease-in-out infinite}
+#homeRedesign>#avatarOpen .avatar-doll-wrap{grid-column:1;grid-row:1;align-self:end;max-height:205px;overflow:hidden}
+#homeRedesign>#avatarOpen .avatar-doll{width:100%;max-height:205px}
+#homeRedesign>#avatarOpen .avatar-scene-caption{grid-column:2;grid-row:1;position:static!important;display:grid!important;gap:5px!important;min-width:0;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#homeRedesign>#avatarOpen .avatar-scene-caption strong{font:600 clamp(18px,3vw,25px)/1.2 Georgia,serif!important;color:var(--text)!important;text-shadow:none!important}
+#homeRedesign>#avatarOpen .avatar-scene-caption small{font-size:12px!important;color:var(--muted)!important}
+#homeRedesign>#avatarOpen .avatar-home-action{grid-column:3;grid-row:1;position:static!important;display:block!important;margin:0!important;padding:9px 12px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--surface)!important;color:var(--accent)!important;font-size:11px!important;font-weight:750!important;white-space:nowrap}
+.avatar-custom-modal{z-index:1200!important}
+.avatar-custom-modal .avatar-editor{width:min(820px,100%);max-height:94dvh;overflow:auto;padding:19px;background:var(--surface);border-color:var(--line)}
+.avatar-custom-layout{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr);gap:18px;margin:18px 0}
+.avatar-custom-preview{display:flex;align-items:center;justify-content:center;min-height:330px;padding:12px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 24%,var(--surface2)),var(--surface2) 72%)}
+.avatar-custom-preview .avatar-doll{width:100%;max-width:300px;max-height:390px}
+.avatar-custom-fields{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px}
+.avatar-choice{display:grid;gap:5px;min-width:0}
+.avatar-choice>span{font-size:11px;color:var(--muted);font-weight:650}
+.avatar-choice select,.avatar-choice input{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);font:inherit;font-size:12px}
+.avatar-name-choice{grid-column:1/-1}
+.avatar-custom-modal .avatar-editor-actions{justify-content:flex-end}
+.avatar-custom-modal .avatar-save{padding:11px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--accentText);font-weight:800}
+.avatar-custom-modal .avatar-close{border:1px solid var(--line);background:var(--surface2);color:var(--text)}
+@keyframes avatarDollBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}
+@media(max-width:560px){#homeRedesign>#avatarOpen.avatar-home-card{grid-template-columns:112px minmax(0,1fr)!important;gap:8px!important;min-height:150px!important;padding:10px!important}#homeRedesign>#avatarOpen .avatar-doll-wrap{max-height:160px}#homeRedesign>#avatarOpen .avatar-doll{max-height:160px}#homeRedesign>#avatarOpen .avatar-scene-caption{grid-column:2;grid-row:1}#homeRedesign>#avatarOpen .avatar-home-action{grid-column:2;grid-row:2;justify-self:start;padding:7px 10px!important}.avatar-custom-layout{grid-template-columns:1fr;gap:12px}.avatar-custom-preview{min-height:245px;max-height:275px}.avatar-custom-preview .avatar-doll{max-height:250px}.avatar-custom-fields{grid-template-columns:1fr 1fr;gap:8px}.avatar-custom-modal .avatar-editor{padding:14px}.avatar-custom-modal .avatar-editor-head h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.avatar-doll-breathe{animation:none!important}}
