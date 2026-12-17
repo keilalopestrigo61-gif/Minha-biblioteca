@@ -28,6 +28,28 @@ tube(g,[[-.77,1.95,.52],[-.57,1.73,.68],[-.3,1.78,.7]],.07,hair);tube(g,[[0,2.12
 // olhos grandes e expressivos
 for(const x of [-.39,.39]){sph(g,x,1.12,.72,.235,.30,.105,white);sph(g,x,1.1,.82,.157,.225,.085,iris);sph(g,x,1.08,.88,.087,.15,.045,dark);sph(g,x-.045,1.205,.925,.057,.067,.028,white);sph(g,x+.055,1.035,.925,.025,.032,.016,white);tube(g,[[x-.19,1.28,.72],[x,1.39,.76],[x+.19,1.28,.72]],.024,dark);sph(g,x*1.62,.79,.68,.18,.075,.028,blush);tube(g,[[x-.13,1.48,.66],[x,1.52,.7],[x+.13,1.48,.66]],.023,hair)}
 sph(g,0,.94,.76,.04,.05,.035,mat('#d58d7e'));tube(g,[[-.1,.72,.72],[0,.68,.76],[.1,.72,.72]],.017,mat('#a85d67'));
+// acabamento facial Chibi: bochechas volumosas, sobrancelhas e cílios definidos
+for(const side of [-1,1]){
+  sph(g,side*.57,.78,.62,.23,.16,.12,skin);
+  tube(g,[[side*.24,1.47,.69],[side*.39,1.51,.71],[side*.53,1.46,.68]],.035,hair);
+  for(let k=0;k<3;k++){
+    const xx=side*(.52+k*.055);
+    tube(g,[[xx,1.30,.79],[xx+side*.035,1.37,.79],[xx+side*.07,1.39,.76]],.014,dark);
+  }
+}
+// franja em mechas separadas para dar volume e leitura de cabelo modelado
+const lockMat=mat(s.hairColor||'#4b2b27',.48);
+sph(g,-.48,1.78,.56,.34,.23,.19,lockMat);
+sph(g,-.12,1.88,.62,.34,.22,.18,lockMat);
+sph(g,.25,1.82,.59,.36,.23,.18,lockMat);
+sph(g,.55,1.73,.49,.30,.22,.16,lockMat);
+tube(g,[[-.72,1.82,.53],[-.55,1.63,.67],[-.32,1.66,.72]],.085,lockMat);
+tube(g,[[-.18,1.98,.61],[-.08,1.72,.73],[.12,1.68,.72]],.075,lockMat);
+tube(g,[[.35,1.91,.58],[.48,1.68,.68],[.62,1.62,.61]],.075,lockMat);
+// detalhes da roupa e mangas
+const stitch=mat('#fff0e6',.85);
+tube(body,[[-.36,-.12,.30],[-.22,.02,.36],[0,.08,.39],[.22,.02,.36],[.36,-.12,.30]],.035,stitch);
+for(let k=0;k<3;k++) sph(body,0,-.34-k*.13,.365,.025,.025,.018,gold);
 // livro nas mãos
 const book=mat('#9875b6'),pages=mat('#fff4e4');const b=new T.Group();b.position.set(.62,-.67,.54);b.rotation.z=-.15;g.add(b);box(b,0,0,0,.62,.76,.13,book);box(b,0,0,.075,.54,.68,.035,pages);box(b,-.25,0,.105,.04,.68,.02,book);tube(b,[[-.13,.15,.13],[0,.23,.14],[.13,.15,.13]],.012,gold);
 // acessórios e óculos
