@@ -56,7 +56,7 @@ function render(canvas,state){
  if(!canvas)return;
  try{
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});if(!gl)return;
- const vs='attribute vec3 p;attribute vec3 n;attribute vec3 c;varying vec3 N;varying vec3 C;varying vec3 P;void main(){gl_Position=vec4(p.x*0.34,p.y*0.31,p.z*0.16,1.0);N=n;C=c;P=p;}';
+ const vs='attribute vec3 p;attribute vec3 n;attribute vec3 c;varying vec3 N;varying vec3 C;varying vec3 P;void main(){gl_Position=vec4(p.x*0.34,p.y*0.31,-p.z*0.16,1.0);N=n;C=c;P=p;}';
  const fs='precision mediump float;varying vec3 N;varying vec3 C;varying vec3 P;void main(){vec3 L=normalize(vec3(-0.45,0.8,1.0));float d=max(dot(normalize(N),L),0.0);float rim=pow(1.0-max(dot(normalize(N),vec3(0.0,0.0,1.0)),0.0),2.0)*0.12;vec3 col=C*(0.58+0.48*d+rim);gl_FragColor=vec4(col,1.0);}';
  const pr=gl.createProgram();gl.attachShader(pr,shader(gl,gl.VERTEX_SHADER,vs));gl.attachShader(pr,shader(gl,gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
  const {o,bg}=build(state);const w=Math.max(1,Math.round(canvas.clientWidth*(window.devicePixelRatio||1))),h=Math.max(1,Math.round(canvas.clientHeight*(window.devicePixelRatio||1)));canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);
