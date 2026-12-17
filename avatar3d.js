@@ -47,97 +47,110 @@ function render(canvas,s={}){
  capsule(body,[-.43,-.23,.02],[-.65,-.66,.17],.18,cloth);
  capsule(body,[.43,-.23,.02],[.65,-.66,.17],.18,cloth);
  sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
- // Cabeça com contorno mais delicado e bochechas integradas ao rosto.
- sphere(character,0,1.12,0,1.08,1.2,.77,skin,64);
- sphere(character,-.58,.78,.47,.19,.13,.105,skin);
- sphere(character,.58,.78,.47,.19,.13,.105,skin);
- for(const side of [-1,1])sphere(character,side*.94,1.02,.01,.16,.21,.13,skin);
- for(const side of [-1,1])sphere(character,side*.965,1.02,.125,.065,.105,.022,blush);
- // Cabelo em mechas separadas, com volume suave e silhueta menos rígida.
- const style=s.hairStyle||'bob';
- sphere(character,0,1.78,-.2,1.12,.83,.72,hair,64);
- sphere(character,0,1.55,.31,.99,.38,.48,hair,56);
- // Mechas da franja: volumes menores e sobrepostos, sem efeito de faixa.
- const fringe=[
-  [-.73,1.82,.52,.28,.22,.2,-.48],
-  [-.48,1.94,.61,.3,.25,.2,-.28],
-  [-.16,1.99,.66,.29,.24,.19,-.08],
-  [.17,1.98,.66,.29,.24,.19,.08],
-  [.49,1.91,.6,.3,.24,.2,.3],
-  [.73,1.78,.5,.26,.22,.19,.48]
+ // CABEÇA NOVA: grupo independente. A geometria facial antiga foi removida.
+ const head=new T.Group();character.add(head);
+ const faceMat=material(s.skin||'#f2c6a5',.72);
+ const hairMat=material(s.hairColor||'#30211f',.42);
+ const hairHighlight=material('#76564d',.55);
+ const faceProfile=[
+  [0.04,.03],[.12,.32],[.28,.57],[.52,.73],[.82,.83],[1.12,.86],
+  [1.42,.85],[1.72,.78],[1.98,.62],[2.16,.34],[2.22,.02]
  ];
- fringe.forEach(([x,y,z,sx,sy,sz,rz])=>{const m=sphere(character,x,y,z,sx,sy,sz,hair,40);m.rotation.z=rz});
- // Fios finos dão leitura de cabelo modelado em 3D.
+ const faceGeo=new T.BufferGeometry(),verts=[],indices=[];
+ const rings=48,segments=72;
+ for(let i=0;i<=rings;i++){
+  const y=.04+(2.18*i/rings);
+  let j=0;while(j<faceProfile.length-2&&y>faceProfile[j+1][0])j++;
+  const a=faceProfile[j],b=faceProfile[j+1],q=(y-a[0])/(b[0]-a[0]);
+  const rx=a[1]+(b[1]-a[1])*q;
+  for(let k=0;k<=segments;k++){
+   const t=k/segments*Math.PI*2;
+   verts.push(Math.cos(t)*rx,y,Math.sin(t)*rx*.69);
+  }
+ }
+ for(let i=0;i<rings;i++)for(let k=0;k<segments;k++){
+  const n=i*(segments+1)+k;
+  indices.push(n,n+1,n+segments+1,n+1,n+segments+2,n+segments+1);
+ }
+ faceGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+ faceGeo.setIndex(indices);faceGeo.computeVertexNormals();
+ const faceMesh=new T.Mesh(faceGeo,faceMat);faceMesh.position.set(0,.02,0);faceMesh.castShadow=true;head.add(faceMesh);
+ // Orelhas pequenas e internas.
  for(const side of [-1,1]){
-  curve(character,[[side*.78,1.9,.48],[side*.65,1.72,.69],[side*.42,1.68,.75]],.018,material('#805044',.6));
-  curve(character,[[side*.38,2.02,.57],[side*.22,1.84,.76],[side*.04,1.78,.78]],.014,material('#805044',.6));
+  sphere(head,side*.82,.93,.005,.16,.22,.12,faceMat,40);
+  sphere(head,side*.88,.94,.095,.07,.115,.025,material('#dc9c89'),32);
+ }
+ // Cabelo longo com touca traseira e laterais caindo até os ombros.
+ const style=s.hairStyle||'longo';
+ sphere(head,0,1.94,-.18,.91,.76,.67,hairMat,64);
+ for(const side of [-1,1]){
+  const panel=sphere(head,side*.78,.88,-.045,.24,1.02,.29,hairMat,56);
+  panel.rotation.z=side*.025;
+  sphere(head,side*.79,.08,-.035,.22,.25,.25,hairMat,40);
+  for(let j=0;j<5;j++){
+   const x=side*(.63+j*.065);
+   curve(head,[[x,1.72,.18],[x+side*.035,1.2,.23],[x+side*.025,.65,.23],[x+side*.06,.12,.17]],.009,hairHighlight);
+  }
+ }
+ // Risca central e duas mechas frontais curvas que emolduram o rosto.
+ sphere(head,0,2.12,.12,.12,.13,.12,hairMat,32);
+ for(const side of [-1,1]){
+  curve(head,[[0,2.18,.28],[side*.22,2.02,.48],[side*.48,1.77,.55],[side*.69,1.43,.48],[side*.76,1.08,.34]],.085,hairMat);
+  curve(head,[[side*.12,2.14,.33],[side*.34,1.95,.54],[side*.55,1.7,.56]],.018,hairHighlight);
  }
  if(style==='bob'||style==='curto'){
   for(const side of [-1,1]){
-   sphere(character,side*.91,1.14,-.02,.2,.58,.27,hair);
-   const lock=sphere(character,side*.87,.62,.12,.18,.27,.2,hair);lock.rotation.z=side*.24;
-   if(style==='bob')curve(character,[[side*.9,1.42,.1],[side*1.02,1.04,.17],[side*.88,.62,.2],[side*.68,.55,.17]],.075,hair);
+   sphere(head,side*.82,.85,-.02,.22,.72,.27,hairMat);
+   if(style==='curto')sphere(head,side*.8,.48,.04,.18,.3,.2,hairMat);
   }
  }else if(style==='coque'){
-  sphere(character,0,2.38,-.25,.38,.34,.35,hair);
-  for(const side of [-1,1])curve(character,[[side*.82,1.48,.08],[side*.96,1.05,.14],[side*.88,.55,.18]],.095,hair);
- }else if(style==='longo'){
-  // Cabelo longo, liso e repartido ao meio, com duas grandes quedas laterais.
-  for(const side of [-1,1]){
-   const panel=sphere(character,side*.84,.83,-.015,.29,1.12,.31,hair,56);
-   panel.rotation.z=side*.035;
-   sphere(character,side*.86,-.02,-.005,.25,.28,.27,hair,40);
-   for(let j=0;j<4;j++){
-    const x=side*(.65+j*.095);
-    curve(character,[[x,1.78,.18],[x+side*.06,1.2,.25],[x+side*.035,.55,.25],[x+side*.08,-.08,.18]],.012,material('#76564d',.65));
-   }
-  }
-  // Risca central e duas mechas frontais contornando o rosto.
-  curve(character,[[0,2.48,.12],[0,2.2,.43],[0,1.98,.65]],.018,material('#92766b',.6));
-  for(const side of [-1,1]){
-   curve(character,[[side*.06,2.42,.28],[side*.34,2.12,.58],[side*.63,1.68,.66],[side*.72,1.2,.57]],.075,hair);
-  }
- }else{
-  for(const side of [-1,1]){
-   sphere(character,side*.94,1.04,-.03,.2,.83,.25,hair);
-   for(let j=0;j<4;j++){
-    const x=side*(.76+j*.075);
-    curve(character,[[x,1.68,-.02],[x+side*.1,1.23,.05],[x-side*.035,.78,.12],[x+side*.1,.34,.1],[x,.12,.04]],.075-j*.009,hair);
-   }
-  }
+  sphere(head,0,2.55,-.22,.34,.3,.32,hairMat);
  }
- // Olhos expressivos, grandes e brilhantes, inspirados na referência.
- const softBlush=new T.MeshBasicMaterial({color:'#ef8e9d',transparent:true,opacity:.22,depthWrite:false});
- const irisRing=material('#a87959',.32);
- for(const x of [-.405,.405]){
-  sphere(character,x,1.13,.69,.275,.355,.14,eyeWhite,56);
-  sphere(character,x,1.105,.805,.19,.26,.1,iris,56);
-  sphere(character,x,1.095,.872,.116,.178,.058,pupil,48);
-  sphere(character,x,1.105,.925,.128,.19,.018,irisRing,48);
-  sphere(character,x-.067,1.235,.934,.067,.082,.026,shine,28);
-  sphere(character,x+.07,1.045,.937,.031,.042,.02,shine,24);
-  sphere(character,x-.015,1.16,.94,.018,.022,.012,shine,16);
-  // Cílios superiores curvados e pequenos cílios inferiores.
-  curve(character,[[x-.255,1.25,.72],[x-.18,1.42,.77],[x,1.47,.79],[x+.18,1.42,.77],[x+.255,1.25,.72]],.025,pupil);
+ // Olhos novos: formato amendoado arredondado, íris profundas e reflexos.
+ const white=material('#fffaf7',.2),irisMat=material(s.eyes||'#38251f',.22),pupilMat=material('#130f12',.14);
+ for(const x of [-.37,.37]){
+  sphere(head,x,1.13,.565,.285,.345,.115,white,64);
+  sphere(head,x,1.115,.665,.205,.265,.075,irisMat,56);
+  sphere(head,x,1.105,.72,.132,.19,.048,pupilMat,48);
+  sphere(head,x-.065,1.235,.765,.066,.082,.022,shine,28);
+  sphere(head,x+.065,1.045,.77,.028,.037,.014,shine,20);
+  // Linha superior e cílios longos destacados.
+  curve(head,[[x-.27,1.18,.63],[x-.2,1.39,.67],[x,1.445,.68],[x+.2,1.39,.67],[x+.27,1.18,.63]],.022,pupilMat);
   for(let k=0;k<4;k++){
-   const side=k<2?-1:1, offset=(k%2)*.075+.09;
-   const bx=x+side*offset;
-   curve(character,[[bx,1.36,.79],[bx+side*.045,1.43,.8],[bx+side*.075,1.49-(k%2)*.025,.77]],.014,pupil);
+   const side=k<2?-1:1,dx=.12+(k%2)*.07,bx=x+side*dx;
+   curve(head,[[bx,1.34,.68],[bx+side*.035,1.43,.67],[bx+side*.075,1.49-(k%2)*.025,.64]],.014,pupilMat);
   }
   for(let k=0;k<3;k++){
-   const side=k<2?-1:1,bx=x+side*(.16+k*.035);
-   curve(character,[[bx,1.0,.79],[bx+side*.035,.96,.79]],.009,pupil);
+   const side=k<2?-1:1,bx=x+side*(.17+k*.025);
+   curve(head,[[bx,1.0,.64],[bx+side*.03,.965,.63]],.009,pupilMat);
   }
-  // Sobrancelhas suaves.
-  curve(character,[[x-.19,1.55,.63],[x,1.61,.68],[x+.19,1.55,.63]],.025,hair);
-  const cheek=sphere(character,x*1.52,.79,.665,.23,.105,.018,softBlush,32);
-  cheek.position.z=.667;
+  curve(head,[[x-.2,1.55,.52],[x,1.61,.57],[x+.2,1.55,.52]],.025,hairMat);
  }
- // Nariz pequeno e delicado, com ponta rosada e boca suave.
- sphere(character,0,.91,.79,.052,.047,.043,material('#e9a18f'),32);
- sphere(character,-.018,.925,.827,.018,.014,.012,shine,16);
- curve(character,[[-.105,.715,.755],[-.05,.685,.78],[0,.68,.785],[.055,.69,.78],[.105,.715,.755]],.018,mouth);
- sphere(character,0,.665,.772,.035,.012,.012,material('#d98289'),20);
+ // Bochechas rosadas difusas, nariz pequeno e boca delicada.
+ const blushMat=new T.MeshBasicMaterial({color:'#ed899c',transparent:true,opacity:.25,depthWrite:false});
+ for(const side of [-1,1]){
+  const patch=sphere(head,side*.56,.78,.55,.24,.13,.012,blushMat,40);
+  patch.renderOrder=3;
+  sphere(head,side*.54,.78,.555,.13,.07,.009,material('#efa0a9',.95),32);
+ }
+ sphere(head,0,.91,.59,.045,.052,.035,material('#e9a18f'),32);
+ sphere(head,-.014,.925,.62,.012,.012,.009,shine,16);
+ curve(head,[[-.105,.68,.565],[-.05,.65,.59],[0,.648,.595],[.055,.65,.59],[.105,.68,.565]],.017,mouth);
+ // Óculos e brincos integrados à nova cabeça.
+ if(s.glasses&&s.glasses!=='nenhum'){
+  const frame=material('#c8c2bc',.28,.28);
+  for(const x of [-.37,.37]){
+   const ring=new T.Mesh(new T.TorusGeometry(.31,.014,12,64),frame);
+   ring.scale.set(1.04,1.08,1);ring.position.set(x,1.13,.69);head.add(ring);
+  }
+  curve(head,[[-.07,1.14,.7],[0,1.17,.72],[.07,1.14,.7]],.014,frame);
+  curve(head,[[-.68,1.16,.58],[-.8,1.18,.48]],.018,frame);
+  curve(head,[[.68,1.16,.58],[.8,1.18,.48]],.018,frame);
+ }
+ if(s.accessory==='brincos')for(const x of [-.88,.88])sphere(head,x,.69,.07,.045,.07,.04,gold,24);
+ if(s.accessory==='laço'){
+  const bow=material('#d58fb5');sphere(head,.65,2.17,.12,.17,.12,.08,bow);sphere(head,.85,2.17,.12,.17,.12,.08,bow);sphere(head,.75,2.17,.17,.05,.06,.04,gold);
+ }
   // Roupa alternativa com vestido de saia rodada.
  if(s.clothes==='vestido'){
   const skirt=new T.Mesh(new T.CylinderGeometry(.24,.68,.86,48,1,false),cloth);skirt.position.set(0,-.82,0);skirt.castShadow=true;body.add(skirt);
