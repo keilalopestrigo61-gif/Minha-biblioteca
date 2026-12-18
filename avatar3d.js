@@ -49,7 +49,8 @@ function render(canvas,s={}){
  sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
  // CABEÇA TOTALMENTE RECONSTRUÍDA: novo volume facial e cabelo em mechas esculpidas.
  const head=new T.Group();character.add(head);
- head.scale.set(1.08,1.08,1.08);
+ head.position.y=-.13;
+ head.scale.set(1.0,1.0,1.0);
  const faceMat=material(s.skin||'#f2c6a5',.78);
  const hairMat=material(s.hairColor||'#30211f',.38);
  const hairShade=material(s.hairColor||'#30211f',.52);
@@ -57,9 +58,8 @@ function render(canvas,s={}){
  const highlightMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:.48,transparent:true,opacity:.18});
  // Formato de rosto oval com testa ampla e queixo arredondado, sem a antiga placa angular.
  sphere(head,0,1.13,0,.79,.98,.59,faceMat,72);
- sphere(head,0,.55,.09,.51,.43,.47,faceMat,64);
  // Volume posterior do cabelo e coroa arredondada.
- sphere(head,0,1.94,-.17,.91,.72,.68,hairMat,72);
+ sphere(head,0,1.94,-.17,.89,.66,.65,hairMat,72);
  // Mechas afuniladas construídas em malha, não tubos cilíndricos.
  const lock=(parent,points,radius,mat,spread=1)=>{
   const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
@@ -81,10 +81,9 @@ function render(canvas,s={}){
   const m=new T.Mesh(g,mat);m.castShadow=true;parent.add(m);return m;
  };
  // Franja lateral em camadas, com curvas suaves sobre a testa.
- lock(head,[[-.04,2.35,.25],[-.28,2.23,.48],[-.55,2.02,.56],[-.65,1.77,.57],[-.59,1.57,.54]],.19,hairMat,.72);
- lock(head,[[.04,2.35,.25],[.28,2.23,.48],[.55,2.02,.56],[.65,1.77,.57],[.59,1.57,.54]],.19,hairMat,.72);
- lock(head,[[-.15,2.33,.2],[-.4,2.2,.45],[-.68,1.98,.49],[-.73,1.72,.43]],.105,hairShade,.8);
- lock(head,[[.15,2.33,.2],[.4,2.2,.45],[.68,1.98,.49],[.73,1.72,.43]],.105,hairShade,.8);
+ lock(head,[[-.58,2.12,.28],[-.42,2.0,.48],[-.16,1.9,.55],[.12,1.88,.56],[.36,1.98,.49]],.115,hairMat,.48);
+ lock(head,[[.12,2.22,.24],[.34,2.12,.44],[.52,1.96,.5],[.62,1.78,.48]],.095,hairShade,.52);
+ lock(head,[[-.63,2.02,.3],[-.55,1.86,.48],[-.48,1.68,.51]],.075,hairShade,.5);
  // Comprimento do cabelo: camadas laterais com pontas finas e movimento.
  const style=s.hairStyle||'longo';
  const length=style==='curto'?1.05:style==='bob'?1.42:style==='coque'?1.55:2.05;
