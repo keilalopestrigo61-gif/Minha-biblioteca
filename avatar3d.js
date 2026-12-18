@@ -49,17 +49,17 @@ function render(canvas,s={}){
  sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
  // CABEÇA TOTALMENTE RECONSTRUÍDA: novo volume facial e cabelo em mechas esculpidas.
  const head=new T.Group();character.add(head);
- head.position.y=-.13;
- head.scale.set(1.0,1.0,1.0);
+ head.position.y=-.02;
+ head.scale.set(1.12,1.12,1.12);
  const faceMat=material(s.skin||'#f2c6a5',.78);
  const hairMat=material(s.hairColor||'#30211f',.38);
  const hairShade=material(s.hairColor||'#30211f',.52);
  const strandMat=material(s.hairColor||'#30211f',.3);
  const highlightMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:.48,transparent:true,opacity:.18});
  // Formato de rosto oval com testa ampla e queixo arredondado, sem a antiga placa angular.
- sphere(head,0,1.13,0,.79,.98,.59,faceMat,72);
+ sphere(head,0,1.13,0,.91,.94,.65,faceMat,80);
  // Volume posterior do cabelo e coroa arredondada.
- sphere(head,0,1.94,-.17,.89,.66,.65,hairMat,72);
+ sphere(head,0,1.94,-.17,.98,.76,.7,hairMat,80);
  // Mechas afuniladas construídas em malha, não tubos cilíndricos.
  const lock=(parent,points,radius,mat,spread=1)=>{
   const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
@@ -86,12 +86,12 @@ function render(canvas,s={}){
  lock(head,[[-.63,2.02,.3],[-.55,1.86,.48],[-.48,1.68,.51]],.075,hairShade,.5);
  // Comprimento do cabelo: camadas laterais com pontas finas e movimento.
  const style=s.hairStyle||'longo';
- const length=style==='curto'?1.05:style==='bob'?1.42:style==='coque'?1.55:2.05;
+ const length=style==='curto'?1.05:style==='bob'?1.42:style==='coque'?1.55:2.55;
  for(const side of [-1,1]){
-  for(let j=0;j<4;j++){
-   const x=side*(.55+j*.075),z=.03-j*.035;
+  for(let j=0;j<8;j++){
+   const x=side*(.55+j*.048),z=.03-j*.025;
    const sway=(j%2?-.08:.08)*side;
-   lock(head,[[x*.78,1.92,z],[x,1.52,z+.12],[x+sway,1.02,z+.18],[x+sway*1.2,.55-length*.2,z+.12],[x+sway,.18-(length-1.4)*.25,z]],.105-j*.012,j%2?hairMat:hairShade,.75);
+   lock(head,[[x*.78,1.92,z],[x,1.52,z+.12],[x+sway,1.02,z+.18],[x+sway*1.2,.55-length*.2,z+.12],[x+sway,.18-(length-1.4)*.25,z]],.11-j*.006,j%2?hairMat:hairShade,.78);
   }
  }
  if(style==='ondas'){
