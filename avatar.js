@@ -1,10 +1,10 @@
 (()=>{'use strict';
 const KEY='minha-biblioteca-avatar-v1';
-const defaults={name:'Minha personagem',skin:'#f2c6a5',hair:'#30211f',hairStyle:'longo',eyes:'#38251f',outfit:'#34466f',clothes:'casual',glasses:'redondos',accessory:'brincos',visualVersion:2};
+const defaults={name:'Minha personagem',skin:'#f2c6a5',hair:'#30211f',hairStyle:'longo',eyes:'#38251f',outfit:'#34466f',clothes:'casual',glasses:'redondos',accessory:'brincos',visualVersion:3};
 const palettes={skin:{'Claro':'#f6d7bd','Pêssego':'#f2c6a5','Moreno':'#c98e69','Retinto':'#754832'},hair:{'Castanho escuro':'#4b2b27','Castanho':'#75452f','Preto':'#29232b','Chocolate':'#633b32','Ruivo':'#a94f32','Loiro':'#c99a50','Rosa':'#c77d9d','Lilás':'#8c72b9'},eyes:{'Castanhos':'#633b2b','Mel':'#a66b32','Verdes':'#66866b','Azuis':'#6389b5','Cinza':'#7c8194','Violetas':'#8863a8'},outfit:{'Lilás':'#8b5bb4','Roxo':'#68408e','Rosa':'#c77d9d','Azul':'#587fa8','Verde':'#688d79','Preto':'#393342','Creme':'#d5c6ad'}};
 let state={...defaults},modal=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){state={...defaults,...v};if(v.visualVersion!==2){state.hairStyle='longo';state.outfit='#34466f';state.clothes='casual';state.glasses='redondos';state.visualVersion=2;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}}}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){state={...defaults,...v};if(v.visualVersion!==3){state.hairStyle='longo';state.outfit='#34466f';state.clothes='casual';state.glasses='redondos';state.visualVersion=3;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}}}catch(e){}}
 function opts(key){return Object.entries(palettes[key]).map(([label,value])=>[value,label])}
 function field(key,label,items){return '<label class="avatar-choice"><span>'+label+'</span><select data-avatar-field="'+key+'">'+items.map(o=>'<option value="'+o[0]+'" '+(state[key]===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'}
 function art(){return '<div class="avatar-3d-wrap"><canvas class="avatar-3d-canvas" role="img" aria-label="Prévia da personagem Chibi"></canvas></div>'}
