@@ -1,177 +1,50 @@
 (()=>{'use strict';
 const T=window.THREE;if(!T)return;
-const material=(color,roughness=.65,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const mat=(c,r=.55,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 function render(canvas,s={}){
- if(!canvas||canvas.dataset.ready==='1')return;
- canvas.dataset.ready='1';
+ if(!canvas||canvas.dataset.ready==='1')return;canvas.dataset.ready='1';
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
- renderer.setSize(canvas.clientWidth||260,canvas.clientHeight||300,false);
- renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(27,1,.1,80);
- camera.position.set(0,.45,9.1);camera.lookAt(0,.38,0);
- scene.add(new T.HemisphereLight(0xfff3ec,0x76627b,2.0));
- const key=new T.DirectionalLight(0xffe4d2,3.4);key.position.set(-3,5,6);scene.add(key);
- const fill=new T.DirectionalLight(0xdce8ff,1.25);fill.position.set(4,1,4);scene.add(fill);
- const rim=new T.DirectionalLight(0xffc7dc,2.1);rim.position.set(1,4,-4);scene.add(rim);
- const character=new T.Group();scene.add(character);
- const skin=material(s.skin||'#f2c6a5',.82),hair=material(s.hairColor||'#30211f',.48),cloth=material(s.outfitColor||'#34466f',.7),pantsMat=material('#34343a',.88),clothLight=material('#ffffff',.8),eyeWhite=material('#fffaf6',.18),iris=material(s.eyes||'#38251f',.2),pupil=material('#171316',.16),shine=new T.MeshBasicMaterial({color:'#ffffff'}),blush=material('#e98f9c',.9),gold=material('#d6b36d',.3,.45),sole=material('#403747',.85),mouth=material('#a85d67',.65);
- const sphere=(parent,x,y,z,sx,sy,sz,mat,seg=40)=>{const o=new T.Mesh(new T.SphereGeometry(1,seg,32),mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
- const curve=(parent,points,r,mat)=>{const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));const o=new T.Mesh(new T.TubeGeometry(path,40,r,12,false),mat);o.castShadow=true;parent.add(o);return o};
- const capsule=(parent,a,b,r,mat)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A);const o=new T.Mesh(new T.CylinderGeometry(r*.82,r,d.length(),24,1),mat);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);sphere(parent,...a,r,r,r,mat);sphere(parent,...b,r,r,r,mat);return o};
- const roundedBox=(parent,x,y,z,w,h,d,r,mat)=>{const shape=new T.Shape();shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);const geo=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035});const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o};
- // Silhueta compacta: cabeça grande, tronco curto e membros pequenos.
- const body=new T.Group();body.position.y=-.24;body.scale.set(.82,.82,.86);character.add(body);
- sphere(body,0,-.42,0,.53,.66,.37,cloth);
- sphere(body,0,-.02,.015,.48,.22,.34,cloth);
- if(s.clothes==='casual'){
-  // Calça ampla de cintura alta, com duas pernas modeladas separadamente.
-  sphere(body,0,-.78,.015,.49,.2,.34,pantsMat);
-  for(const side of [-1,1]){
-   const leg=new T.Mesh(new T.CylinderGeometry(.205,.24,.83,40,1),pantsMat);
-   leg.position.set(side*.235,-1.12,.025);leg.castShadow=true;body.add(leg);
-   curve(body,[[side*.08,-.82,.32],[side*.08,-1.12,.29],[side*.08,-1.48,.27]],.012,material('#77747a',.7));
-  }
- }
- // Gola e acabamento frontal do suéter.
- sphere(body,0,.14,.31,.22,.13,.09,skin);
- curve(body,[[-.25,.08,.31],[0,-.04,.405],[.25,.08,.31]],.035,material('#f8e9e1'));
- for(let i=0;i<3;i++)sphere(body,0,-.25-i*.13,.375,.025,.025,.018,gold,20);
- // Pernas curtas, com sapatos arredondados.
- for(const side of [-1,1]){
-  if(s.clothes!=='casual')capsule(body,[side*.22,-.82,.02],[side*.23,-1.35,.035],.145,skin);
-  sphere(body,side*.24,-1.42,.16,.22,.14,.31,sole);
-  sphere(body,side*.24,-1.39,.19,.2,.105,.29,s.clothes==='casual'?clothLight:cloth);
- }
- // Mangas, braços e mãos em pose suave.
- capsule(body,[-.43,-.23,.02],[-.65,-.66,.17],.18,cloth);
- capsule(body,[.43,-.23,.02],[.65,-.66,.17],.18,cloth);
- sphere(body,-.65,-.7,.2,.15,.15,.14,skin);sphere(body,.65,-.7,.2,.15,.15,.14,skin);
- // CABEÇA TOTALMENTE RECONSTRUÍDA: novo volume facial e cabelo em mechas esculpidas.
- const head=new T.Group();character.add(head);
- head.position.y=-.02;
- head.scale.set(1.12,1.12,1.12);
- const faceMat=material(s.skin||'#f2c6a5',.78);
- const hairMat=material(s.hairColor||'#30211f',.38);
- const hairShade=material(s.hairColor||'#30211f',.52);
- const strandMat=material(s.hairColor||'#30211f',.3);
- const highlightMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:.48,transparent:true,opacity:.18});
- // Formato de rosto oval com testa ampla e queixo arredondado, sem a antiga placa angular.
- sphere(head,0,1.13,0,.91,.94,.65,faceMat,80);
- // Volume posterior do cabelo e coroa arredondada.
- sphere(head,0,1.94,-.17,.98,.76,.7,hairMat,80);
- // Mechas afuniladas construídas em malha, não tubos cilíndricos.
- const lock=(parent,points,radius,mat,spread=1)=>{
-  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
-  const steps=36, sides=12, frames=path.computeFrenetFrames(steps,false),verts=[],faces=[];
-  for(let i=0;i<=steps;i++){
-   const t=i/steps,p=path.getPointAt(t), taper=Math.pow(Math.sin(Math.PI*(.08+.84*t)),.48);
-   const r=radius*(.24+.76*taper);
-   for(let j=0;j<=sides;j++){
-    const a=j/sides*Math.PI*2;
-    const v=p.clone().addScaledVector(frames.normals[i],Math.cos(a)*r).addScaledVector(frames.binormals[i],Math.sin(a)*r*spread);
-    verts.push(v.x,v.y,v.z);
-   }
-  }
-  for(let i=0;i<steps;i++)for(let j=0;j<sides;j++){
-   const n=i*(sides+1)+j;
-   faces.push(n,n+1,n+sides+1,n+1,n+sides+2,n+sides+1);
-  }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(faces);g.computeVertexNormals();
-  const m=new T.Mesh(g,mat);m.castShadow=true;parent.add(m);return m;
- };
- // Franja lateral em camadas, com curvas suaves sobre a testa.
- lock(head,[[-.58,2.12,.28],[-.42,2.0,.48],[-.16,1.9,.55],[.12,1.88,.56],[.36,1.98,.49]],.115,hairMat,.48);
- lock(head,[[.12,2.22,.24],[.34,2.12,.44],[.52,1.96,.5],[.62,1.78,.48]],.095,hairShade,.52);
- lock(head,[[-.63,2.02,.3],[-.55,1.86,.48],[-.48,1.68,.51]],.075,hairShade,.5);
- // Comprimento do cabelo: camadas laterais com pontas finas e movimento.
- const style=s.hairStyle||'longo';
- const length=style==='curto'?1.05:style==='bob'?1.42:style==='coque'?1.55:2.55;
- for(const side of [-1,1]){
-  for(let j=0;j<8;j++){
-   const x=side*(.55+j*.048),z=.03-j*.025;
-   const sway=(j%2?-.08:.08)*side;
-   lock(head,[[x*.78,1.92,z],[x,1.52,z+.12],[x+sway,1.02,z+.18],[x+sway*1.2,.55-length*.2,z+.12],[x+sway,.18-(length-1.4)*.25,z]],.11-j*.006,j%2?hairMat:hairShade,.78);
-  }
- }
- if(style==='ondas'){
-  for(const side of [-1,1]){
-   for(let j=0;j<3;j++){
-    const x=side*(.68+j*.055);
-    lock(head,[[x,1.8,.08],[x+side*.12,1.35,.18],[x-side*.08,.95,.18],[x+side*.12,.55,.15],[x-side*.04,.15,.08]],.095,hairMat,.82);
-   }
-  }
- }
- if(style==='coque'){
-  sphere(head,0,2.52,-.24,.38,.34,.36,hairMat,48);
-  lock(head,[[-.2,2.4,-.05],[0,2.58,.05],[.2,2.4,-.05]],.1,hairShade);
- }
- if(style==='bob'||style==='curto'){
-  for(const side of [-1,1])sphere(head,side*.7,.9,-.02,.2,.62,.25,hairMat,48);
- }
- // Orelhas delicadas, parcialmente escondidas pelo cabelo.
- for(const side of [-1,1]){
-  sphere(head,side*.73,.96,.02,.13,.19,.11,faceMat,36);
-  sphere(head,side*.77,.96,.105,.052,.105,.018,material('#d99b8a'),28);
- }
- // Olhos grandes e ovais com íris em degradê simulado por anéis sobrepostos.
- const white=material('#fffdfb',.16),irisMat=material(s.eyes||'#38251f',.18),irisOuter=material('#24191b',.22),pupilMat=material('#100e13',.12);
- for(const x of [-.34,.34]){
-  sphere(head,x,1.16,.535,.285,.355,.12,white,64);
-  sphere(head,x,1.15,.635,.218,.285,.09,irisOuter,56);
-  sphere(head,x,1.15,.685,.188,.255,.075,irisMat,56);
-  sphere(head,x,1.135,.737,.123,.19,.045,pupilMat,48);
-  sphere(head,x-.075,1.27,.775,.071,.092,.022,shine,28);
-  sphere(head,x+.075,1.055,.775,.032,.045,.014,shine,20);
-  // Delineado superior e cílios individuais mais longos nos cantos externos.
-  curve(head,[[x-.27,1.19,.62],[x-.22,1.39,.66],[x,1.49,.67],[x+.22,1.39,.66],[x+.27,1.19,.62]],.025,pupilMat);
-  for(let k=0;k<5;k++){
-   const side=k<2?-1:1,dx=.13+(k%3)*.045,bx=x+side*dx;
-   lock(head,[[bx,1.36,.68],[bx+side*.045,1.45,.67],[bx+side*.095,1.53-(k%2)*.035,.63]],.026,pupilMat,.45);
-  }
-  curve(head,[[x-.18,1.57,.49],[x,1.63,.53],[x+.18,1.57,.49]],.026,hairShade);
- }
- // Sobrancelhas finas, blush suave e nariz quase imperceptível.
- for(const side of [-1,1])curve(head,[[side*.18,1.65,.48],[side*.34,1.71,.5],[side*.49,1.66,.45]],.018,hairShade);
- const blushMat=new T.MeshBasicMaterial({color:'#ee829a',transparent:true,opacity:.2,depthWrite:false});
- for(const side of [-1,1]){
-  const patch=sphere(head,side*.52,.82,.535,.2,.105,.012,blushMat,40);patch.renderOrder=3;
- }
- sphere(head,0,.91,.58,.034,.045,.025,material('#df9a87'),28);
- curve(head,[[-.09,.68,.555],[-.045,.65,.58],[0,.648,.585],[.045,.65,.58],[.09,.68,.555]],.014,mouth);
- // Óculos pertencem apenas à cabeça nova.
- if(s.glasses&&s.glasses!=='nenhum'){
-  const frame=material('#765d53',.26,.16),torus=s.glasses==='quadrados';
-  for(const x of [-.34,.34]){
-   const ring=new T.Mesh(torus?new T.TorusGeometry(.27,.018,12,4):new T.TorusGeometry(.29,.018,12,64),frame);
-   ring.scale.set(torus?1.04:1.0,torus?1.12:1.08,1);ring.position.set(x,1.16,.72);head.add(ring);
-  }
-  curve(head,[[-.06,1.17,.73],[0,1.2,.75],[.06,1.17,.73]],.016,frame);
-  curve(head,[[-.63,1.18,.61],[-.76,1.2,.48]],.018,frame);
-  curve(head,[[.63,1.18,.61],[.76,1.2,.48]],.018,frame);
- }
- if(s.accessory==='brincos')for(const x of [-.8,.8])sphere(head,x,.72,.07,.035,.055,.03,gold,24);
- if(s.accessory==='laço'){
-  const bow=material('#d58fb5');sphere(head,.62,2.18,.2,.15,.11,.07,bow);sphere(head,.82,2.18,.2,.15,.11,.07,bow);sphere(head,.72,2.18,.24,.045,.055,.035,gold);
- }
-  // Roupa alternativa com vestido de saia rodada.
- if(s.clothes==='vestido'){
-  const skirt=new T.Mesh(new T.CylinderGeometry(.24,.68,.86,48,1,false),cloth);skirt.position.set(0,-.82,0);skirt.castShadow=true;body.add(skirt);
-  curve(body,[[-.5,-.4,.05],[0,-.46,.12],[.5,-.4,.05]],.035,material('#f8e9e1'));
- }
- // Livro pequeno junto ao peito, como detalhe de personagem leitora.
- const bookGroup=new T.Group();bookGroup.position.set(.37,-.57,.52);bookGroup.rotation.z=-.2;character.add(bookGroup);
- roundedBox(bookGroup,0,0,0,.48,.58,.09,.035,material('#79539b'));
- roundedBox(bookGroup,0,0,.07,.405,.51,.025,.02,material('#fff2df'));
- curve(bookGroup,[[-.13,.13,.095],[0,.2,.105],[.13,.13,.095]],.012,gold);
- // Sombra suave no chão.
- const shadow=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x655473,transparent:true,opacity:.14}));
- shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.58;character.add(shadow);
- const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
- resize();
- let start=performance.now(),raf=0;
- const tick=n=>{raf=requestAnimationFrame(tick);character.position.y=Math.sin((n-start)*.0015)*.025;character.rotation.y=Math.sin((n-start)*.00065)*.025;renderer.render(scene,camera)};
- tick(start);canvas.__avatar3dRenderer=renderer;canvas.__avatar3dRaf=raf;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(canvas.clientWidth||260,canvas.clientHeight||300,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(27,1,.1,80);camera.position.set(0,.5,8.7);camera.lookAt(0,.36,0);
+ scene.add(new T.HemisphereLight(0xfff3ed,0x6b5a70,2.1));const key=new T.DirectionalLight(0xffe6d6,3.2);key.position.set(-3,5,6);scene.add(key);const fill=new T.DirectionalLight(0xdce8ff,1.15);fill.position.set(4,1,4);scene.add(fill);const rim=new T.DirectionalLight(0xffc6d8,1.8);rim.position.set(1,4,-4);scene.add(rim);
+ const root=new T.Group();scene.add(root);
+ const skin=mat(s.skin||'#f2c6a5',.72),hair=mat(s.hairColor||'#633b32',.3),hairLight=mat(s.hairColor||'#633b32',.4),cloth=mat(s.outfitColor||'#8b5bb4',.62),trim=mat('#f5e5e0',.58),pants=mat('#37323b',.72),shoe=mat('#f8f3f1',.42),sole=mat('#51475a',.68),gold=mat('#d8b56e',.28,.35),black=mat('#09090d',.12),shine=new T.MeshBasicMaterial({color:'#fff'}),blush=new T.MeshBasicMaterial({color:'#e98c9d',transparent:true,opacity:.24,depthWrite:false}),mouth=mat('#a85d67',.5);
+ const sphere=(p,x,y,z,sx,sy,sz,m,n=48)=>{const o=new T.Mesh(new T.SphereGeometry(1,n,32),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
+ const tube=(p,pts,r,m)=>{const path=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),o=new T.Mesh(new T.TubeGeometry(path,32,r,10,false),m);o.castShadow=true;p.add(o);return o};
+ const capsule=(p,a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),o=new T.Mesh(new T.CylinderGeometry(r*.88,r,d.length(),24),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());o.castShadow=true;p.add(o);sphere(p,...a,r,r,r,m,24);sphere(p,...b,r,r,r,m,24)};
+ const box=(p,x,y,z,w,h,d,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o};
+ // Corpo novo, compacto e arredondado, no estilo boneco colecionável.
+ const body=new T.Group();body.position.y=-.83;root.add(body);
+ sphere(body,0,-.05,0,.48,.48,.34,cloth,56);sphere(body,0,.19,.02,.43,.2,.32,cloth,48);
+ sphere(body,0,.34,.25,.19,.1,.08,skin,32);tube(body,[[-.2,.29,.29],[0,.2,.37],[.2,.29,.29]],.035,trim);
+ for(let n=0;n<3;n++)sphere(body,0,.02-n*.12,.345,.022,.022,.014,gold,16);
+ capsule(body,[-.39,.12,.02],[-.53,-.18,.12],.13,cloth);capsule(body,[.39,.12,.02],[.52,-.17,.12],.13,cloth);
+ sphere(body,-.53,-.2,.14,.12,.11,.12,skin,32);sphere(body,.52,-.19,.14,.12,.11,.12,skin,32);
+ for(const side of [-1,1]){capsule(body,[side*.19,-.36,.02],[side*.2,-.72,.04],.105,pants);sphere(body,side*.2,-.75,.15,.19,.12,.25,sole,40);sphere(body,side*.2,-.72,.17,.18,.105,.24,shoe,40)}
+ if(s.clothes==='vestido'){const skirt=new T.Mesh(new T.CylinderGeometry(.2,.57,.55,48),cloth);skirt.position.set(0,-.43,0);body.add(skirt)}else if(s.clothes==='sueter')sphere(body,0,-.04,.015,.5,.51,.36,cloth,56);
+ // Cabeça e cabelo inteiramente novos. Silhueta Funko Pop.
+ const head=new T.Group();root.add(head);head.position.y=.06;
+ sphere(head,0,1.02,0,1.02,1.02,.76,skin,88);
+ sphere(head,0,1.43,-.22,1.08,.91,.78,hair,80);sphere(head,0,1.92,-.19,1.02,.57,.72,hair,80);
+ sphere(head,-.28,1.72,.49,.58,.24,.22,hairLight,64).rotation.z=-.12;sphere(head,.3,1.75,.48,.56,.22,.21,hair,64).rotation.z=.1;sphere(head,0,1.83,.5,.5,.18,.17,hair,64);
+ const style=s.hairStyle||'longo',length=style==='curto'?.65:style==='bob'?1:style==='coque'?.85:1.55;
+ for(const side of [-1,1]){sphere(head,side*.89,1.18,-.03,.2,.63,.25,hair,48);if(style==='longo'||style==='ondas'){for(let j=0;j<4;j++){const x=side*(.82+j*.055),z=.02-j*.035;capsule(head,[x,1.25,z],[x+side*.025,1.02-length*.45,z+.04],.105-j*.009,j%2?hair:hairLight)}sphere(head,side*.9,.42,.015,.17,.24,.2,hair,40)}else sphere(head,side*.88,.9,.01,.19,.42,.22,hair,40)}
+ if(style==='ondas')for(const side of [-1,1])tube(head,[[side*.9,1.12,.2],[side*1,.82,.22],[side*.86,.58,.2],[side*.95,.35,.16]],.065,hairLight);
+ if(style==='coque')sphere(head,0,2.25,-.32,.34,.3,.34,hair,48);if(style==='curto')sphere(head,0,1.56,-.35,.9,.45,.52,hair,56);
+ for(const side of [-1,1]){sphere(head,side*.96,.92,.03,.13,.18,.1,skin,32);sphere(head,side*.99,.92,.115,.05,.09,.018,mat('#d99488'),24)}
+ // Olhos pretos grandes, sem a estrutura ocular antiga.
+ for(const x of [-.39,.39]){sphere(head,x,1.06,.69,.245,.31,.095,black,64);sphere(head,x-.075,1.19,.778,.07,.085,.025,shine,24);sphere(head,x+.075,.96,.78,.027,.034,.012,shine,16)}
+ for(const side of [-1,1])sphere(head,side*.61,.66,.62,.17,.085,.018,blush,36);
+ sphere(head,0,.79,.735,.026,.03,.018,mat('#df9a87'),24);tube(head,[[-.075,.54,.69],[0,.515,.71],[.075,.54,.69]],.014,mouth);
+ for(const side of [-1,1])tube(head,[[side*.22,1.43,.62],[side*.39,1.48,.64],[side*.55,1.43,.6]],.022,hair);
+ if(s.glasses&&s.glasses!=='nenhum'){const frame=mat('#765b4d',.28,.12);for(const x of [-.39,.39]){const ring=new T.Mesh(new T.TorusGeometry(s.glasses==='quadrados'?.255:.27,.022,12,48),frame);ring.scale.y=1.18;ring.position.set(x,1.06,.79);head.add(ring)}tube(head,[[-.12,1.07,.8],[0,1.1,.82],[.12,1.07,.8]],.018,frame);tube(head,[[-.66,1.07,.65],[-.82,1.1,.5]],.018,frame);tube(head,[[.66,1.07,.65],[.82,1.1,.5]],.018,frame)}
+ if(s.accessory==='brincos')for(const x of [-1.02,1.02])sphere(head,x,.68,.11,.035,.055,.03,gold,20);
+ if(s.accessory==='laço'){const bow=mat('#cf8bab');sphere(head,.69,1.94,.32,.16,.12,.08,bow);sphere(head,.91,1.94,.32,.16,.12,.08,bow);sphere(head,.8,1.94,.37,.05,.06,.04,gold)}
+ // Livro e detalhes de boneco colecionável.
+ const book=new T.Group();book.position.set(.42,-.42,.55);book.rotation.z=-.16;root.add(book);box(book,0,0,0,.43,.55,.075,mat('#8052a0',.48));box(book,0,0,.047,.36,.48,.018,mat('#fff5e9',.68));box(book,-.18,0,.04,.025,.52,.09,gold);
+ const shadow=new T.Mesh(new T.CircleGeometry(.88,48),new T.MeshBasicMaterial({color:0x574a60,transparent:true,opacity:.16}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.62;root.add(shadow);
+ const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();let start=performance.now(),raf=0;
+ const tick=n=>{raf=requestAnimationFrame(tick);root.position.y=Math.sin((n-start)*.0015)*.018;root.rotation.y=Math.sin((n-start)*.00055)*.018;renderer.render(scene,camera)};tick(start);canvas.__avatar3dRenderer=renderer;canvas.__avatar3dRaf=raf;
 }
 window.Avatar3D={render,dispose(canvas){if(canvas&&canvas.__avatar3dRenderer){if(canvas.__avatar3dRaf)cancelAnimationFrame(canvas.__avatar3dRaf);canvas.__avatar3dRenderer.dispose();canvas.__avatar3dRenderer.forceContextLoss();delete canvas.__avatar3dRenderer;delete canvas.__avatar3dRaf;canvas.dataset.ready='0'}}};
 })();
