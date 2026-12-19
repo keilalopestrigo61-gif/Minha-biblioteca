@@ -3281,7 +3281,7 @@ body>.toast{z-index:40}
 
 <section class="home-redesign home-literary-diary" id="homeRedesign">
 
-  <section class="home-avatar-section" aria-label="Avatar da leitora"><div class="home-avatar-frame"><img src="./avatar-keila.jpg" alt="Avatar 3D de uma leitora com cabelo castanho longo, óculos redondos e livro roxo"></div></section>
+  <section class="home-avatar-section" aria-label="Avatar 3D da leitora"><div class="home-avatar-frame home-avatar-3d-frame"><canvas id="homeAvatar3D" aria-label="Personagem 3D com cabelo castanho longo, óculos redondos, blusa azul e livro roxo"></canvas></div></section>
 
   <section class="home-diary-section home-current-section">
     <div class="home-diary-heading"><div><span class="eyebrow">ENTRE AS PÁGINAS</span><h2>Leituras atuais</h2><p>Histórias que estão com você agora.</p></div><button type="button" class="home-text-link" onclick="shelfCategoryOpen='Lendo';navigateMainMenu('estante')">Ver estante ›</button></div>
@@ -5339,4 +5339,8 @@ body>header.topbar::before,body>header.topbar::after,body>header.topbar>.shell::
 .genre-detail-symbol svg{width:43px!important;height:43px!important}
 @media(max-width:420px){.genre-symbol-card{min-height:96px!important;padding:10px!important}.genre-symbol-grid{gap:10px!important}.genre-symbol-art{width:54px;height:54px;flex-basis:54px}.genre-symbol-art svg{width:47px;height:47px}.genre-symbol-copy strong{font-size:13px!important}}
 </style>
+<style>
+.home-avatar-3d-frame{background:radial-gradient(ellipse at 50% 35%,#59403a 0%,#251d1c 65%,#151313 100%)}#homeAvatar3D{display:block;width:100%;height:100%;min-height:220px;touch-action:pan-y} @media(max-width:520px){#homeAvatar3D{min-height:210px}}
+</style>
+<script src="./three.min.js"></script><script src="./avatar3d.js"></script><script>document.addEventListener("DOMContentLoaded",()=>{const c=document.getElementById("homeAvatar3D");if(c&&window.Avatar3D)window.Avatar3D.render(c,{skin:"#f2c6a5",hairColor:"#633b32",outfitColor:"#243e7b",glasses:"redondos",accessory:"brincos",hairStyle:"longo",clothes:"casual"});});</script>
 </body></html>
