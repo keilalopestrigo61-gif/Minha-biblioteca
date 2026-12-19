@@ -37,11 +37,11 @@ function render(canvas,s={}){
  for(const side of [-1,1])sphere(head,side*.61,.66,.62,.17,.085,.018,blush,36);
  sphere(head,0,.79,.735,.026,.03,.018,mat('#df9a87'),24);tube(head,[[-.075,.54,.69],[0,.515,.71],[.075,.54,.69]],.014,mouth);
  for(const side of [-1,1])tube(head,[[side*.22,1.43,.62],[side*.39,1.48,.64],[side*.55,1.43,.6]],.022,hair);
- if(s.glasses&&s.glasses!=='nenhum'){const frame=mat('#765b4d',.28,.12);for(const x of [-.39,.39]){const ring=new T.Mesh(new T.TorusGeometry(s.glasses==='quadrados'?.255:.27,.022,12,48),frame);ring.scale.y=1.18;ring.position.set(x,1.06,.79);head.add(ring)}tube(head,[[-.12,1.07,.8],[0,1.1,.82],[.12,1.07,.8]],.018,frame);tube(head,[[-.66,1.07,.65],[-.82,1.1,.5]],.018,frame);tube(head,[[.66,1.07,.65],[.82,1.1,.5]],.018,frame)}
+ if(s.glasses&&s.glasses!=='nenhum'){const frame=mat('#c7c9ce',.22,.72);for(const x of [-.39,.39]){const ring=new T.Mesh(new T.TorusGeometry(s.glasses==='quadrados'?.255:.27,.022,12,48),frame);ring.scale.y=1.18;ring.position.set(x,1.06,.79);head.add(ring)}tube(head,[[-.12,1.07,.8],[0,1.1,.82],[.12,1.07,.8]],.018,frame);tube(head,[[-.66,1.07,.65],[-.82,1.1,.5]],.018,frame);tube(head,[[.66,1.07,.65],[.82,1.1,.5]],.018,frame)}
  if(s.accessory==='brincos')for(const x of [-1.02,1.02])sphere(head,x,.68,.11,.035,.055,.03,gold,20);
  if(s.accessory==='laço'){const bow=mat('#cf8bab');sphere(head,.69,1.94,.32,.16,.12,.08,bow);sphere(head,.91,1.94,.32,.16,.12,.08,bow);sphere(head,.8,1.94,.37,.05,.06,.04,gold)}
  // Livro e detalhes de boneco colecionável.
- const book=new T.Group();book.position.set(.42,-.42,.55);book.rotation.z=-.16;root.add(book);box(book,0,0,0,.43,.55,.075,mat('#8052a0',.48));box(book,0,0,.047,.36,.48,.018,mat('#fff5e9',.68));box(book,-.18,0,.04,.025,.52,.09,gold);
+ const book=new T.Group();book.position.set(.42,-.42,.55);book.rotation.z=-.16;root.add(book);box(book,0,0,0,.43,.55,.075,mat('#8052a0',.48));box(book,0,0,.047,.36,.48,.018,mat('#fff5e9',.68));box(book,-.18,0,.04,.025,.52,.09,gold);sphere(book,0,-.015,.066,.075,.065,.012,mat('#b77ac8',.48));
  const shadow=new T.Mesh(new T.CircleGeometry(.88,48),new T.MeshBasicMaterial({color:0x574a60,transparent:true,opacity:.16}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.62;root.add(shadow);
  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();let start=performance.now(),raf=0;
  const tick=n=>{raf=requestAnimationFrame(tick);root.position.y=Math.sin((n-start)*.0015)*.018;root.rotation.y=Math.sin((n-start)*.00055)*.018;renderer.render(scene,camera)};tick(start);canvas.__avatar3dRenderer=renderer;canvas.__avatar3dRaf=raf;
