@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" shape-rendering="crispEdges">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#352044"/><stop offset="1" stop-color="#130f1d"/></linearGradient></defs>
+<rect width="160" height="180" rx="16" fill="url(#bg)"/>
+<g fill="#bd83e5"><path d="M18 26h4v4h-4zm8-8h4v8h-4zm-8 8h-8v4h8zm119 10h4v4h-4zm-8-8h4v8h-4zm8 8h8v4h-8zM22 105h4v4h-4zm114 36h4v4h-4z"/></g>
+<ellipse cx="80" cy="169" rx="43" ry="5" fill="#080711" opacity=".55"/>
+<!-- hair back -->
+<path fill="#48251f" d="M37 43V30h7V20h12V13h49v7h11v10h7v13h-5v56h-8v9h-9v-9H58v9h-9v-9h-8V43z"/>
+<!-- bow -->
+<path fill="#8f54c5" d="M40 34H29V25h7v-7h9v8h7v9h-7v8h-5zM29 43h10v8H29z"/>
+<path fill="#c18ae7" d="M35 26h7v8h-7z"/>
+<!-- face -->
+<path fill="#f4c7a7" d="M48 35h8v-7h48v7h8v10h5v35h-6v11h-9v7H66v-7h-9v-7h-7V80h-5V45h3z"/>
+<!-- hair fringe -->
+<path fill="#713b2d" d="M43 39V28h8V20h12v-5h35v6h10v8h8v12h-8V34h-9v-6H87v6H75v-5H63v7H54v8h-7v-5z"/>
+<path fill="#9a5239" d="M54 24h8v5h-8zm12-5h12v5H66zm20 0h12v5H86zm13 7h8v7h-8z"/>
+<!-- eyes and glasses -->
+<path fill="#fff4ed" d="M55 57h7v-4h12v4h4v14h-4v4H62v-4h-7zM87 57h7v-4h12v4h4v14h-4v4H94v-4h-7z"/>
+<path fill="#51342f" d="M63 57h7v4h4v9h-4v4h-7v-4h-4v-9h4zm32 0h7v4h4v9h-4v4h-7v-4h-4v-9h4z"/>
+<path fill="#fff" d="M65 58h4v4h-4zm32 0h4v4h-4z"/>
+<g fill="none" stroke="#9b83bd" stroke-width="2"><path d="M51 55h24v21H51zM85 55h24v21H85zM75 62h10"/></g>
+<path fill="#b76b70" d="M75 82h10v2H75z"/>
+<!-- long side hair -->
+<path fill="#713b2d" d="M38 42h9v53h-5v13h-7V93h-4V55h4V43zm75 0h9v13h4v38h-4v15h-8V96h-4V55h3z"/>
+<path fill="#a85a40" d="M36 57h4v36h-4zm82 0h4v36h-4z"/>
+<!-- neck -->
+<path fill="#efb996" d="M70 96h20v12H70z"/>
+<!-- sweater -->
+<path fill="#243e7b" d="M60 105h10v-5h20v5h10v7h8v10h5v27h-8v5H55v-5h-8v-27h5v-10h8z"/>
+<path fill="#39599b" d="M59 107h8v8h-8zm34 0h8v8h-8z"/>
+<path fill="#172b5d" d="M53 125h8v22h-8zm46 0h8v22h-8z"/>
+<path fill="#e9d9ec" d="M75 111h4v4h-4zm6 4h4v4h-4zm-6 4h4v4h-4z"/>
+<!-- hands and book -->
+<path fill="#efbd9d" d="M100 127h9v8h-5v5h-7v-5h-4v-5h7z"/>
+<path fill="#70439b" d="M95 116h19v28H95z"/><path fill="#f4e8f3" d="M98 119h13v22H98z"/><path fill="#b77bd0" d="M98 119h3v22h-3z"/>
+<!-- skirt -->
+<path fill="#302638" d="M56 151h48l-4 10H60z"/><path fill="#514052" d="M61 153h4v7h-4zm13 0h4v7h-4zm13 0h4v7h-4z"/>
+<!-- legs boots -->
+<path fill="#4b3333" d="M65 160h10v10H65zm20 0h10v10H85z"/>
+<path fill="#211c28" d="M61 166h17v7H61zm21 0h17v7H82z"/>
+<path fill="#9b79b4" d="M65 168h9v2h-9zm21 0h9v2h-9z"/>
+</svg>
