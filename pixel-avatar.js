@@ -10,7 +10,7 @@ function select(key,label){return '<label class="pixel-field"><span>'+label+'</s
 function recolor(){if(!source)return;let s=source;
 const map={'#f4c5a4':state.skin,'#d99578':state.skin,'#ffdfc0':state.skin,'#eab18f':state.skin,'#d89479':state.skin,'#eeb493':state.skin,'#edb895':state.skin,'#e7ad8e':state.skin,'#e7a18d':state.skin,'#df9b91':state.skin,'#653326':state.hair,'#9a5941':state.hair,'#3b201e':state.hair,'#4569b5':state.outfit,'#172d68':state.outfit,'#14285b':state.outfit,'#5276c2':state.outfit,'#1b326f':state.outfit,'#29498e':state.outfit,'#5b403a':state.eyes,'#8b79a8':state.glasses};
 Object.entries(map).forEach(([a,b])=>{s=s.split(a).join(b)});
-if(!state.glassesOn)s=s.replace(/<!-- round glasses -->[\s\S]*?<!-- nose, blush and smile -->/,'<!-- glasses hidden -->\n<!-- nose, blush and smile -->');
+if(!state.glassesOn)s=s.replace(/<!-- round glasses -->[\s\S]*?<!-- expressão -->/,'<!-- glasses hidden -->\n<!-- nose, blush and smile -->');
 const img=$('#pixelAvatarPreview');if(img)img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 const home=$('#homePixelAvatar');if(home)home.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 }
