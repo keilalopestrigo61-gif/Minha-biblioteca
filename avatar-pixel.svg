@@ -32,6 +32,14 @@
 <path fill="#d99578" d="M83 76h10V65h70v11h10v15h8v55h-8v18h-13v11h-22v7h-30v-7h-21v-11H74v-18h-8V91h8V76z"/>
 <path fill="#f4c5a4" d="M87 78h9V68h64v10h10v14h8v52h-8v17h-13v10h-21v7h-24v-7H91v-10H78v-17h-8V93h8V78z"/>
 <path fill="#ffdfc0" d="M92 82h12v-7h49v7h9v12h8v39h-8v15h-12v9h-21v5h-21v-5H96v-9H84v-15h-7V96h7V82z" opacity=".55"/>
+<!-- visible front locks and stepped fringe, drawn above the face for clear contrast -->
+<path fill="#3b201e" d="M76 77h9V64h9V53h13V44h15V38h15v7h-9v7h-13v8h-12v9H92v10H82v16h-8zm104 0h-9V64h-9V53h-13V44h-15V38h-15v7h9v7h13v8h12v9h11v10h10v16h8z"/>
+<path fill="#6b3428" d="M79 78h8V66h9V55h12V46h15V41h11v7h-8v7h-12v8h-11v9H92v12H84v17h-5zm98 0h-8V66h-9V55h-12V46h-15V41h-11v7h8v7h12v8h11v9h11v12h8v17h5z"/>
+<path fill="#985039" d="M88 70h9V59h11v-8h13v-6h9v7h-7v7h-11v8h-9v9h-9v10h-6zm80 0h-9V59h-11v-8h-13v-6h-9v7h7v7h11v8h9v9h9v10h6z"/>
+<path fill="#c27a55" d="M99 64h8v-7h12v-7h8v5h-7v7h-10v8h-8v9h-5zm58 0h-8v-7h-12v-7h-8v5h7v7h10v8h8v9h5z"/>
+<path fill="#4a2521" d="M73 102h8v42h7v27h-8v-16h-7zm110-1h-8v42h-7v27h8v-16h7z"/>
+<path fill="#7e402f" d="M80 113h6v39h7v22h-7v-13h-6zm96 0h-6v39h-7v22h7v-13h6z"/>
+<path fill="#b86b49" d="M85 119h4v29h5v18h-5v-11h-4zm86 0h-4v29h-5v18h5v-11h4z"/>
 <!-- eyebrows -->
 <path fill="#67382f" d="M91 103h10v-5h22v5h-6v5H97v-5zm47 0h10v-5h22v5h-6v5h-20v-5z"/>
 <!-- eyes -->
