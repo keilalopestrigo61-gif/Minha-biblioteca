@@ -8,38 +8,22 @@
 <path fill="#21162d" d="M20 20h216v248H20z" opacity=".3"/>
 <g fill="#c88deb"><path d="M38 44h8v8h-8zm8-8h8v8h-8zm8 8h8v8h-8zm-8 8h8v8h-8zM207 58h8v8h-8zm8-8h8v8h-8zm-8 16h8v8h-8zM31 164h6v6h-6zm191 52h6v6h-6z"/></g>
 <ellipse cx="128" cy="270" rx="62" ry="8" fill="#090711" opacity=".7"/>
-<!-- hair mass behind shoulders -->
-<path fill="#3a201e" d="M62 83V58h10V42h16V30h20V22h43v8h18v12h13v18h9v25h-7v112h-10v22h-17v-12H99v12H82v-22H68V99h-8z"/>
-<path fill="url(#hair)" d="M69 82V58h10V46h15V34h20V28h35v7h17v12h12v16h8v20h-8v98h-9v21h-13v-13H99v13H86v-21H74V99h-5z"/>
-<!-- hair highlights -->
-<path fill="#b66b4b" d="M85 47h12v-8h18v-7h28v7h-19v7H99v8H85zm73-2h12v8h8v15h-8V58h-12zM74 91h7v65h-7zm101 8h7v57h-7z"/>
-<path fill="#512920" d="M65 111h8v58h-8zm118-5h8v62h-8zM78 177h8v18h-8zm94 0h8v18h-8z"/>
-<!-- hair fringe -->
-<path fill="#542b25" d="M70 81V59h10V47h15V37h18V29h35v8h17v10h13v15h8v20h-12V70h-9V58h-15v8h-15V55h-15v8h-16v9H91v9z"/>
-<path fill="#8d4936" d="M83 54h12v-8h14v-7h17v7h-17v8H95v8H83zm49-15h18v7h-18zm30 13h11v8h-11z"/>
-<path fill="#c17a55" d="M101 40h12v5h-12zm26-7h17v5h-17zm35 19h8v5h-8z"/>
-
-<!-- long layered locks and pixel-art strand shading -->
-<path fill="#2d1919" d="M69 91h7v79h7v34H72v-22h-7v-58h4zm111 2h7v78h-7v34h-11v-22h7v-58h4z"/>
-<path fill="#7a3d2d" d="M76 87h7v72h7v29h-7v-18h-7zm97 4h7v68h-7v26h-7v-20h7z"/>
-<path fill="#a95e43" d="M80 88h5v58h5v24h-5v-15h-5zm91 7h5v52h-5v23h-5v-16h5z"/>
-<path fill="#4a2521" d="M86 52h7v-8h8v-6h7v-5h7v7h-7v6h-8v8h-7v9h-7zm72-7h8v7h7v10h-7v-7h-8z"/>
-<path fill="#c77a55" d="M91 48h7v-6h8v-5h6v4h-6v6h-8v7h-7zm57-10h9v5h-9z"/>
-<path fill="#613025" d="M72 159h7v27h7v16h-8v-10h-6zm105-2h7v28h-7v15h-8v-9h8z"/>
-<path fill="#d18a62" d="M78 104h4v34h-4zm7 56h4v20h-4zm87-47h4v33h-4zm-7 49h4v17h-4z"/>
-<path fill="#3b201e" d="M91 184h8v10h-8zm67 0h8v10h-8z"/>
+<!-- cabelo de trás: silhueta contínua e pontas em camadas -->
+<path fill="#2b1718" d="M60 91V62h9V45h15V32h20V24h49v7h20v12h14v18h9v31h-7v74h-8v31h-14v14h-18v-10H99v10H81v-14H68v-31h-8V99h-7V91z"/>
+<path fill="#583025" d="M67 91V64h9V49h14V37h18V30h43v7h17v11h13v17h8v27h-7v76h-8v25h-12v-13H99v13H87v-25H75V98h-8z"/>
+<path fill="#3a1f1d" d="M68 91h13v25h-6v44h7v29h-8v-17h-7v-56h-6V99h7zm120 0h-13v25h6v44h-7v29h8v-17h7v-56h6V99h-7z"/>
+<path fill="#82432f" d="M75 91h6v36h-5v33h6v23h-6v-17h-6v-48h5zm106 0h-6v36h5v33h-6v23h6v-17h6v-48h-5z"/>
+<path fill="#b66b49" d="M78 102h4v31h-4zm0 43h4v23h-4zm96-43h4v31h-4zm0 43h4v23h-4z"/>
+<path fill="#4b2721" d="M86 48h8V39h13v-7h12v6h-9v7H98v9h-8v10h-4zm74-9h8v9h8v10h-7v-7h-9z"/>
 <!-- face stepped silhouette -->
 <path fill="#d99578" d="M83 76h10V65h70v11h10v15h8v55h-8v18h-13v11h-22v7h-30v-7h-21v-11H74v-18h-8V91h8V76z"/>
 <path fill="#f4c5a4" d="M87 78h9V68h64v10h10v14h8v52h-8v17h-13v10h-21v7h-24v-7H91v-10H78v-17h-8V93h8V78z"/>
 <path fill="#ffdfc0" d="M92 82h12v-7h49v7h9v12h8v39h-8v15h-12v9h-21v5h-21v-5H96v-9H84v-15h-7V96h7V82z" opacity=".55"/>
-<!-- visible front locks and stepped fringe, drawn above the face for clear contrast -->
-<path fill="#3b201e" d="M76 77h9V64h9V53h13V44h15V38h15v7h-9v7h-13v8h-12v9H92v10H82v16h-8zm104 0h-9V64h-9V53h-13V44h-15V38h-15v7h9v7h13v8h12v9h11v10h10v16h8z"/>
-<path fill="#6b3428" d="M79 78h8V66h9V55h12V46h15V41h11v7h-8v7h-12v8h-11v9H92v12H84v17h-5zm98 0h-8V66h-9V55h-12V46h-15V41h-11v7h8v7h12v8h11v9h11v12h8v17h5z"/>
-<path fill="#985039" d="M88 70h9V59h11v-8h13v-6h9v7h-7v7h-11v8h-9v9h-9v10h-6zm80 0h-9V59h-11v-8h-13v-6h-9v7h7v7h11v8h9v9h9v10h6z"/>
-<path fill="#c27a55" d="M99 64h8v-7h12v-7h8v5h-7v7h-10v8h-8v9h-5zm58 0h-8v-7h-12v-7h-8v5h7v7h10v8h8v9h5z"/>
-<path fill="#4a2521" d="M73 102h8v42h7v27h-8v-16h-7zm110-1h-8v42h-7v27h8v-16h7z"/>
-<path fill="#7e402f" d="M80 113h6v39h7v22h-7v-13h-6zm96 0h-6v39h-7v22h7v-13h6z"/>
-<path fill="#b86b49" d="M85 119h4v29h5v18h-5v-11h-4zm86 0h-4v29h-5v18h5v-11h4z"/>
+<!-- franja integrada ao volume do cabelo -->
+<path fill="#321b1b" d="M70 85V65h9V51h15V42h15V34h18v7h-9v8h-13v8H94v9H83v19zM186 85V65h-9V51h-15V42h-15v-8h-18v7h9v8h13v8h11v9h11v19z"/>
+<path fill="#6b3629" d="M77 76V63h9V52h13v-7h15v-6h12v7h-9v7h-12v8h-11v9H84v11h-7zM179 76V63h-9V52h-13v-7h-15v-6h-12v7h9v7h12v8h11v9h10v11h7z"/>
+<path fill="#98513a" d="M91 58h10v-7h13v-6h9v5h-7v7h-12v8H94v8h-7V65h4zM165 58h-10v-7h-13v-6h-9v5h7v7h12v8h10v8h7V65h-4z"/>
+<path fill="#c17a55" d="M104 48h9v-5h9v4h-7v6h-11zm39-5h9v5h-9z"/>
 <!-- eyebrows -->
 <path fill="#67382f" d="M91 103h10v-5h22v5h-6v5H97v-5zm47 0h10v-5h22v5h-6v5h-20v-5z"/>
 <!-- eyes -->
