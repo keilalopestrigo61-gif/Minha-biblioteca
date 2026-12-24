@@ -1,71 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 432" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 576" shape-rendering="crispEdges">
 <defs>
- <pattern id="stars" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M8 8h4v4H8zm28 20h4v4h-4zM18 38h2v2h-2z" fill="#d2a8e4" opacity=".7"/></pattern>
- <pattern id="knit" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M2 2h4v4H2zm8 8h4v4h-4z" fill="#5276c2" opacity=".55"/></pattern>
+ <pattern id="grain" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M2 3h2v2H2zm10 8h2v2h-2z" fill="#d2a8e4" opacity=".18"/></pattern>
+ <pattern id="knit" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 2h3v3H2zm6 6h3v3H8z" fill="#c2d0e8" opacity=".22"/></pattern>
 </defs>
-<!-- fundo de biblioteca noturna -->
-<rect width="384" height="432" rx="24" fill="#211a2b"/>
-<rect x="12" y="12" width="360" height="408" rx="18" fill="#30243d"/>
-<rect x="12" y="12" width="360" height="408" rx="18" fill="url(#stars)"/>
-<path d="M28 40h328v8H28zM28 384h328v8H28z" fill="#6d527e" opacity=".55"/>
-<g fill="#d2a8e4"><path d="M44 92h8v8h-8zm8-8h8v8h-8zm8 8h8v8h-8zM315 76h8v8h-8zm8-8h8v8h-8zm-8 16h8v8h-8zM42 228h6v6h-6zM338 250h6v6h-6z"/></g>
-<!-- estante ao fundo -->
-<path fill="#49315f" d="M27 126h38v126H27zM319 126h38v126h-38z"/>
-<path fill="#6c468e" d="M32 132h28v6H32zm0 54h28v6H32zm0 54h28v6H32zM324 132h28v6h-28zm0 54h28v6h-28zm0 54h28v6h-28z"/>
-<g><path fill="#a56ac7" d="M35 144h7v35h-7zm10-3h8v38h-8zm-10 57h7v35h-7zm10-2h8v37h-8z"/><path fill="#6e9b91" d="M326 144h8v35h-8zm11-3h8v38h-8zm-11 57h8v35h-8zm11-2h8v37h-8z"/><path fill="#c28a6b" d="M53 149h5v30h-5zm0 55h5v30h-5zM326 149h5v30h-5zm0 55h5v30h-5z"/></g>
-<!-- tapete e sombra -->
-<path fill="#171923" d="M42 374h300v28H42z"/><path fill="#49315f" d="M52 380h280v10H52z"/><path fill="#6c468e" d="M62 390h260v5H62z"/>
-<!-- pilha de livros -->
-<path fill="#244b55" d="M55 342h274v30H55z"/><path fill="#6e9b91" d="M63 347h258v18H63z"/><path fill="#18363e" d="M63 347h15v18H63z"/><path fill="#49315f" d="M43 371h294v25H43z"/><path fill="#a77ac4" d="M51 376h278v15H51z"/><path fill="#6c468e" d="M51 376h16v15H51z"/><path fill="#7a4b43" d="M65 318h250v24H65z"/><path fill="#c28a6b" d="M73 323h234v13H73z"/><path fill="#58352f" d="M73 323h14v13H73z"/>
-<!-- pernas cruzadas -->
-<path fill="#29253b" d="M112 296h64v54h-18v18H87v-18h25zM201 293h63v42h31v32H190v-18h11z"/>
-<path fill="#d89479" d="M89 349h70v18H89zm111-1h91v18h-91z"/><path fill="#322638" d="M81 364h82v17H81zm116 0h100v17H197z"/>
-<!-- cabelo volumoso atrás da cabeça, comprimento até cintura -->
-<path fill="#3b201e" d="M103 174V119h10V91h17V68h23V54h26V44h52v10h23v15h18v23h12v30h9v57h-9v91h-12v28h-24v-18H133v18h-24v-28H96v-91h-8v-35z"/>
-<path fill="#653326" d="M113 171v-48h10V98h16V78h20V64h23V54h43v10h21v14h16v20h10v28h8v45h-8v92h-13v26h-17v-18H137v18h-17v-26h-13v-92h-8v-35z"/>
-<!-- textura do cabelo -->
-<g fill="#9a5941"><path d="M119 123h10v-18h12V89h15V76h13V66h16v8h-9v11h-13v12h-13v15h-12v15h-10v18h-9zM177 56h18v8h-10v9h-8zM226 70h16v10h12v17h-10V85h-18zM107 190h8v42h-8zm0 53h8v32h-8zm164-52h8v36h-8zm-8 54h8v32h-8zM130 285h12v-9h12v-8h12v8h-12v9h-12v8h-12z"/></g>
-<g fill="#3b201e"><path d="M97 155h12v50h-8v52H89v-62h8zM275 146h12v56h8v55h-13v-51h-7zM126 270h18v9h-18zm116 0h18v9h-18z"/></g>
-<!-- rosto e orelhas -->
-<path fill="#d99578" d="M126 111h13V96h96v15h14v22h10v59h-10v21h-17v15h-28v8h-37v-8h-27v-15h-17v-21h-10v-59h10z"/>
-<path fill="#f4c5a4" d="M136 115h12v-13h78v13h12v19h9v55h-9v20h-16v13h-25v8h-33v-8h-23v-13h-16v-20h-9v-55h9z"/>
-<path fill="#ffdfc0" d="M147 118h13v-7h54v7h11v16h8v38h-8v18h-14v11h-22v7h-26v-7h-17v-11h-14v-18h-7v-38h7v-16z" opacity=".62"/>
-<path fill="#eab18f" d="M117 151h10v26h-10zm140 0h10v26h-10z"/>
-<!-- franja lateral em camadas -->
-<path fill="#3b201e" d="M117 140v-31h13V91h17V77h21V66h22v10h-12v11h-14v13h-13v13h-12v27zM207 73h20v10h15v16h10v26h-13v-19h-10V94h-12V83h-10z"/>
-<path fill="#9a5941" d="M125 133v-27h12V92h14V80h16V69h13v8h-9v11h-13v11h-12v13h-10v21zM216 83h12v10h10v15h8v17h-8v-13h-10v-13h-12z"/>
-<!-- sobrancelhas e olhos expressivos -->
-<path fill="#67382f" d="M140 157h13v-6h23v6h-6v6h-30zm65 0h13v-6h23v6h-6v6h-30z"/>
-<path fill="#fff8f0" d="M135 169h12v-6h30v6h6v20h-6v7h-30v-7h-12zm65 0h12v-6h30v6h6v20h-6v7h-30v-7h-12z"/>
-<path fill="#5b403a" d="M151 169h13v6h6v13h-6v7h-13v-7h-6v-13h6zm65 0h13v6h6v13h-6v7h-13v-7h-6v-13h6z"/>
-<path fill="#171827" d="M155 174h9v5h6v9h-6v7h-9v-7h-5v-9h5zm65 0h9v5h6v9h-6v7h-9v-7h-5v-9h5z"/>
-<path fill="#fff" d="M155 174h6v6h-6zm65 0h6v6h-6z"/>
-<!-- round glasses -->
-<g id="glasses" fill="none" stroke="#8b79a8" stroke-width="4"><path d="M128 160h57v48h-57zM199 160h57v48h-57zM185 176h14"/></g><path fill="#8b79a8" d="M120 176h8v4h-8zm128 0h8v4h-8z"/>
-<!-- nariz, sardas, bochechas e sorriso -->
-<path fill="#e7a18d" d="M180 192h9v8h-9z"/><path fill="#df9b91" d="M140 204h13v5h-13zm91 0h13v5h-13z"/>
-<g fill="#c77f72"><path d="M143 199h3v3h-3zm8 4h3v3h-3zm77-4h3v3h-3zm8 4h3v3h-3z"/></g>
-<path fill="#a85d67" d="M168 222h9v-3h8v3h9v4h-9v3h-8v-3h-9z"/>
-<path fill="#e5c36d" d="M119 181h5v9h-5zm139 0h5v9h-5z"/>
-<!-- pescoço -->
-<path fill="#eab18f" d="M162 239h42v23h-42z"/><path fill="#d89479" d="M162 239h42v7h-42z"/>
-<!-- suéter com gola, mangas e bordado -->
-<path fill="#14285b" d="M130 260h33v-9h42v9h34v16h17v62h-16v17H108v-17H91v-62h17v-16z"/>
-<path fill="#4569b5" d="M139 262h24v-8h42v8h26v14h15v56h-14v15H117v-15h-14v-56h14v-14z"/>
-<path fill="#5276c2" d="M112 283h12v-9h11v9h-11v13h-12zm136 0h-12v-9h-11v9h11v13h12zM119 317h11v-13h8v13h-8v13h-11zm125 0h-11v-13h-8v13h8v13h11z"/>
-<path fill="#1b326f" d="M147 319h80v17h-80z"/><path fill="url(#knit)" d="M117 278h150v67H117z" opacity=".8"/>
-<path fill="#d8c6df" d="M158 254h12v9h-5v11h-7v-11zm28 0h12v9h-5v11h-7v-11z"/>
-<path fill="#c2d0e8" d="M173 284h11v7h-11zm-5 12h21v5h-21z" opacity=".75"/>
-<!-- mãos -->
-<path fill="#edb895" d="M134 302h20v16h-8v11h-18v-11h6zm77 0h20v16h5v11h-18v-11h-7z"/>
-<!-- livro aberto com páginas e detalhes -->
-<path fill="#58317d" d="M113 316h69v52h-69zM182 316h69v52h-69z"/>
-<path fill="#a56ac7" d="M120 321h57v41h-57zm67 0h57v41h-57z"/>
-<path fill="#f8edf7" d="M126 326h49v31h-49zm67 0h49v31h-49z"/>
-<path fill="#d2a8e4" d="M126 326h6v31h-6zm67 0h6v31h-6z"/>
-<path fill="#6c468e" d="M177 316h10v52h-10z"/>
-<path fill="#fff" opacity=".8" d="M138 333h28v3h-28zm0 8h22v3h-22zm67-8h28v3h-28zm0 8h22v3h-22z"/>
-<path fill="#d2a8e4" d="M169 311h16v5h-16z"/>
-<!-- pequenos brilhos e detalhes de roupa -->
-<g fill="#f1d99b"><path d="M94 278h5v5h-5zm194 0h5v5h-5zM153 271h4v4h-4zm75 0h4v4h-4z"/></g>
+<!-- cenário discreto de biblioteca -->
+<rect width="512" height="576" rx="28" fill="#171421"/>
+<rect x="16" y="16" width="480" height="544" rx="22" fill="#251d31"/>
+<rect x="16" y="16" width="480" height="544" rx="22" fill="url(#grain)"/>
+<path d="M36 62h440v8H36zM36 500h440v8H36z" fill="#6d527e" opacity=".65"/>
+<!-- janela e prateleiras -->
+<path fill="#3a2b4b" d="M34 112h92v174H34zM386 112h92v174h-92z"/>
+<path fill="#72528b" d="M44 122h72v8H44zm0 72h72v8H44zm0 72h72v8H44zM396 122h72v8h-72zm0 72h72v8h-72zm0 72h72v8h-72z"/>
+<path fill="#b17acb" d="M52 142h14v44H52zm20-8h14v52H72zm22 13h12v37H94zm-42 65h14v42H52zm21-3h14v45H73z"/>
+<path fill="#789b91" d="M404 139h13v47h-13zm22 7h13v40h-13zm22-10h12v50h-12zm-44 76h13v45h-13zm22-3h13v48h-13z"/>
+<path fill="#c28a6b" d="M99 145h8v35h-8zm0 70h8v33h-8zm347-68h8v34h-8zm0 70h8v31h-8z"/>
+<!-- luz ambiente -->
+<path fill="#49345b" opacity=".6" d="M142 60h228v8H142zM132 472h248v8H132z"/>
+<!-- cabelo longo atrás, com volume e ondas -->
+<path fill="#3b201e" d="M155 188V132h12v-28h20V80h28V64h36V52h64v12h32v16h25v24h18v36h12v88h-10v100h-12v66h-22v26h-28v-20H180v20h-28v-28h-16v-64h-10V226h-10v-26h18v-12z"/>
+<path fill="#653326" d="M167 188v-50h12v-28h20V90h28V74h30V62h56v12h30v16h23v24h16v32h12v78h-10v100h-12v62h-20v24h-24v-20H190v20h-24v-28h-14v-62h-10V226h-10v-26h18v-12z"/>
+<!-- mechas e sombras em camadas -->
+<g fill="#9a5941">
+ <path d="M179 160v-28h12v-20h18V96h22V84h20v10h-14v12h-16v16h-16v18h-12v20z"/>
+ <path d="M257 66h30v8h-20v10h-10zM311 80h22v12h16v18h-12V98h-16V90h-10z"/>
+ <path d="M151 210h10v58h-10zm0 70h10v62h-10zm14 72h12v38h-12zm194-140h10v58h-10zm0 70h10v68h-10zm-14 76h12v34h-12z"/>
+ <path d="M188 382h20v-10h18v10h-12v10h-26zM300 388h20v-10h18v10h-12v10h-26z"/>
+</g>
+<g fill="#2a191b">
+ <path d="M135 198h14v72h-10v70h-12V226h8zM365 190h14v72h10v76h-14v-68h-10z"/>
+ <path d="M164 352h12v42h-12zm174 0h12v42h-12z"/>
+</g>
+<!-- rosto, orelhas e pescoço -->
+<path fill="#d99578" d="M190 154h12v-18h108v18h14v24h12v76h-12v24h-18v18h-32v10h-36v-10h-32v-18h-18v-24h-12v-76h12z"/>
+<path fill="#f4c5a4" d="M202 158h12v-16h84v16h14v20h10v72h-10v22h-16v16h-28v10h-28v-10h-28v-16h-16v-22h-10v-72h10z"/>
+<path fill="#ffdfc0" opacity=".58" d="M214 162h12v-8h66v8h10v18h8v48h-8v20h-14v14h-24v8h-24v-8h-20v-14h-14v-20h-8v-48h8z"/>
+<path fill="#eab18f" d="M180 194h12v38h-12zm140 0h12v38h-12zM234 278h48v30h-48z"/>
+<path fill="#d89479" d="M234 278h48v9h-48z"/>
+<!-- franja com pontas e mechas individuais -->
+<path fill="#3b201e" d="M183 194v-44h16v-24h24v-18h32v-12h30v12h28v18h20v24h12v40h-14v-24h-12v-20h-16v-12h-26v10h-20v12h-18v18h-16v20z"/>
+<path fill="#9a5941" d="M195 184v-30h14v-20h20v-16h26v-10h24v10h22v16h16v20h10v28h-10v-18h-12v-18h-16v-10h-22v10h-18v12h-18v16h-16v10z"/>
+<path fill="#653326" d="M249 110h18v10h-18zm34 4h18v10h-18zm-64 28h14v18h-14zm88 0h14v18h-14z"/>
+<!-- sobrancelhas -->
+<path fill="#67382f" d="M207 203h18v-8h28v8h-8v8h-38zm72 0h18v-8h28v8h-8v8h-38z"/>
+<!-- olhos com brilho -->
+<path fill="#fff8f0" d="M199 222h14v-8h36v8h8v26h-8v8h-36v-8h-14zm72 0h14v-8h36v8h8v26h-8v8h-36v-8h-14z"/>
+<path fill="#5b403a" d="M219 222h16v8h8v18h-8v8h-16v-8h-8v-18h8zm72 0h16v8h8v18h-8v8h-16v-8h-8v-18h8z"/>
+<path fill="#171827" d="M223 228h12v8h8v12h-8v8h-12v-8h-8v-12h8zm72 0h12v8h8v12h-8v8h-12v-8h-8v-12h8z"/>
+<path fill="#fff" d="M219 224h8v8h-8zm72 0h8v8h-8z"/>
+<!-- óculos redondos com ponte -->
+<g id="round-glasses" fill="none" stroke="#8b79a8" stroke-width="5"><path d="M192 212h64v52h-64zM272 212h64v52h-64zM256 230h16"/></g>
+<path fill="#b99acb" d="M184 232h8v5h-8zm152 0h8v5h-8z"/>
+<!-- nariz, sardas e sorriso -->
+<path fill="#e7a18d" d="M250 246h10v12h-10z"/>
+<path fill="#df9b91" d="M205 266h18v6h-18zm100 0h18v6h-18z"/>
+<g fill="#c77f72"><path d="M211 260h4v4h-4zm10 5h4v4h-4zm80-5h4v4h-4zm10 5h4v4h-4z"/></g>
+<path fill="#a85d67" d="M235 286h12v-4h12v4h12v6h-12v4h-12v-4h-12z"/>
+<!-- gola e cardigan -->
+<path fill="#14285b" d="M204 310h34v-10h44v10h34v16h20v108h-18v18H182v-18h-18V326h20v-16z"/>
+<path fill="#4569b5" d="M214 312h24v-8h44v8h24v14h18v96h-14v18H192v-18h-14v-96h18v-14z"/>
+<path fill="#5276c2" d="M182 342h14v-14h12v14h-12v20h-14zm148 0h-14v-14h-12v14h12v20h14z"/>
+<path fill="#1b326f" d="M232 316h32v16h-32zM206 410h100v12H206z"/>
+<path fill="url(#knit)" d="M194 334h124v82H194z"/>
+<path fill="#d8c6df" d="M236 306h12v14h-12zm28 0h12v14h-12z"/>
+<path fill="#c2d0e8" opacity=".8" d="M248 346h16v8h-16zm-8 16h32v6h-32zm8 16h16v6h-16z"/>
+<!-- braços e mãos segurando livro -->
+<path fill="#4569b5" d="M180 342h24v74h-16v20h-20v-20h12zM308 342h24v74h-12v20h-20v-20h8z"/>
+<path fill="#9a5941" d="M178 398h16v22h-16zm132 0h16v22h-16z"/>
+<path fill="#f4c5a4" d="M174 414h28v20h-28zm136 0h28v20h-28z"/>
+<!-- livro aberto em primeiro plano -->
+<path fill="#39234e" d="M132 414h124v94H132zM256 414h124v94H256z"/>
+<path fill="#8b5bb4" d="M140 422h108v76H140zM264 422h108v76H264z"/>
+<path fill="#f8edf7" d="M150 432h88v56h-88zM274 432h88v56h-88z"/>
+<path fill="#d2a8e4" d="M150 432h10v56h-10zm124 0h10v56h-10z"/>
+<path fill="#fff" opacity=".8" d="M170 444h54v4h-54zm0 12h44v4h-44zm0 12h50v4h-50zm124-24h54v4h-54zm0 12h44v4h-44zm0 12h50v4h-50z"/>
+<path fill="#6c468e" d="M248 414h16v94h-16z"/>
+<path fill="#d2a8e4" d="M244 404h24v10h-24z"/>
+<!-- detalhes finais e brilho -->
+<g fill="#f1d99b"><path d="M152 304h6v6h-6zm204 12h6v6h-6zM190 286h4v4h-4zm132-8h4v4h-4zM116 96h6v6h-6zm274 12h6v6h-6z"/></g>
+<path fill="#171421" d="M92 520h328v18H92z"/><path fill="#6d527e" d="M112 520h288v8H112z"/>
 </svg>
