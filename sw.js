@@ -1,5 +1,5 @@
-const CACHE='minha-biblioteca-v488';
-const FILES=['./','./index.html','./manifest.json','./icon.svg','./achievements.js','./animations.js','./literary-themes.css','./literary-themes.js','./pixel-avatar.js?v=488','./pixel-avatar.css?v=488','./avatar-pixel.svg?v=488'];
+const CACHE='minha-biblioteca-v489';
+const FILES=['./','./index.html','./manifest.json','./icon.svg','./achievements.js','./animations.js','./literary-themes.css','./literary-themes.js','./pixel-avatar.js?v=489','./pixel-avatar.css?v=489','./avatar-pixel.svg?v=489'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
