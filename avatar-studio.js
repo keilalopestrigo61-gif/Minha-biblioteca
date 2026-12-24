@@ -59,6 +59,27 @@ let shoeDetail=[
 '<path d="M168 548h62m44 0h62" stroke="#c69a7e" stroke-width="5"/><path d="M188 525h35m54 0h35" stroke="#d9b9a2" stroke-width="4"/>',
 '<path d="M168 548h62m44 0h62" stroke="#bdaec5" stroke-width="5"/><circle cx="208" cy="524" r="5" fill="#d7c1e2"/><circle cx="292" cy="524" r="5" fill="#d7c1e2"/>'
 ][s.shoes];
+let topDetail=[
+'<path d="M220 333h60v34h-60z" fill="none" stroke="#bda5c9" stroke-width="5"/><path d="M237 340l13 12 13-12" fill="none" stroke="#eadff0" stroke-width="4"/>',
+'<path d="M190 305q60 35 120 0m-105 20q45 25 90 0m-85 18q40 20 80 0" fill="none" stroke="#fff0df" stroke-width="5" opacity=".75"/>',
+'<path d="M185 335h130v12H185z" fill="#17131a"/><path d="M215 280l35 24 35-24" fill="none" stroke="#17131a" stroke-width="7"/>',
+'<path d="M220 280l30 30 30-30m-30 30v92" fill="none" stroke="#c8a7dc" stroke-width="7"/><circle cx="250" cy="344" r="5" fill="#e7d0f0"/><circle cx="250" cy="372" r="5" fill="#e7d0f0"/>',
+'<path d="M220 278l30 35 30-35m-30 35v30" fill="none" stroke="#fff0e9" stroke-width="7"/><path d="M240 310l10 12 10-12" fill="#9a6a91"/>'
+][s.top];
+let bottomDetail=[
+'<path d="M178 410l-8 92m43-92-5 108m42-108v113m42-113 7 108m29-108 12 92M163 444h174M158 470h184" stroke="#c9a5d9" stroke-width="5" opacity=".8"/>',
+'<path d="M250 405v105m-72-75h144" stroke="#5c4b60" stroke-width="4"/><path d="M210 410l-8 88m88-88 8 88" stroke="#514657" stroke-width="4"/>',
+'<path d="M250 405v105m-68-65h136" stroke="#b5c5dc" stroke-width="4"/><path d="M177 415l-15 90m161-90 15 90" stroke="#9cb0cc" stroke-width="4"/>',
+'<path d="M210 408v104m80-104v104M170 442h160" stroke="#51404b" stroke-width="4"/>',
+'<path d="M180 410h140m-130 28h120" stroke="#a98b9c" stroke-width="4"/>'
+][s.bottom];
+let shoeDetail=[
+'<path d="M168 545h62m44 0h62M192 520l22 14 22-14m30 0 22 14 22-14" fill="none" stroke="#bdaec5" stroke-width="5"/>',
+'<path d="M166 548h65m45 0h65" stroke="#fff8f1" stroke-width="6"/><path d="M194 515l25 20m87-20-25 20" stroke="#b5a6a0" stroke-width="4"/>',
+'<path d="M166 548h65m45 0h65" stroke="#88818e" stroke-width="5"/><path d="M194 515l25 20m87-20-25 20" stroke="#aaa1ad" stroke-width="4"/>',
+'<path d="M168 548h62m44 0h62" stroke="#c69a7e" stroke-width="5"/><path d="M188 525h35m54 0h35" stroke="#d9b9a2" stroke-width="4"/>',
+'<path d="M168 548h62m44 0h62" stroke="#bdaec5" stroke-width="5"/><circle cx="208" cy="524" r="5" fill="#d7c1e2"/><circle cx="292" cy="524" r="5" fill="#d7c1e2"/>'
+][s.shoes];
 let acc=['','<path d="M145 102Q250 3 355 102L340 120Q250 43 160 120Z" fill="#8b5ca8" stroke="#21171b" stroke-width="7"/><path d="M250 65l20 18-20 19-20-19z" fill="#e6c8f3"/>','<path d="M125 120Q118 75 150 69L165 180Q134 180 125 155ZM375 120Q382 75 350 69L335 180Q366 180 375 155Z" fill="#34283d" stroke="#17131a" stroke-width="7"/>','<path d="M145 102Q250 10 355 102" fill="none" stroke="#8b5ca8" stroke-width="13"/>','<g fill="none" stroke="#8b79a8" stroke-width="7"><rect x="171" y="157" width="68" height="57" rx="17"/><rect x="261" y="157" width="68" height="57" rx="17"/><path d="M239 175h22"/></g>','<g fill="#e8c7d6" stroke="#30212b" stroke-width="4"><circle cx="145" cy="228" r="7"/><circle cx="355" cy="228" r="7"/></g>'][s.accessory];
 let pet=s.pet?'<g transform="translate(8 375)"><path d="M28 54L20 10Q22-4 43 20Q70 2 84 19L91 62Q88 102 58 108Q24 103 28 54Z" fill="#f0e7e0" stroke="#241b21" stroke-width="8"/><path d="M23 25L21 5L42 19M80 19L93 5L91 30" fill="#30242c" stroke="#241b21" stroke-width="7"/><ellipse cx="43" cy="58" rx="7" ry="9" fill="#241b21"/><ellipse cx="72" cy="58" rx="7" ry="9" fill="#241b21"/><path d="M52 72h12l-6 8z" fill="#d78f98"/></g>':'';
 let book=s.book?'<g transform="translate(320 345) rotate(-12)"><path d="M0 0H75V123H0Q-10 61 0 0Z" fill="#513467" stroke="#211821" stroke-width="7"/><path d="M8 9H67V112H8Z" fill="#9b75b8"/><path d="M17 20H58V98H17Z" fill="#6c4c89"/><path d="M25 51l13-14 13 14-13 14z" fill="#e5c7ef"/></g>':'';
